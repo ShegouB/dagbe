@@ -94,7 +94,6 @@ Réglages optionnels (variables d'environnement) : `TTS_MODELS`, `TTS_VOICE` (ex
 - Un prix de plus de 90 jours (par rapport au plus récent du produit) n'est pas proposé comme alternative.
 - Produits reconnus : synonymes français dans `agriprix/core.py` (`SYNONYMS`) ; à compléter avec la liste réelle.
 
-Sécurité : ne jamais mettre les clés dans le code ni sur GitHub ; révoquer toute clé déjà exposée.
 
 ## Noms de produits en français
 
@@ -131,3 +130,15 @@ Règle de fiabilité pour ce qui n'a aucun relevé HDX : il faut au moins 5 appa
 suffisent quand un relevé HDX permet la comparaison) ; en dessous, le prix est affiché « Peu de données ».
 Les produits et marchés acceptés sont stockés dans la table `ajouts` de la base (relue toutes les 60 s) ; si la base est
 indisponible, l'application revient à la liste HDX.
+
+
+## Photos des produits
+
+Les photos sont dans `public/produits/` (144 px, carrées) : `mais`, `haricot`, `haricot-vert`, `tomate`, `gari`, `igname`, `riz`.
+Le code attend aussi `manioc.jpg`, `piment.jpg`, `oignon.jpg` et `arachide.jpg` : tant qu'elles sont absentes, le dessin de secours est affiché.
+Pour un autre produit, déposer `nom.jpg` puis ajouter une ligne dans `PHOTOS` (`public/app.js`).
+Avant diffusion publique, utiliser des photos libres de droits (par exemple Pexels, licence sans attribution obligatoire) ou ses propres photos.
+
+## Ordinateur
+
+À partir de 900 px de large, la page passe en pleine largeur (navigation en haut, accueil en deux colonnes, verdict à gauche et détails à droite, prix en grille, formulaire en deux colonnes) et affiche un QR code « Ouvrir sur votre téléphone ». Le QR est généré dans le navigateur (`public/qr.js`, bibliothèque MIT de Kazuhiko Arase), sans service externe. En dessous de 900 px, la mise en page téléphone est inchangée.

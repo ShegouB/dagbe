@@ -24,7 +24,7 @@
   <header class="top">
     <div class="marque">
       <span class="logo"><img src="/logo.png" width="38" height="38" alt=""></span>
-      <div><b>Dagbé</b></div>
+      <div><b>Dagbé</b><small>Le bon prix, à voix haute</small></div>
     </div>
     <button class="icone" id="btn-menu" type="button" aria-label="Réglages" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -70,6 +70,18 @@
       </form>
       <button class="lien petit" id="btn-ecrire" type="button">Écrire plutôt que parler</button>
     </div>
+
+    <div class="bureau" id="bureau">
+      <ol class="etapes">
+        <li><b>1</b><span><strong>Parlez ou écrivez</strong>Dites le marché, la quantité et le prix proposé.</span></li>
+        <li><b>2</b><span><strong>Dagbé compare</strong>Prix officiels (HDX) et prix donnés par les producteurs.</span></li>
+        <li><b>3</b><span><strong>Vous décidez</strong>Offre trop basse, correcte ou bonne, et le meilleur marché net.</span></li>
+      </ol>
+      <div class="qr-carte">
+        <div class="qr-box" id="qr-box" aria-hidden="true"></div>
+        <span><strong>Ouvrir sur votre téléphone</strong>Scannez ce code : Dagbé est plus simple à utiliser au marché, et s'installe sur l'écran d'accueil.<code id="qr-url"></code></span>
+      </div>
+    </div>
   </section>
 
   <!-- ===================== PRIX ===================== -->
@@ -110,12 +122,15 @@
       </div>
 
       <form id="form-contrib" novalidate>
+        <div class="fcol">
         <p class="etape">1 · Produit</p>
         <div class="choix" id="c-tuiles"></div>
         <label>Autre produit ou liste complète
           <select id="c-produit" required><option value="">Choisir…</option></select>
         </label>
         <input class="libre" id="c-produit-libre" type="text" maxlength="40" autocomplete="off" placeholder="Nom du produit (ex. : piment)" aria-label="Nom du produit à proposer" hidden>
+        </div>
+        <div class="fcol">
         <p class="etape">2 · Marché ou commune</p>
         <select id="c-zone" required style="margin-top:0"><option value="">Choisir…</option></select>
         <input class="libre" id="c-zone-libre" type="text" maxlength="40" autocomplete="off" placeholder="Nom de la localité (ex. : Dassa-Zoumè)" aria-label="Nom de la localité à proposer" hidden>
@@ -128,8 +143,11 @@
           <label class="radio"><input type="radio" name="c-type" value="Retail" checked><span>Au détail</span></label>
           <label class="radio"><input type="radio" name="c-type" value="Wholesale"><span>En gros</span></label>
         </fieldset>
+        </div>
+        <div class="fbas">
         <button class="btn plein grand" type="submit" id="c-envoyer">Envoyer mon prix</button>
         <p class="retour" id="c-retour" role="status" aria-live="polite" hidden></p>
+        </div>
       </form>
     </div>
   </section>
@@ -173,6 +191,7 @@
 </section>
 
 <audio id="lecteur" playsinline></audio>
+<script src="/qr.js" defer></script>
 <script src="/app.js" defer></script>
 </body>
 </html>

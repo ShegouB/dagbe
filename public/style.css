@@ -169,8 +169,8 @@ details.detail summary::-webkit-details-marker{display:none}
 .opt{display:flex;justify-content:space-between;gap:10px;padding:13px 18px;border-top:1px solid var(--ligne);align-items:center}
 .opt .n b{display:block}.opt .n small{color:var(--gris);font-size:.8rem}
 .opt .v{text-align:right;flex:none}.opt .v b{display:block;font-family:var(--titre);font-size:1.05rem}.opt .v small{color:var(--gris);font-size:.76rem}
-.opt.top{background:var(--vert-pale)}
-.opt.top .n b::after{content:"Meilleur net";margin-left:8px;padding:2px 8px;border-radius:10px;background:var(--em);color:#fff;font-size:.68rem;font-weight:700;vertical-align:2px}
+.opt.meilleur{background:var(--vert-pale)}
+.opt.meilleur .n b::after{content:"Meilleur net";margin-left:8px;padding:2px 8px;border-radius:10px;background:var(--em);color:#fff;font-size:.68rem;font-weight:700;vertical-align:2px}
 .notes{padding:12px 18px 16px;border-top:1px solid var(--ligne);color:var(--gris);font-size:.84rem}
 .notes p+p{margin-top:6px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;padding:4px 0 6px}
@@ -283,3 +283,116 @@ label.radio input:focus-visible+span{outline:3px solid var(--mais);outline-offse
 
 form input.libre{display:block;width:100%;margin-top:8px;padding:0 16px;min-height:54px;border:1.5px dashed var(--em);border-radius:18px;background:var(--carte);font-size:1rem;font-weight:600}
 .aide-libre{margin-top:10px;padding:10px 14px;border-radius:14px;background:var(--mais-pale);color:var(--ambre);font-size:.84rem}
+
+/* ====================================================================
+   ORDINATEUR (≥ 900 px de large) : page pleine largeur, navigation en haut
+   Le mobile et la tablette gardent la mise en page « téléphone » ci-dessus.
+   ==================================================================== */
+.bureau{display:none}
+.marque small{display:none}
+
+@media (min-width:900px) and (min-height:520px){
+  html,body{background:var(--fond)}
+  .app{position:fixed;inset:0;height:auto;max-width:none;margin:0;border-radius:0;box-shadow:none;
+    display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto minmax(0,1fr)}
+  .vue{grid-column:1/-1;grid-row:2}
+  .install{display:none!important}
+
+  /* en-tête : logo | onglets | réglages */
+  .top,.app[data-vue="resultat"][data-onglet="parler"] .top{display:contents}
+  .marque{grid-column:1;grid-row:1;align-self:center;padding:14px 0 6px 32px}
+  .marque b{font-size:1.5rem}
+  .marque small{display:block;font-size:.78rem;font-weight:500;opacity:.72;margin-top:2px}
+  #btn-menu{grid-column:3;grid-row:1;justify-self:end;align-self:center;margin:8px 32px 0 0;transition:background .15s}
+  .onglets{position:static;grid-column:2;grid-row:1;align-self:center;margin:10px 0 4px;height:54px;width:auto;padding:0 5px;gap:2px;justify-content:center}
+  .onglets button{padding:0 20px;height:44px}
+  .onglets button[aria-current="page"]{padding:0 22px}
+  .app[data-onglet="prix"] .icone,.app[data-vue="resultat"][data-onglet="parler"] .icone{background:var(--carte);border-color:var(--ligne);color:var(--texte)}
+  .app[data-vue="resultat"] .bloc-top{display:none}
+  .app[data-onglet="prix"] .top{color:inherit}
+
+  .corps{padding:28px max(32px,calc((100% - 1100px)/2)) 48px}
+
+  /* ---- Parler ---- */
+  #v-parler{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:0 max(32px,calc((100% - 1240px)/2))}
+  .app[data-onglet="parler"] #scene{grid-column:1;grid-row:1;padding:12px 32px 0 0;align-self:stretch}
+  .app[data-vue="accueil"] #scene{align-self:center}
+  .dock{grid-column:2;grid-row:1;padding:0 0 12px;justify-content:center}
+  .micro{--s:128px;margin:44px}
+  .statut{font-size:1.25rem;max-width:34ch;margin-top:0}
+  .accueil h1{font-size:clamp(2.2rem,5.2vh + 1rem,3.6rem);line-height:1.06}
+  .accueil p{display:block;font-size:1.08rem;max-width:44ch;margin-top:14px}
+  .tuiles{flex-wrap:wrap;overflow:visible;margin:24px 0 0;padding:0;gap:10px}
+  .tuile{height:48px}
+
+  .app[data-vue="accueil"] .bureau{display:grid;grid-column:1/-1;grid-row:2;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:14px;margin:4px 0 26px}
+  .etapes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .etapes li,.qr-carte{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+  .etapes b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--em-vif);color:#052e1c;font-family:var(--titre);font-size:1.05rem}
+  .etapes span,.qr-carte>span{font-size:.86rem;line-height:1.4;color:#b7d0c2}
+  .etapes strong,.qr-carte strong{display:block;color:#fff;font-size:1rem;margin-bottom:3px}
+  .qr-carte{align-items:center}
+  .qr-box{flex:none;width:104px;height:104px;border-radius:12px;overflow:hidden;background:#fff}
+  .qr-box svg{display:block;width:100%;height:100%}
+  .qr-carte code{display:block;margin-top:6px;color:var(--mais);font-weight:700;font-size:.8rem;word-break:break-all}
+  .app[data-vue="question"] .bureau,.app[data-vue="resultat"] .bureau{display:none}
+
+  /* question : carte à gauche, micro à droite */
+  .app[data-vue="question"] #scene{padding-top:28px}
+  .app[data-vue="question"] .dock{flex:1 1 auto;padding-bottom:12px}
+  .app[data-vue="question"] .micro{--s:104px;margin:34px}
+
+  /* résultat : verdict à gauche, détails à droite */
+  .app[data-vue="resultat"] #v-parler{display:block;padding:0}
+  .app[data-vue="resultat"] #scene{height:100%;padding:24px max(32px,calc((100% - 1240px)/2)) 56px}
+  .app[data-vue="resultat"] .feuille{display:grid;grid-template-columns:minmax(340px,5fr) minmax(0,7fr);column-gap:28px;row-gap:14px;align-items:start}
+  .app[data-vue="resultat"] .feuille>*{grid-column:2;margin-top:0}
+  .app[data-vue="resultat"] .feuille>.bloc{grid-column:1;grid-row:1/span 10;position:sticky;top:0;margin:0;padding:28px;border-radius:30px}
+  .app[data-vue="resultat"] .bloc h2{font-size:2.7rem}
+  .app[data-vue="resultat"] .bloc .gain strong{font-size:3.2rem}
+  .app[data-vue="resultat"][data-etat="parole"] .dock{right:32px;bottom:32px}
+
+  /* ---- Prix ---- */
+  .app[data-onglet="prix"] .bandeau{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px max(32px,calc((100% - 1100px)/2)) 30px;border-radius:0 0 36px 36px}
+  .bandeau .titre-vue{margin:0;font-size:2.3rem}
+  .selecteur{width:auto;min-width:380px}
+  .recherche{max-width:420px}
+  .liste{grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;align-items:start}
+
+  /* ---- Contribuer ---- */
+  #v-contribuer .corps{padding:36px max(32px,calc((100% - 980px)/2)) 56px}
+  #v-contribuer .titre-vue{font-size:2.3rem}
+  .voix-contrib{max-width:560px}
+  #form-contrib{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:44px;align-items:start}
+  .fbas{grid-column:1/-1;margin-top:6px}
+  .fbas .btn.grand{width:auto;min-width:340px}
+  .fbas .retour{max-width:560px}
+
+  /* ---- fenêtres : centrées plutôt qu'en bas ---- */
+  .bas{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(520px,92vw);max-height:80dvh;border-radius:26px;padding-bottom:20px}
+}
+@media (min-width:900px) and (min-height:520px) and (max-height:720px){
+  .accueil h1{font-size:2.3rem}
+  .accueil p{font-size:.98rem;margin-top:8px}
+  .tuiles{margin-top:16px}.tuile{height:42px}
+  .micro{--s:104px;margin:34px}
+  .app[data-vue="accueil"] .bureau{margin-bottom:16px}
+  .etapes li,.qr-carte{padding:12px 14px}
+  .qr-box{width:84px;height:84px}
+  .qr-carte code{display:none}
+}
+
+/* souris : états au survol */
+@media (hover:hover){
+  .btn:hover{filter:brightness(1.06)}
+  .btn.plein:hover{box-shadow:0 12px 28px rgba(11,122,82,.4)}
+  .tuile:hover{background:rgba(255,255,255,.18)}
+  .micro:hover{transform:scale(1.03)}
+  .icone:hover{filter:brightness(.97)}
+  .onglets button:not([aria-current="page"]):hover{background:rgba(120,150,135,.18)}
+  details.lp>summary:hover,details.detail summary:hover{background:#f6f9f4}
+  .choix button:hover{border-color:var(--em)}
+  .liste-zones button:hover{background:var(--fond)}
+  .ligne-bouton:hover{background:var(--fond)}
+  .selecteur:hover{background:rgba(255,255,255,.2)}
+}

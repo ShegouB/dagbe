@@ -15,11 +15,13 @@ import os
 import re
 import sqlite3
 import statistics
+import tempfile
+import threading
 import unicodedata
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from . import store
+from . import hdx, store
 
 # ----------------------------------------------------------------------------- configuration
 ROOT = Path(__file__).resolve().parent.parent
@@ -116,25 +118,88 @@ def norm(s):
 
 
 _conn = None
+_verrou = threading.RLock()
+CHEMIN_VIVANT = Path(tempfile.gettempdir()) / "dagbe_prices_live.db"
+VERIF_VIVANT_S = 300   # on regarde toutes les 5 minutes si Neon a une copie plus récente des prix HDX
+_live = {"verif": 0.0, "version": None, "chemin": None, "date_max": None}
+
+
+def _date_max_fichier(chemin):
+    try:
+        c = sqlite3.connect(f"file:{Path(chemin).resolve().as_posix()}?mode=ro&immutable=1", uri=True)
+        try:
+            return c.execute("SELECT MAX(date) FROM prices").fetchone()[0]
+        finally:
+            c.close()
+    except Exception:
+        return None
+
+
+def _tenter_vivant():
+    """Mise à jour automatique : si la base Neon contient une copie des prix HDX plus récente que celle embarquée, on la
+    copie dans un fichier SQLite temporaire et on s'en sert. Toute panne (Neon, disque…) laisse l'application sur la
+    copie embarquée (data/prices.db) : jamais d'erreur visible pour l'utilisateur."""
+    if time.time() - _live["verif"] < VERIF_VIVANT_S:
+        return
+    with _verrou:
+        _live["verif"] = time.time()
+        if _live["chemin"] and not Path(_live["chemin"]).exists():     # /tmp vidé : on repart de zéro
+            _live.update(version=None, chemin=None, date_max=None)
+            _renvoyer_connexion()
+        try:
+            etat = store.etat_prix_hdx()
+            if not etat or not etat.get("version") or etat["version"] == _live["version"]:
+                return
+            embarquee = _date_max_fichier(DB_PATH) if Path(DB_PATH).exists() else None
+            if embarquee and etat["date_max"] and etat["date_max"] < embarquee:
+                return                                                   # la copie Neon est plus ancienne que celle embarquée
+            rows = store.lire_prix_hdx()
+            if not rows:
+                return
+            hdx.ecrire_sqlite([tuple(r) for r in rows], CHEMIN_VIVANT)
+        except Exception:
+            return
+        _live.update(version=etat["version"], chemin=str(CHEMIN_VIVANT), date_max=etat["date_max"])
+        _renvoyer_connexion()
+
+
+def _renvoyer_connexion():
+    global _conn
+    if _conn is not None:
+        try:
+            _conn.close()
+        except Exception:
+            pass
+    _conn = None
+    _base_lists.cache_clear()
+
+
+def source_prix():
+    """Pour /api/health : d'où viennent les prix HDX utilisés en ce moment."""
+    if _live["chemin"]:
+        return {"source": "neon", "date_max": _live["date_max"], "version": _live["version"]}
+    return {"source": "embarquee", "date_max": _date_max_fichier(DB_PATH) if Path(DB_PATH).exists() else None}
 
 
 def db():
     """Connexion en lecture seule (le disque de Vercel est en lecture seule)."""
     global _conn
+    _tenter_vivant()
     if _conn is None:
-        if not Path(DB_PATH).exists():
-            raise FileNotFoundError("Base de prix absente : lancez scripts/build_data.py (voir README).")
-        uri = f"file:{Path(DB_PATH).resolve().as_posix()}?mode=ro&immutable=1"
-        _conn = sqlite3.connect(uri, uri=True, check_same_thread=False)
+        with _verrou:
+            if _conn is None:
+                chemin = _live["chemin"] or DB_PATH
+                if not Path(chemin).exists():
+                    raise FileNotFoundError("Base de prix absente : lancez python -m agriprix.sync --fichier data/prices.db (voir README).")
+                uri = f"file:{Path(chemin).resolve().as_posix()}?mode=ro&immutable=1"
+                _conn = sqlite3.connect(uri, uri=True, check_same_thread=False)
     return _conn
 
 
 def reset_db():
-    global _conn
-    if _conn is not None:
-        _conn.close()
-    _conn = None
-    _base_lists.cache_clear()
+    with _verrou:
+        _renvoyer_connexion()
+        _live.update(verif=0.0, version=None, chemin=None, date_max=None)
 
 
 def fmt(n):

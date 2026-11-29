@@ -6,10 +6,12 @@
   GET  /api/prix         prix d'une zone (HDX croisé avec les contributions)
   POST /api/contribuer   un prix donné volontairement
   POST /api/extraire     voix/texte -> champs pour pré-remplir le formulaire de contribution
+  GET  /api/cron/hdx     mise à jour des prix HDX (tâche planifiée, protégée par CRON_SECRET)
   GET  /api/health       état des clés et des bases
 
 Aucun état n'est gardé sur le serveur (Vercel) : l'état du dialogue circule dans `state`.
 """
+import hmac
 import json
 import os
 from pathlib import Path
@@ -18,7 +20,7 @@ from fastapi import FastAPI, File, Form, Request, UploadFile
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from agriprix import api, core, services, store
+from agriprix import api, core, services, store, sync
 
 app = FastAPI(title="Dagbé")
 PUBLIC = Path(__file__).parent / "public"
@@ -130,6 +132,19 @@ async def extraire(text: str = Form(None), audio: UploadFile = File(None)):
     return api.extraire_contribution(texte, services.extraire_llm(texte))
 
 
+@app.get("/api/cron/hdx")
+def cron_hdx(request: Request):
+    """Appelée chaque jour par la tâche planifiée Vercel (vercel.json) : API HDX -> base Neon."""
+    secret = os.getenv("CRON_SECRET", "")
+    if not secret:
+        return JSONResponse({"erreur": "CRON_SECRET absent"}, status_code=503)
+    if not hmac.compare_digest(request.headers.get("authorization", ""), f"Bearer {secret}"):
+        return JSONResponse({"erreur": "non autorisé"}, status_code=401)
+    r = sync.executer(ecrire_neon=True)
+    core._live["verif"] = 0.0   # cette instance relit la nouvelle copie dès la prochaine requête
+    return JSONResponse(r, status_code=200 if r["ok"] else 502)
+
+
 @app.get("/api/health")
 def health():
     try:
@@ -144,7 +159,13 @@ def health():
             collecte["ok"] = True
         except store.StoreIndisponible as e:
             collecte["detail"] = str(e)
-    return {"base": base, "collecte": collecte, "asr": bool(os.getenv("GROQ_API_KEY")), "llm": bool(os.getenv("GEMINI_API_KEY")),
+    prix_hdx = core.source_prix()
+    if collecte["configuree"]:
+        try:
+            prix_hdx["synchro"] = store.etat_prix_hdx()
+        except store.StoreIndisponible:
+            pass
+    return {"base": base, "prix_hdx": prix_hdx, "collecte": collecte, "asr": bool(os.getenv("GROQ_API_KEY")), "llm": bool(os.getenv("GEMINI_API_KEY")),
             "tts": bool(os.getenv("GEMINI_API_KEY")),
             "hypotheses": {"transport_fcfa_par_kg_km": core.TRANSPORT_FCFA_PAR_KG_KM, "distance_max_km": core.MAX_DISTANCE_KM}}
 

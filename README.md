@@ -51,13 +51,42 @@ DELETE FROM contributions WHERE id = 123;                    -- supprimer
 Sans `DATABASE_URL`, tout le reste fonctionne ; seul l'envoi d'une contribution répond « collecte pas encore activée ».
 Pour tester en local sans Postgres : `DATABASE_URL=sqlite:///contrib.db`.
 
-## 1. Préparer les données (une seule fois, sur votre machine)
+## 1. Préparer les données
 
+Plus besoin de télécharger le CSV : la mise à jour se fait directement depuis l'API HDX HAPI.
+
+1. **Identifiant HDX (gratuit, sans compte).** Dans un navigateur, ouvrir
+   `https://hapi.humdata.org/api/v2/encode_app_identifier?application=dagbe&email=VOTRE_EMAIL` et copier la valeur renvoyée
+   (ou simplement définir `HDX_EMAIL`, l'identifiant est alors calculé).
+2. **Première copie embarquée (une fois, sur votre machine).**
 ```bash
-python scripts/build_data.py ~/Downloads/hdx_hapi_food_price_ben.csv
+export HDX_APP_IDENTIFIER=...      # ou HDX_EMAIL=...
+python -m agriprix.sync --sans-neon --fichier data/prices.db
 ```
-Crée `data/prices.db` (prix au kilo, 15 derniers mois, quelques Mo). **Ce fichier doit être versionné** : c'est lui
-que Vercel déploie. Le script affiche les produits, zones et le nombre de zones avec coordonnées.
+Cela crée `data/prices.db` (prix au kilo, 15 derniers mois). **Ce fichier est versionné** : c'est la copie de secours que
+Vercel déploie. L'ancienne méthode (`scripts/build_data.py` sur un CSV) reste disponible en dépannage.
+
+### Mise à jour automatique des prix HDX
+
+```
+HDX HAPI (WFP) ──► python -m agriprix.sync ──► table prix_hdx dans Neon ──► l'application (relue toutes les 5 min)
+                                          └──► data/prices.db (copie de secours, versionnée seulement si elle change)
+```
+* **Où ça tourne.** Deux déclencheurs, au choix ou ensemble :
+  * **GitHub Actions** (recommandé, pas de limite de durée) : `.github/workflows/sync-hdx.yml`, chaque jour. Secrets à créer
+    dans GitHub : `DATABASE_URL` et `HDX_APP_IDENTIFIER` (ou `HDX_EMAIL`). Lancement manuel possible (onglet *Actions*).
+  * **Tâche planifiée Vercel** : `vercel.json` appelle `/api/cron/hdx` chaque jour à 4 h. Définir `CRON_SECRET` (longue chaîne
+    aléatoire) dans les variables Vercel. Attention : une fonction Vercel a une durée maximale ; si le téléchargement dépasse
+    la limite, la tâche échoue sans rien casser et GitHub Actions prend le relais.
+* **Garde-fous.** Une mise à jour est refusée si elle contient trop peu de lignes (< 200), si le nombre de lignes chute de plus
+  de moitié, ou si le relevé le plus récent est plus ancien qu'avant. La copie précédente reste alors en place et l'échec est noté.
+  `--force` passe outre.
+* **Résilience (règle des mentors).** Neon injoignable, HDX en panne ou mise à jour refusée : l'application répond avec la
+  dernière copie valide, puis avec `data/prices.db`. Une copie Neon plus ancienne que celle embarquée est ignorée.
+* **Suivi.** `GET /api/health` affiche `prix_hdx` : source utilisée (`neon` ou `embarquee`), date du relevé le plus récent,
+  dernière synchronisation et son résultat.
+* **Commandes utiles.** `python -m agriprix.sync` (API → Neon, `DATABASE_URL` requise) ; sans `DATABASE_URL` ni `--fichier`,
+  c'est une simulation qui n'écrit rien ; `--sans-neon`, `--fichier chemin`, `--force`.
 
 ## 2. Lancer en local
 
@@ -94,6 +123,7 @@ Réglages optionnels (variables d'environnement) : `TTS_MODELS`, `TTS_VOICE` (ex
 - Un prix de plus de 90 jours (par rapport au plus récent du produit) n'est pas proposé comme alternative.
 - Produits reconnus : synonymes français dans `agriprix/core.py` (`SYNONYMS`) ; à compléter avec la liste réelle.
 
+Sécurité : ne jamais mettre les clés dans le code ni sur GitHub ; révoquer toute clé déjà exposée.
 
 ## Noms de produits en français
 

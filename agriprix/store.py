@@ -65,6 +65,10 @@ def _connexion():
                       f"status TEXT NOT NULL, created_at TEXT NOT NULL)")
             c.execute(f"CREATE TABLE IF NOT EXISTS ajouts(id {serial}, kind TEXT NOT NULL, name TEXT NOT NULL, "
                       f"lat {reel}, lon {reel}, created_at TEXT NOT NULL)")
+            c.execute(f"CREATE TABLE IF NOT EXISTS prix_hdx(product TEXT, zone TEXT, market TEXT, unit TEXT, currency TEXT, "
+                      f"price {reel}, price_type TEXT, date TEXT, price_flag TEXT, lat {reel}, lon {reel})")
+            c.execute(f"CREATE TABLE IF NOT EXISTS synchro(id {serial}, started_at TEXT NOT NULL, ok INTEGER NOT NULL, "
+                      f"lignes INTEGER, date_max TEXT, message TEXT)")
             c.commit()
             _pret.add(url)
         return c, ph
@@ -157,3 +161,48 @@ def maj_contribution(ident, statut=None, produit=None, zone=None):
             c.execute(f"UPDATE contributions SET zone={ph} WHERE id={ph}", (zone, ident))
         c.commit()
     _executer(f)
+
+
+# ----------------------------------------------------------------------------- copie des prix HDX (mise à jour automatique)
+def remplacer_prix_hdx(lignes, date_max, message=""):
+    """Remplace toute la copie des prix HDX en une seule transaction (tout ou rien) et note la synchronisation réussie."""
+    def f(c, ph):
+        cur = c.cursor()
+        cur.execute("DELETE FROM prix_hdx")
+        cur.executemany(f"INSERT INTO prix_hdx VALUES({','.join([ph] * 11)})", lignes)
+        cur.execute(f"INSERT INTO synchro(started_at, ok, lignes, date_max, message) VALUES({','.join([ph] * 5)})",
+                    (iso(maintenant()), 1, len(lignes), date_max, message))
+        c.commit()
+    _executer(f)
+
+
+def noter_echec(message):
+    def f(c, ph):
+        c.execute(f"INSERT INTO synchro(started_at, ok, lignes, date_max, message) VALUES({','.join([ph] * 5)})",
+                  (iso(maintenant()), 0, None, None, str(message)[:300]))
+        c.commit()
+    try:
+        _executer(f)
+    except StoreIndisponible:
+        pass
+
+
+def lire_prix_hdx():
+    def f(c, ph):
+        return c.execute("SELECT product, zone, market, unit, currency, price, price_type, date, price_flag, lat, lon "
+                         "FROM prix_hdx").fetchall()
+    return _executer(f)
+
+
+def etat_prix_hdx():
+    """{'version', 'date_max', 'lignes', 'date', 'dernier_essai_ok', 'dernier_essai', 'message'} ; None si jamais synchronisé.
+    `version` change à chaque synchronisation réussie."""
+    def f(c, ph):
+        ok = c.execute("SELECT id, started_at, lignes, date_max FROM synchro WHERE ok=1 ORDER BY id DESC LIMIT 1").fetchone()
+        der = c.execute("SELECT started_at, ok, message FROM synchro ORDER BY id DESC LIMIT 1").fetchone()
+        return ok, der
+    ok, der = _executer(f)
+    if not ok:
+        return None if not der else {"version": None, "dernier_essai": der[0], "dernier_essai_ok": bool(der[1]), "message": der[2]}
+    return {"version": ok[0], "date": ok[1], "lignes": ok[2], "date_max": ok[3],
+            "dernier_essai": der[0], "dernier_essai_ok": bool(der[1]), "message": der[2]}

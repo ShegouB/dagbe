@@ -172,3 +172,22 @@ Avant diffusion publique, utiliser des photos libres de droits (par exemple Pexe
 ## Ordinateur
 
 À partir de 900 px de large, la page passe en pleine largeur (navigation en haut, accueil en deux colonnes, verdict à gauche et détails à droite, prix en grille, formulaire en deux colonnes) et affiche un QR code « Ouvrir sur votre téléphone ». Le QR est généré dans le navigateur (`public/qr.js`, bibliothèque MIT de Kazuhiko Arase), sans service externe. En dessous de 900 px, la mise en page téléphone est inchangée.
+
+
+## Canal WhatsApp (simulation et bac à sable Twilio)
+
+Même moteur que l'application (`core.conseiller`) : seule la porte d'entrée change (`agriprix/canal.py`).
+Le producteur envoie un message **vocal ou écrit** ; Dagbé répond en texte et, pour un vocal, répète d'abord ce qu'il a compris
+(« 🎙️ J'ai compris : … »). Si une information manque, il pose une question et se souvient de la conversation pendant 30 minutes
+(base Neon, sous une empreinte du numéro : le numéro n'est jamais enregistré). Sans base Neon, chaque message est traité seul.
+Commandes : *bonjour* / *aide* (accueil), *nouveau* (recommencer).
+
+1. **Simulation (aucun compte)** : ouvrir `/whatsapp.html` (lien dans Réglages). Bulles de discussion, micro, bouton « Écouter ».
+2. **Vrai WhatsApp via le bac à sable Twilio** (gratuit, pour la démonstration) :
+   * Créer un compte Twilio, ouvrir *Messaging → Try it out → Send a WhatsApp message* ; envoyer le message « join … » affiché
+     au numéro du bac à sable depuis son téléphone.
+   * Dans la page *Sandbox settings*, champ « When a message comes in » : `https://VOTRE-SITE.vercel.app/api/whatsapp`, méthode POST.
+   * Variables Vercel : `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` (la signature `X-Twilio-Signature` est vérifiée : sans jeton
+     ou signature invalide, la requête est refusée) ; `PUBLIC_URL=https://VOTRE-SITE.vercel.app` si le site est derrière un domaine personnalisé.
+   * Limites actuelles : réponse en **texte** seulement (pas de note vocale en retour : WhatsApp n'accepte pas le WAV produit par
+     la synthèse, il faudrait une conversion en OGG/MP3) ; le bac à sable n'accepte que les numéros qui ont envoyé le code « join ».

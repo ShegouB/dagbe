@@ -396,3 +396,5 @@ form input.libre{display:block;width:100%;margin-top:8px;padding:0 16px;min-heig
   .ligne-bouton:hover{background:var(--fond)}
   .selecteur:hover{background:rgba(255,255,255,.2)}
 }
+
+a.ligne-bouton{display:block;text-decoration:none}

@@ -6,6 +6,8 @@
   GET  /api/prix         prix d'une zone (HDX croisé avec les contributions)
   POST /api/contribuer   un prix donné volontairement
   POST /api/extraire     voix/texte -> champs pour pré-remplir le formulaire de contribution
+  POST /api/whatsapp     webhook Twilio (bac à sable WhatsApp) : message vocal ou écrit -> réponse
+  POST /api/whatsapp/simuler  même chose pour la page de simulation /whatsapp.html
   GET  /api/cron/hdx     mise à jour des prix HDX (tâche planifiée, protégée par CRON_SECRET)
   GET  /api/health       état des clés et des bases
 
@@ -17,10 +19,11 @@ import os
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, Request, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from agriprix import api, core, services, store, sync
+from agriprix import api, canal, core, services, store, sync
 
 app = FastAPI(title="Dagbé")
 PUBLIC = Path(__file__).parent / "public"
@@ -130,6 +133,40 @@ async def extraire(text: str = Form(None), audio: UploadFile = File(None)):
     if not texte:
         return JSONResponse({"erreur": "Je n'ai rien entendu."}, status_code=422)
     return api.extraire_contribution(texte, services.extraire_llm(texte))
+
+
+@app.post("/api/whatsapp")
+async def whatsapp(request: Request):
+    """Webhook Twilio. La signature est vérifiée : sans TWILIO_AUTH_TOKEN, ou si elle ne correspond pas, on refuse."""
+    jeton, sid = os.getenv("TWILIO_AUTH_TOKEN", ""), os.getenv("TWILIO_ACCOUNT_SID", "")
+    if not jeton:
+        return Response("TWILIO_AUTH_TOKEN absent", status_code=503)
+    params = {k: str(v) for k, v in (await request.form()).items()}
+    base = os.getenv("PUBLIC_URL", "").rstrip("/") or f"https://{request.headers.get('x-forwarded-host') or request.headers.get('host', '')}"
+    url = base + request.url.path + (("?" + request.url.query) if request.url.query else "")
+    if not canal.signature_valide(url, params, request.headers.get("x-twilio-signature", ""), jeton):
+        return Response("signature invalide", status_code=403)
+    cle = canal.cle_conversation("whatsapp", params.get("From", "?"))
+    audio = None
+    if params.get("NumMedia", "0") not in ("", "0") and params.get("MediaContentType0", "").startswith("audio"):
+        try:
+            if not sid:
+                raise services.ServiceIndisponible("TWILIO_ACCOUNT_SID absent")
+            audio = await run_in_threadpool(canal.telecharger_media, params.get("MediaUrl0", ""), sid, jeton)
+        except services.ServiceIndisponible:
+            return Response(canal.twiml("Je n'arrive pas à récupérer votre message vocal. Écrivez votre demande, s'il vous plaît."),
+                            media_type="application/xml")
+    r = await run_in_threadpool(canal.traiter, cle, params.get("Body"), audio, "audio.ogg")
+    return Response(canal.twiml(r["texte"]), media_type="application/xml")
+
+
+@app.post("/api/whatsapp/simuler")
+async def whatsapp_simuler(session: str = Form(...), text: str = Form(None), audio: UploadFile = File(None)):
+    """Page /whatsapp.html : mêmes réponses que sur WhatsApp, sans compte ni téléphone."""
+    cle = canal.cle_conversation("simulation", session[:64])
+    data = await audio.read() if audio is not None else None
+    r = await run_in_threadpool(canal.traiter, cle, text, data, (audio.filename if audio is not None else None) or "audio.webm")
+    return JSONResponse(r)
 
 
 @app.get("/api/cron/hdx")

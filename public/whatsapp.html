@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#075e54">
+<title>Dagbé sur WhatsApp (simulation)</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<style>
+.rond[hidden]{display:none}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#d8dfdb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#111b21}
+.tel{position:fixed;inset:0;max-width:520px;margin:0 auto;display:flex;flex-direction:column;background:#efeae2;overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,.18)}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));background:#075e54;color:#fff}
+header a{color:#fff;text-decoration:none;font-size:22px;line-height:1;padding:4px 6px}
+header img{width:40px;height:40px;border-radius:50%;background:#fff}
+header b{display:block;font-size:1.05rem}
+header small{opacity:.8;font-size:.78rem}
+.bandeau{background:#fff3c4;color:#5c4a00;font-size:.78rem;text-align:center;padding:6px 12px}
+#fil{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth;
+  background-image:radial-gradient(rgba(0,0,0,.04) 1px,transparent 1px);background-size:18px 18px}
+.m{max-width:84%;padding:7px 10px 6px;border-radius:10px;font-size:.95rem;line-height:1.38;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.m.bot{align-self:flex-start;background:#fff;border-top-left-radius:2px}
+.m.moi{align-self:flex-end;background:#d9fdd3;border-top-right-radius:2px}
+.m time{display:block;text-align:right;font-size:.66rem;color:#667781;margin-top:2px}
+.m button{display:inline-flex;align-items:center;gap:6px;margin-top:6px;border:0;background:#e9f7ef;color:#075e54;border-radius:16px;padding:6px 12px;font-weight:700;font-size:.82rem;cursor:pointer}
+.ecrit{align-self:flex-start;background:#fff;border-radius:10px;padding:8px 14px;color:#667781;font-size:.85rem;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+form{display:flex;align-items:flex-end;gap:8px;padding:8px 10px;padding-bottom:max(8px,env(safe-area-inset-bottom));background:#f0f2f5}
+textarea{flex:1;resize:none;border:0;border-radius:22px;padding:11px 16px;font:inherit;font-size:1rem;max-height:110px;outline:none}
+.rond{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#00a884;color:#fff;display:grid;place-items:center;cursor:pointer}
+.rond svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rond.rec{background:#e53935;animation:p 1s infinite}
+@keyframes p{50%{box-shadow:0 0 0 8px rgba(229,57,53,.25)}}
+.rond:focus-visible,textarea:focus-visible,.m button:focus-visible{outline:3px solid #ffc83d;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="tel">
+  <header>
+    <a href="/" aria-label="Retour à Dagbé">‹</a>
+    <img src="/logo.png" alt="">
+    <div><b>Dagbé</b><small id="etat">en ligne</small></div>
+  </header>
+  <div class="bandeau">Simulation de WhatsApp : mêmes réponses que sur le vrai numéro, sans compte ni téléphone.</div>
+  <div id="fil" role="log" aria-live="polite"></div>
+  <form id="f" autocomplete="off">
+    <textarea id="t" rows="1" placeholder="Écrire un message" aria-label="Message"></textarea>
+    <button class="rond" id="envoi" type="submit" aria-label="Envoyer" hidden><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></svg></button>
+    <button class="rond" id="mic" type="button" aria-label="Enregistrer un message vocal"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+  </form>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+let session; try { session = sessionStorage.getItem("wa-session"); if (!session) { session = crypto.randomUUID(); sessionStorage.setItem("wa-session", session); } } catch (e) { session = String(Math.random()).slice(2); }
+const fil = $("fil"), t = $("t"), mic = $("mic"), envoi = $("envoi");
+const heure = () => new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+const echapper = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const gras = (s) => echapper(s).replace(/\*([^*\n]+)\*/g, "<b>$1</b>");   // *gras* comme sur WhatsApp
+
+function bulle(cote, texte, vocal) {
+  const d = document.createElement("div"); d.className = "m " + cote;
+  d.innerHTML = gras(texte) + "<time>" + heure() + "</time>";
+  if (vocal) {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = "🔊 Écouter";
+    b.addEventListener("click", () => ecouter(vocal, b)); d.insertBefore(b, d.querySelector("time"));
+  }
+  fil.append(d); fil.scrollTop = fil.scrollHeight; return d;
+}
+let lecteur = null;
+async function ecouter(texte, b) {
+  try {
+    if (lecteur) lecteur.pause();
+    b.textContent = "… chargement";
+    const fd = new FormData(); fd.append("text", texte);
+    const r = await fetch("/api/tts", { method: "POST", body: fd });
+    if (!r.ok) throw new Error();
+    lecteur = new Audio(URL.createObjectURL(await r.blob())); await lecteur.play();
+  } catch (e) {
+    if ("speechSynthesis" in window) { const u = new SpeechSynthesisUtterance(texte); u.lang = "fr-FR"; speechSynthesis.speak(u); }
+  } finally { b.textContent = "🔊 Écouter"; }
+}
+
+async function envoyer(fd, affiche) {
+  if (affiche) bulle("moi", affiche);
+  fd.append("session", session);
+  const attente = document.createElement("div"); attente.className = "ecrit"; attente.textContent = "Dagbé écrit…"; fil.append(attente); fil.scrollTop = fil.scrollHeight;
+  $("etat").textContent = "en train d'écrire…";
+  try {
+    const r = await fetch("/api/whatsapp/simuler", { method: "POST", body: fd });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json(); attente.remove(); bulle("bot", d.texte, d.status === "ok" ? d.vocal : null);
+  } catch (e) { attente.remove(); bulle("bot", "Je n'arrive pas à répondre pour le moment. Réessayez dans un instant."); }
+  $("etat").textContent = "en ligne";
+}
+
+function texteEnvoi() {
+  const v = t.value.trim(); if (!v) return;
+  t.value = ""; maj(); const fd = new FormData(); fd.append("text", v); envoyer(fd, v);
+}
+$("f").addEventListener("submit", (e) => { e.preventDefault(); texteEnvoi(); });
+t.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); texteEnvoi(); } });
+function maj() { const a = t.value.trim().length > 0; envoi.hidden = !a; mic.hidden = a; t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 110) + "px"; }
+t.addEventListener("input", maj);
+
+// message vocal : un appui pour commencer, un appui pour envoyer
+let rec = null, morceaux = [], debut = 0;
+mic.addEventListener("click", async () => {
+  if (rec) { rec.stop(); return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder) { bulle("bot", "Ce navigateur ne permet pas l'enregistrement. Écrivez votre message."); return; }
+  let flux;
+  try { flux = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) { bulle("bot", "Le micro est refusé. Autorisez-le dans le navigateur ou écrivez votre message."); return; }
+  morceaux = []; rec = new MediaRecorder(flux); debut = Date.now();
+  rec.ondataavailable = (e) => e.data.size && morceaux.push(e.data);
+  rec.onstop = () => {
+    flux.getTracks().forEach((p) => p.stop()); mic.classList.remove("rec");
+    const dur = Math.max(1, Math.round((Date.now() - debut) / 1000)), type = rec.mimeType || "audio/webm"; rec = null;
+    const fd = new FormData(); fd.append("audio", new Blob(morceaux, { type }), "audio." + (type.includes("mp4") ? "m4a" : "webm"));
+    envoyer(fd, "🎙️ Message vocal (" + dur + " s)");
+  };
+  rec.start(); mic.classList.add("rec");
+});
+
+// accueil : le texte vient du serveur (une seule source), comme au premier message sur WhatsApp
+{ const fd = new FormData(); fd.append("text", "bonjour"); envoyer(fd, null); }
+</script>
+</body>
+</html>

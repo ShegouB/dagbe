@@ -69,6 +69,7 @@ def _connexion():
                       f"price {reel}, price_type TEXT, date TEXT, price_flag TEXT, lat {reel}, lon {reel})")
             c.execute(f"CREATE TABLE IF NOT EXISTS synchro(id {serial}, started_at TEXT NOT NULL, ok INTEGER NOT NULL, "
                       f"lignes INTEGER, date_max TEXT, message TEXT)")
+            c.execute("CREATE TABLE IF NOT EXISTS conversations(id TEXT PRIMARY KEY, state TEXT NOT NULL, updated_at TEXT NOT NULL)")
             c.commit()
             _pret.add(url)
         return c, ph
@@ -206,3 +207,38 @@ def etat_prix_hdx():
         return None if not der else {"version": None, "dernier_essai": der[0], "dernier_essai_ok": bool(der[1]), "message": der[2]}
     return {"version": ok[0], "date": ok[1], "lignes": ok[2], "date_max": ok[3],
             "dernier_essai": der[0], "dernier_essai_ok": bool(der[1]), "message": der[2]}
+
+
+# ----------------------------------------------------------------------------- conversations (WhatsApp : pas de navigateur pour garder l'état)
+def lire_conversation(cle, minutes=30):
+    """État du dialogue d'un correspondant (clé = empreinte du numéro, jamais le numéro), ou None s'il a plus de `minutes`."""
+    depuis = iso(maintenant() - timedelta(minutes=minutes))
+
+    def f(c, ph):
+        return c.execute(f"SELECT state FROM conversations WHERE id={ph} AND updated_at>={ph}", (cle, depuis)).fetchone()
+    r = _executer(f)
+    if not r:
+        return None
+    try:
+        import json
+        return json.loads(r[0])
+    except ValueError:
+        return None
+
+
+def ecrire_conversation(cle, etat):
+    import json
+
+    def f(c, ph):
+        c.execute(f"INSERT INTO conversations(id, state, updated_at) VALUES({ph},{ph},{ph}) "
+                  f"ON CONFLICT(id) DO UPDATE SET state=excluded.state, updated_at=excluded.updated_at",
+                  (cle, json.dumps(etat, ensure_ascii=False), iso(maintenant())))
+        c.commit()
+    _executer(f)
+
+
+def effacer_conversation(cle):
+    def f(c, ph):
+        c.execute(f"DELETE FROM conversations WHERE id={ph}", (cle,))
+        c.commit()
+    _executer(f)

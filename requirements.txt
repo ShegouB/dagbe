@@ -3,3 +3,4 @@ python-multipart
 requests
 uvicorn
 psycopg[binary]
+python-dotenv

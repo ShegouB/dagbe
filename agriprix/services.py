@@ -6,6 +6,7 @@
 
 Les clés ne sont lues que dans les variables d'environnement, jamais écrites dans le code.
 """
+
 import base64
 import io
 import json
@@ -15,7 +16,9 @@ import wave
 
 import requests
 
-GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+GEMINI_URL = (
+    "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+)
 GROQ_URL = "https://api.groq.com/openai/v1/audio/transcriptions"
 
 
@@ -29,7 +32,9 @@ def modeles_llm():
 
 
 def modeles_tts():
-    return _liste("TTS_MODELS", "gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts")
+    return _liste(
+        "TTS_MODELS", "gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts"
+    )
 
 
 def voix_tts():
@@ -51,11 +56,21 @@ def transcrire(audio_bytes, filename="audio.webm", vocabulaire=""):
     ext = os.path.splitext(filename or "")[1].lower()
     if ext not in AUDIO_OK:
         filename = "audio.webm"
-    data = {"model": "whisper-large-v3", "language": "fr", "response_format": "json", "temperature": "0"}
+    data = {
+        "model": "whisper-large-v3",
+        "language": "fr",
+        "response_format": "json",
+        "temperature": "0",
+    }
     if vocabulaire:
         data["prompt"] = vocabulaire[:800]
-    r = requests.post(GROQ_URL, headers={"Authorization": f"Bearer {key}"},
-                      files={"file": (filename, audio_bytes)}, data=data, timeout=45)
+    r = requests.post(
+        GROQ_URL,
+        headers={"Authorization": f"Bearer {key}"},
+        files={"file": (filename, audio_bytes)},
+        data=data,
+        timeout=45,
+    )
     if r.status_code != 200:
         raise ServiceIndisponible(f"Whisper {r.status_code}")
     return (r.json().get("text") or "").strip()
@@ -70,21 +85,34 @@ Répondez UNIQUEMENT par un objet JSON avec exactement ces clés :
 - prix_propose_kilo : prix par kilo proposé au producteur en FCFA (nombre), sinon null
 - cout_revient_kilo : coût de production ou de revient du producteur par kilo en FCFA (nombre), sinon null
 N'inventez JAMAIS une valeur absente : mettez null."""
+CONSIGNE_LOCALE = """
+La demande est écrite en {langue}. Copiez le nom du produit et du lieu tels qu'ils sont écrits (ne les traduisez pas).
+Attention aux nombres : « 1 500 » ou « 1.500 » désignent mille cinq cents.""".strip()
+NOMS_LANGUES = {"fon": "fon", "yo": "yoruba"}
 CLES = ("produit", "quantite_kg", "lieu", "prix_propose_kilo", "cout_revient_kilo")
 
 
-def extraire_llm(texte):
+def extraire_llm(texte, langue="fr"):
     """Dict des CLES, ou None si le LLM est indisponible (le calcul retombe alors sur les règles locales)."""
     key = os.getenv("GEMINI_API_KEY")
     if not key:
         return None
-    corps = {"systemInstruction": {"parts": [{"text": CONSIGNE}]},
-             "contents": [{"role": "user", "parts": [{"text": texte}]}],
-             "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
+    consigne = CONSIGNE
+    if langue in NOMS_LANGUES:
+        consigne += "\n" + CONSIGNE_LOCALE.format(langue=NOMS_LANGUES[langue])
+    corps = {
+        "systemInstruction": {"parts": [{"text": consigne}]},
+        "contents": [{"role": "user", "parts": [{"text": texte}]}],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0},
+    }
     for modele in modeles_llm():
         try:
-            r = requests.post(GEMINI_URL.format(model=modele), headers={"x-goog-api-key": key},
-                              json=corps, timeout=15)
+            r = requests.post(
+                GEMINI_URL.format(model=modele),
+                headers={"x-goog-api-key": key},
+                json=corps,
+                timeout=15,
+            )
             if r.status_code != 200:
                 continue
             txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
@@ -112,13 +140,33 @@ def synthese_wav(texte):
     key = os.getenv("GEMINI_API_KEY")
     if not key:
         raise ServiceIndisponible("GEMINI_API_KEY manquante")
-    corps = {"contents": [{"parts": [{"text": "Lisez ce texte en français, d'une voix posée, claire et chaleureuse : " + texte}]}],
-             "generationConfig": {"responseModalities": ["AUDIO"],
-                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voix_tts()}}}}}
+    corps = {
+        "contents": [
+            {
+                "parts": [
+                    {
+                        "text": "Lisez ce texte en français, d'une voix posée, claire et chaleureuse : "
+                        + texte
+                    }
+                ]
+            }
+        ],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {
+                "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voix_tts()}}
+            },
+        },
+    }
     derniere = "aucun modèle"
     for modele in modeles_tts():
         try:
-            r = requests.post(GEMINI_URL.format(model=modele), headers={"x-goog-api-key": key}, json=corps, timeout=40)
+            r = requests.post(
+                GEMINI_URL.format(model=modele),
+                headers={"x-goog-api-key": key},
+                json=corps,
+                timeout=40,
+            )
             if r.status_code != 200:
                 derniere = f"{modele} {r.status_code}"
                 continue

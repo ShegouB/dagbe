@@ -4,6 +4,7 @@ On ne mesure pas le taux d'erreur de mots : une phrase mal transcrite mais bien 
 et une phrase propre avec un prix faux est un échec grave. Une valeur INVENTÉE (attendu : rien, obtenu :
 une valeur) est comptée à part, car c'est l'erreur que Dagbé s'interdit.
 """
+
 import csv
 import glob
 import os
@@ -13,12 +14,20 @@ import unicodedata
 CHAMPS = ("produit", "quantite_kg", "lieu", "prix_propose_kilo", "cout_revient_kilo")
 AUDIO = ("wav", "mp3", "m4a", "ogg", "webm", "flac")
 # Noms du même produit au Bénin (le LLM peut renvoyer l'un ou l'autre)
-SYNONYMES = [{"haricot", "niebe", "haricots", "niebes"}, {"mais"}, {"gari"}, {"manioc"}, {"igname"}]
+SYNONYMES = [
+    {"haricot", "niebe", "haricots", "niebes"},
+    {"mais"},
+    {"gari"},
+    {"manioc"},
+    {"igname"},
+]
 
 
 def norm(s):
     s = unicodedata.normalize("NFD", str(s).lower())
-    return re.sub(r"[^a-z0-9]", "", "".join(c for c in s if unicodedata.category(c) != "Mn"))
+    return re.sub(
+        r"[^a-z0-9]", "", "".join(c for c in s if unicodedata.category(c) != "Mn")
+    )
 
 
 def _nombre(v):
@@ -47,7 +56,9 @@ def comparer(champ, attendu, obtenu):
     a, o = norm(attendu), norm(obtenu)
     if a == o or any(a in g and o in g for g in SYNONYMES):
         return "ok"
-    return "ok" if a and o and (a in o or o in a) and min(len(a), len(o)) >= 4 else "faux"
+    return (
+        "ok" if a and o and (a in o or o in a) and min(len(a), len(o)) >= 4 else "faux"
+    )
 
 
 def noter(attendu, obtenu):
@@ -69,22 +80,35 @@ def resume(lignes):
             if x in par[c]:
                 par[c][x] += 1
     tot = lambda k: sum(p[k] for p in par.values())
-    return {"phrases": n, "parfaites": sum(parfait(v) for v in lignes), "inventions": tot("invente"),
-            "faux": tot("faux"), "manques": tot("manque"), "par_champ": par}
+    return {
+        "phrases": n,
+        "parfaites": sum(parfait(v) for v in lignes),
+        "inventions": tot("invente"),
+        "faux": tot("faux"),
+        "manques": tot("manque"),
+        "par_champ": par,
+    }
 
 
 def charger(dossier):
     """Fusionne attendus.csv et a_traduire.csv (par id). Renvoie la liste de dicts."""
+
     def lire(nom):
         with open(os.path.join(dossier, nom), encoding="utf-8-sig", newline="") as f:
             return {r["id"]: r for r in csv.DictReader(f)}
+
     att, tra = lire("attendus.csv"), lire("a_traduire.csv")
     out = []
     for i, a in att.items():
         t = tra.get(i, {})
-        out.append({**a, "traduction_fon": (t.get("traduction_fon") or "").strip(),
-                    "traduction_yoruba": (t.get("traduction_yoruba") or "").strip(),
-                    "locuteur": (t.get("locuteur") or "").strip()})
+        out.append(
+            {
+                **a,
+                "traduction_fon": (t.get("traduction_fon") or "").strip(),
+                "traduction_yoruba": (t.get("traduction_yoruba") or "").strip(),
+                "locuteur": (t.get("locuteur") or "").strip(),
+            }
+        )
     return out
 
 
@@ -104,6 +128,7 @@ def evaluer(lignes, obtenir_texte, extraire, pause=0.0, dormir=None):
     Une exception d'un service est notée « erreur » et NE compte PAS comme une phrase réussie ni comme une invention.
     """
     import time
+
     dormir = dormir or time.sleep
     out = []
     for l in lignes:
@@ -113,9 +138,27 @@ def evaluer(lignes, obtenir_texte, extraire, pause=0.0, dormir=None):
             if texte is None:
                 continue
             ext = extraire(texte)
-            out.append({"id": l["id"], "texte": texte, "extraction": ext, "verdicts": noter(attendu, ext), "erreur": None})
-        except Exception as e:  # service en panne, quota, audio illisible : on garde la trace et on continue
-            out.append({"id": l["id"], "texte": None, "extraction": None, "verdicts": None, "erreur": f"{type(e).__name__}: {e}"})
+            out.append(
+                {
+                    "id": l["id"],
+                    "texte": texte,
+                    "extraction": ext,
+                    "verdicts": noter(attendu, ext),
+                    "erreur": None,
+                }
+            )
+        except (
+            Exception
+        ) as e:  # service en panne, quota, audio illisible : on garde la trace et on continue
+            out.append(
+                {
+                    "id": l["id"],
+                    "texte": None,
+                    "extraction": None,
+                    "verdicts": None,
+                    "erreur": f"{type(e).__name__}: {e}",
+                }
+            )
         if pause:
             dormir(pause)
     return out

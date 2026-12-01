@@ -16,6 +16,7 @@ const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
 };
+let langue = store.get("dagbe-langue") || "fr";   // fr | fon | yo (les langues locales sont proposées si le serveur les active)
 const vibre = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
 function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 const F = (n) => Math.round(Math.abs(n)).toLocaleString("fr-FR").replace(/ /g, " ");
@@ -138,6 +139,7 @@ function signaler(msg, parler) {
 async function demander(fd) {
   setEtat("reflexion");
   if (dialogue) fd.append("state", JSON.stringify(dialogue));
+  fd.append("langue", langue);
   let r, code = "réseau";
   try {
     const rep = await fetch("/api/advice", { method: "POST", body: fd });
@@ -246,11 +248,28 @@ function puce(libelle, valeur, cls) { const p = el("div", "puce " + (cls || ""))
 
 function afficher(r, demo) {
   const f = $("feuille"); f.replaceChildren();
-  app.dataset.vue = (r.status === "needs_info" || r.status === "error") ? "question" : "resultat";
+  app.dataset.vue = (r.status === "needs_info" || r.status === "error" || r.status === "confirm") ? "question" : "resultat";
   if (demo && r.status !== "ok" && r.status !== "success") f.append(el("div", "demo-tag", "Exemple illustratif — chiffres fictifs"));
   const cite = r.transcription ? el("p", "cite", "Vous avez dit : « " + r.transcription + " »") : null;
   if (cite && (r.status === "needs_info" || r.status === "error")) f.append(cite);
 
+  if (r.status === "confirm") {
+    const d = r.donnees || {};
+    const c = el("div", "cle q"); c.append(el("small", "", "Est-ce bien cela ?"));
+    const ph = el("div", "photo-confirm"); ph.innerHTML = picto(r.produit_fr); c.append(ph, el("strong", "", cap(r.produit_fr) + " · " + (d.lieu || "")));
+    f.append(c);
+    const pc = el("div", "puces");
+    pc.append(puce("Quantité", F(d.quantite_kg) + " kg"));
+    if (d.prix_propose_kilo) pc.append(puce("Offre", F(d.prix_propose_kilo) + " F/kg"));
+    f.append(pc);
+    const bt = el("div", "boutons-confirm");
+    const oui = el("button", "ligne-bouton", "Oui"); oui.type = "button";
+    oui.addEventListener("click", () => { const fd = new FormData(); fd.append("confirme", "1"); demander(fd); });
+    const non = el("button", "ligne-bouton", "Non"); non.type = "button";
+    non.addEventListener("click", () => { dialogue = null; setEtat("repos"); afficher({ status: "error", reponse_texte: "D'accord. Redites votre demande, plus lentement." }); });
+    bt.append(oui, non); f.append(bt);
+    return;
+  }
   if (r.status === "needs_info") {
     const d = r.donnees || {};
     const c = el("div", "cle q"); c.append(el("small", "", "Dagbé vous demande"), el("strong", "", (r.questions && r.questions[0]) || r.reponse_texte));
@@ -624,6 +643,12 @@ if (onglet && VUES[onglet]) allerA(onglet);
 if (params.get("zone")) zoneChoisie = params.get("zone");
 
 fetch("/api/health").then((r) => r.json()).then((h) => {
+  const ls = h.langues || ["fr"];
+  if (ls.length > 1) {
+    $("ligne-langue").hidden = false;
+    const sel = $("opt-langue"); sel.value = ls.includes(langue) ? langue : "fr"; langue = sel.value;
+    sel.addEventListener("change", () => { langue = sel.value; store.set("dagbe-langue", langue); dialogue = null; });
+  } else langue = "fr";
   if (h.base && h.base.ok && h.asr && h.llm) return;
   const manque = [];
   if (!h.base || !h.base.ok) manque.push("base de prix");

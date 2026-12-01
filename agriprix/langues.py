@@ -5,7 +5,8 @@ calculs restent déterministes, dans core.py. Une traduction n'est jamais un fai
 répéter ce qui a été compris avant de calculer.
 
 Fournisseurs (clés lues dans l'environnement, jamais dans le code) :
-  - Yodi (traduction fra_Latn <-> fon_Latn / ewe_Latn)   YODI_API_KEY, YODI_URL (défaut https://api.yodi.tg/v1)
+  - Yodi (traduction fra_Latn <-> fon_Latn / ewe_Latn)   YODI_API_KEY, YODI_URL (défaut https://api.yodi.tg/v1) ; route /translations
+    (l'ancienne /ai/translate répond « ROUTE_MOVED » ; la documentation de la nouvelle route n'est pas publiée)
   - Naija Speech API (reconnaissance du yoruba)           NAIJA_ASR_KEY, NAIJA_ASR_URL (défaut https://asr.naijallm.com/v1)
   - Service de reconnaissance du fon compatible OpenAI    FON_ASR_URL, FON_ASR_KEY (facultative), FON_ASR_MODELE
   - Français : Whisper via services.transcrire (GROQ_API_KEY)
@@ -17,7 +18,10 @@ sur sa page de documentation.
 Choix du fournisseur de traduction : variable TRADUCTION_FOURNISSEUR (défaut « yodi »). D'autres s'ajoutent
 avec enregistrer_traducteur() (c'est ce que fait le cahier Colab pour NLLB, qui ne tourne pas sur Vercel).
 """
+
 import os
+import uuid
+from urllib.parse import urlsplit
 
 import requests
 
@@ -50,17 +54,44 @@ def _cle(nom):
 
 
 # ----------------------------------------------------------------------------- traduction
+def _route_deplacee(rep, base):
+    """Adresse complète indiquée par Yodi quand une route a changé (« moved_to »), ou None.
+
+    On ne suit que les chemins /v1/... du même hôte : jamais une adresse externe.
+    """
+    try:
+        nouveau = ((rep.json() or {}).get("meta") or {}).get("moved_to")
+    except ValueError:
+        return None
+    if not isinstance(nouveau, str) or not nouveau.startswith("/v1/") or "//" in nouveau:
+        return None
+    hote = urlsplit(base)
+    return f"{hote.scheme}://{hote.netloc}{nouveau}"
+
+
+def _message_serveur(rep):
+    try:
+        m = (rep.json() or {}).get("message")
+    except ValueError:
+        return ""
+    return str(m)[:80] if m else ""
+
+
 def _yodi_traduire(texte, source, cible):
     if source not in YODI_LANGUES or cible not in YODI_LANGUES:
         raise LangueIndisponible(f"Yodi ne traduit pas {source} -> {cible}")
     base = os.getenv("YODI_URL", YODI_URL).rstrip("/")
-    r = requests.post(f"{base}/ai/translate", timeout=TIMEOUT,
-                      headers={"Authorization": f"Bearer {_cle('YODI_API_KEY')}", "Content-Type": "application/json"},
-                      json={"text": texte, "sourceLang": CODES[source], "targetLang": CODES[cible]})
+    # En-tête d'authentification confirmé par un appel réel (x-api-key) ; Idempotency-Key évite un double débit si on réessaie.
+    entetes = {"x-api-key": _cle("YODI_API_KEY"), "Idempotency-Key": str(uuid.uuid4()), "Content-Type": "application/json"}
+    # Le corps (text, sourceLang, targetLang) vient de l'ancienne route /ai/translate : à confirmer sur /translations.
+    corps = {"text": texte, "sourceLang": CODES[source], "targetLang": CODES[cible]}
+    r = requests.post(f"{base}/translations", headers=entetes, json=corps, timeout=TIMEOUT)
+    if r.status_code == 404 and (nouveau := _route_deplacee(r, base)):
+        r = requests.post(nouveau, headers=entetes, json=corps, timeout=TIMEOUT)
     if r.status_code != 200:
-        raise LangueIndisponible(f"Yodi {r.status_code}")
+        raise LangueIndisponible(f"Yodi {r.status_code} {_message_serveur(r)}".strip())
     data = (r.json() or {}).get("data")
-    # La documentation montre `data` comme une chaîne, mais ses exemples lisent un objet : on accepte les deux.
+    # `data` est une chaîne dans l'ancienne documentation, mais ses exemples lisent un objet : on accepte les deux.
     if isinstance(data, dict):
         data = next((data[k] for k in ("translated", "translation", "translatedText", "text") if isinstance(data.get(k), str)), None)
     if not isinstance(data, str) or not data.strip():
@@ -90,8 +121,13 @@ def traduire(texte, source, cible, fournisseur=None):
 # ----------------------------------------------------------------------------- reconnaissance vocale
 def _transcriptions_openai(url, cle, audio, filename, data):
     headers = {"Authorization": f"Bearer {cle}"} if cle else {}
-    r = requests.post(url.rstrip("/") + "/audio/transcriptions", headers=headers, timeout=TIMEOUT,
-                      files={"file": (filename or "audio.webm", audio)}, data=data)
+    r = requests.post(
+        url.rstrip("/") + "/audio/transcriptions",
+        headers=headers,
+        timeout=TIMEOUT,
+        files={"file": (filename or "audio.webm", audio)},
+        data=data,
+    )
     if r.status_code != 200:
         raise LangueIndisponible(f"reconnaissance vocale {r.status_code}")
     texte = ((r.json() or {}).get("text") or "").strip()
@@ -101,14 +137,21 @@ def _transcriptions_openai(url, cle, audio, filename, data):
 
 
 def _naija_transcrire(audio, filename):
-    return _transcriptions_openai(os.getenv("NAIJA_ASR_URL", NAIJA_URL), _cle("NAIJA_ASR_KEY"), audio, filename,
-                                  {"language": "yo"})  # pas de détection automatique : la langue est obligatoire
+    return _transcriptions_openai(
+        os.getenv("NAIJA_ASR_URL", NAIJA_URL),
+        _cle("NAIJA_ASR_KEY"),
+        audio,
+        filename,
+        {"language": "yo"},
+    )  # pas de détection automatique : la langue est obligatoire
 
 
 def _fon_transcrire(audio, filename):
     url = os.getenv("FON_ASR_URL")
     if not url:
-        raise LangueIndisponible("aucun service de reconnaissance du fon configuré (FON_ASR_URL)")
+        raise LangueIndisponible(
+            "aucun service de reconnaissance du fon configuré (FON_ASR_URL)"
+        )
     data = {"language": "fon"}
     if os.getenv("FON_ASR_MODELE"):
         data["model"] = os.environ["FON_ASR_MODELE"]

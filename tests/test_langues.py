@@ -12,7 +12,9 @@ class Rep:
 
 
 def test_meme_langue_sans_appel(monkeypatch):
-    monkeypatch.setattr(langues.requests, "post", lambda *a, **k: pytest.fail("appel réseau"))
+    monkeypatch.setattr(
+        langues.requests, "post", lambda *a, **k: pytest.fail("appel réseau")
+    )
     assert langues.traduire("bonjour", "fr", "fr") == "bonjour"
     assert langues.comprendre("bonjour", "fr") == "bonjour"
 
@@ -29,18 +31,29 @@ def test_yodi_corps_et_reponse_chaine(monkeypatch):
     def faux(url, **k):
         vu.update(url=url, **k)
         return Rep(200, {"status": "ok", "data": " 250 francs le kilo "})
+
     monkeypatch.setattr(langues.requests, "post", faux)
     assert langues.traduire("…", "fon", "fr") == "250 francs le kilo"
-    assert vu["url"] == "https://api.yodi.tg/v1/ai/translate"
-    assert vu["json"] == {"text": "…", "sourceLang": "fon_Latn", "targetLang": "fra_Latn"}
-    assert vu["headers"]["Authorization"] == "Bearer cle"
+    assert vu["url"] == "https://api.yodi.tg/v1/translations"
+    assert vu["json"] == {
+        "text": "…",
+        "sourceLang": "fon_Latn",
+        "targetLang": "fra_Latn",
+    }
+    assert vu["headers"]["x-api-key"] == "cle" and vu["headers"]["Idempotency-Key"]
 
 
 def test_yodi_reponse_objet_et_inattendue(monkeypatch):
     monkeypatch.setenv("YODI_API_KEY", "cle")
-    monkeypatch.setattr(langues.requests, "post", lambda *a, **k: Rep(200, {"data": {"translated": "ok"}}))
+    monkeypatch.setattr(
+        langues.requests,
+        "post",
+        lambda *a, **k: Rep(200, {"data": {"translated": "ok"}}),
+    )
     assert langues.traduire("a", "fr", "fon") == "ok"
-    monkeypatch.setattr(langues.requests, "post", lambda *a, **k: Rep(200, {"data": 12}))
+    monkeypatch.setattr(
+        langues.requests, "post", lambda *a, **k: Rep(200, {"data": 12})
+    )
     with pytest.raises(langues.LangueIndisponible):
         langues.traduire("a", "fr", "fon")
 
@@ -77,6 +90,7 @@ def test_naija_yoruba(monkeypatch):
     def faux(url, **k):
         vu.update(url=url, **k)
         return Rep(200, {"text": "ẹ ǹ lẹ́", "language": "yo"})
+
     monkeypatch.setattr(langues.requests, "post", faux)
     assert langues.transcrire(b"x", "a.wav", "yo") == "ẹ ǹ lẹ́"
     assert vu["url"] == "https://asr.naijallm.com/v1/audio/transcriptions"
@@ -94,9 +108,13 @@ def test_fon_sans_service_et_avec_service(monkeypatch):
     def faux(url, **k):
         vu.update(url=url, **k)
         return Rep(200, {"text": "mi"})
+
     monkeypatch.setattr(langues.requests, "post", faux)
     assert langues.transcrire(b"x", "a.wav", "fon") == "mi"
-    assert vu["url"] == "http://hote/v1/audio/transcriptions" and vu["data"]["model"] == "kanbior"
+    assert (
+        vu["url"] == "http://hote/v1/audio/transcriptions"
+        and vu["data"]["model"] == "kanbior"
+    )
     assert "headers" in vu and vu["headers"] == {}
 
 
@@ -106,6 +124,39 @@ def test_francais_passe_par_whisper(monkeypatch):
 
     def panne(a, f):
         raise langues.services.ServiceIndisponible("GROQ_API_KEY manquante")
+
     monkeypatch.setattr(langues.services, "transcrire", panne)
     with pytest.raises(langues.LangueIndisponible):
         langues.transcrire(b"x", "a.wav", "fr")
+
+
+def test_yodi_suit_la_route_deplacee_et_pas_une_adresse_externe(monkeypatch):
+    monkeypatch.setenv("YODI_API_KEY", "cle")
+    appels = []
+
+    def faux(url, **k):
+        appels.append(url)
+        if len(appels) == 1:
+            return Rep(404, {"message": "ROUTE_MOVED", "meta": {"moved_to": "/v1/autre"}})
+        return Rep(200, {"data": "ok"})
+
+    monkeypatch.setattr(langues.requests, "post", faux)
+    assert langues.traduire("a", "fon", "fr") == "ok"
+    assert appels == ["https://api.yodi.tg/v1/translations", "https://api.yodi.tg/v1/autre"]
+
+    appels.clear()
+    monkeypatch.setattr(
+        langues.requests,
+        "post",
+        lambda url, **k: appels.append(url) or Rep(404, {"message": "ROUTE_MOVED", "meta": {"moved_to": "//evil.example/x"}}),
+    )
+    with pytest.raises(langues.LangueIndisponible, match="ROUTE_MOVED"):
+        langues.traduire("a", "fon", "fr")
+    assert appels == ["https://api.yodi.tg/v1/translations"]  # pas de seconde requête
+
+
+def test_yodi_quota_epuise_donne_un_message_clair(monkeypatch):
+    monkeypatch.setenv("YODI_API_KEY", "cle")
+    monkeypatch.setattr(langues.requests, "post", lambda *a, **k: Rep(429, {"message": "QUOTA_EXCEEDED"}))
+    with pytest.raises(langues.LangueIndisponible, match="429 QUOTA_EXCEEDED"):
+        langues.traduire("a", "fr", "fon")

@@ -1,5 +1,5 @@
 /* Dagbé — service worker : l'application s'ouvre même sans réseau ; les appels /api ne sont jamais mis en cache. */
-const VERSION = "dagbe-v10";
+const VERSION = "dagbe-v11";
 const SHELL = ["/", "/style.css", "/app.js", "/manifest.json", "/favicon.png", "/logo.png", "/qr.js", "/epi.svg",
                "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
 

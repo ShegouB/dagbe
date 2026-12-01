@@ -207,3 +207,24 @@ Une traduction n'est jamais un fait : le canal doit répéter ce qui a été com
 
 Non vérifié (aucun accès réseau ni aux clés pendant le développement) : les appels réels à Yodi, Naija Speech, NLLB et kanbior. La forme de la réponse de Yodi
 est gérée sous deux formes car sa documentation est ambiguë. Licences : NLLB, MMS-TTS et Naija Speech sont non commerciaux.
+
+## Deux archives à chaque livraison
+
+`python scripts/livrer.py v15 [dossier]` fabrique :
+- `dagbe-principal-<v>.zip` : le projet tel quel (dépôt Vercel indépendant) ;
+- `dagbe-equipe-<v>.zip` : le même code rangé pour le Quality Guard du dépôt de l'équipe : `src/agriprix/`, `src/app.py`,
+  `tests/`, `requirements.txt` à la racine de la session, `docs/dagbe.md` (ce README). Il ne contient ni `scripts/`, ni `vercel.json`, ni `.github/`.
+
+Les archives n'ont pas de dossier racine : on les extrait **dans** le dossier voulu (`unzip -o archive.zip -d 01-agriculture`).
+Elles ne contiennent jamais `.env` ni la vraie base `data/prices.db`.
+
+Disposition équipe : lancer le serveur avec `uvicorn app:app --app-dir src`, les tests avec `PYTHONPATH=src pytest`.
+Avant de pousser : `black . && isort --profile black .` dans la session, puis `python .github/quality_guard/qg.py 01-agriculture`.
+
+## Langues locales dans l'application (fon, yoruba)
+
+Désactivées par défaut. `LANGUES_LOCALES=1` les active : `/api/health` renvoie `langues`, et le sélecteur apparaît dans Réglages.
+- Texte écrit : Gemini lit la phrase telle quelle ; `agriprix/lexique.py` (fichier `lexique_local.csv`) fixe le produit et le lieu par correspondance exacte et l'emporte sur le LLM.
+- Confirmation obligatoire (photo du produit + chiffres compris, Oui/Non) avant tout calcul.
+- Voix : fon via `FON_ASR_URL`, yoruba via `NAIJA_ASR_KEY` ; sinon Dagbé dit qu'il ne comprend pas encore et propose d'écrire.
+- Les mots du lexique sont « a_valider » tant qu'un locuteur ne les a pas relus ; les réponses restent en français.

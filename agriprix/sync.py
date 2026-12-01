@@ -9,6 +9,7 @@ Garde-fous (on ne remplace jamais de bonnes données par de mauvaises) : on refu
 dont le nombre de lignes chute de plus de moitié, ou dont le relevé le plus récent est plus ancien qu'avant.
 En cas de refus ou de panne de HDX, l'application continue avec la dernière copie valide.
 """
+
 import argparse
 import os
 import sys
@@ -26,19 +27,39 @@ def executer(ecrire_neon=None, fichier=None, force=False, session=None, pause=2.
         lignes, debut, dmax = hdx.construire_lignes(rows)
     except hdx.HdxIndisponible as e:
         return _echec(f"HDX indisponible : {e}", ecrire_neon)
-    res = {"ok": True, "lignes": len(lignes), "debut": debut, "date_max": dmax, "recues": len(rows), "neon": None, "fichier": None}
+    res = {
+        "ok": True,
+        "lignes": len(lignes),
+        "debut": debut,
+        "date_max": dmax,
+        "recues": len(rows),
+        "neon": None,
+        "fichier": None,
+    }
 
     if len(lignes) < MIN_LIGNES and not force:
-        return _echec(f"seulement {len(lignes)} prix exploitables (minimum {MIN_LIGNES}) : copie non remplacée", ecrire_neon, res)
+        return _echec(
+            f"seulement {len(lignes)} prix exploitables (minimum {MIN_LIGNES}) : copie non remplacée",
+            ecrire_neon,
+            res,
+        )
 
     if ecrire_neon:
         try:
             avant = store.etat_prix_hdx()
             if avant and avant.get("version") and not force:
                 if avant["lignes"] and len(lignes) < 0.5 * avant["lignes"]:
-                    return _echec(f"{len(lignes)} prix contre {avant['lignes']} avant : chute suspecte, copie non remplacée", True, res)
+                    return _echec(
+                        f"{len(lignes)} prix contre {avant['lignes']} avant : chute suspecte, copie non remplacée",
+                        True,
+                        res,
+                    )
                 if avant["date_max"] and dmax < avant["date_max"]:
-                    return _echec(f"relevé le plus récent {dmax} plus ancien que celui déjà en base ({avant['date_max']}) : copie non remplacée", True, res)
+                    return _echec(
+                        f"relevé le plus récent {dmax} plus ancien que celui déjà en base ({avant['date_max']}) : copie non remplacée",
+                        True,
+                        res,
+                    )
             store.remplacer_prix_hdx(lignes, dmax)
             res["neon"] = "mis à jour"
         except store.StoreIndisponible as e:
@@ -61,12 +82,20 @@ def _echec(message, noter, res=None):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--fichier", help="régénère aussi ce fichier SQLite (ex. data/prices.db)")
-    p.add_argument("--sans-neon", action="store_true", help="n'écrit pas dans la base Neon")
+    p = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    p.add_argument(
+        "--fichier", help="régénère aussi ce fichier SQLite (ex. data/prices.db)"
+    )
+    p.add_argument(
+        "--sans-neon", action="store_true", help="n'écrit pas dans la base Neon"
+    )
     p.add_argument("--force", action="store_true", help="ignore les garde-fous")
     a = p.parse_args(argv)
-    r = executer(ecrire_neon=False if a.sans_neon else None, fichier=a.fichier, force=a.force)
+    r = executer(
+        ecrire_neon=False if a.sans_neon else None, fichier=a.fichier, force=a.force
+    )
     print(("OK : " if r["ok"] else "ÉCHEC : ") + r["message"])
     for k in ("neon", "fichier"):
         if r.get(k):

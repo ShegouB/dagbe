@@ -191,3 +191,19 @@ Commandes : *bonjour* / *aide* (accueil), *nouveau* (recommencer).
      ou signature invalide, la requête est refusée) ; `PUBLIC_URL=https://VOTRE-SITE.vercel.app` si le site est derrière un domaine personnalisé.
    * Limites actuelles : réponse en **texte** seulement (pas de note vocale en retour : WhatsApp n'accepte pas le WAV produit par
      la synthèse, il faudrait une conversion en OGG/MP3) ; le bac à sable n'accepte que les numéros qui ont envoyé le code « join ».
+
+## Langues locales (fon, yoruba) : banc d'essai
+
+Principe : ces outils ne font que **comprendre** (voix → texte → français). Les prix et les calculs restent dans `core.py`.
+Une traduction n'est jamais un fait : le canal doit répéter ce qui a été compris avant de calculer.
+
+- `agriprix/langues.py` : `transcrire(audio, nom, langue)`, `traduire(texte, source, cible)`, `comprendre(texte, langue)`.
+  Fournisseurs interchangeables (`TRADUCTION_FOURNISSEUR`, défaut `yodi`) ; variables : `YODI_API_KEY`, `NAIJA_ASR_KEY`,
+  `FON_ASR_URL` (+ `FON_ASR_KEY`, `FON_ASR_MODELE`). Pas encore branché dans l'application : on choisit d'abord avec le banc d'essai.
+- `corpus/` : 30 phrases françaises (`attendus.csv` = réponses attendues, **à ne pas montrer au traducteur** ; `a_traduire.csv` = à remplir)
+  et `FICHE_TRADUCTEUR.md` (consignes de traduction et d'enregistrement).
+- `agriprix/evaluation.py` : note le produit, la quantité, le lieu et les prix ; compte à part les valeurs **inventées**.
+- `notebooks/comparaison_langues.ipynb` : essais sur Colab (Yodi, NLLB, kanbior pour le fon, Naija Speech pour le yoruba).
+
+Non vérifié (aucun accès réseau ni aux clés pendant le développement) : les appels réels à Yodi, Naija Speech, NLLB et kanbior. La forme de la réponse de Yodi
+est gérée sous deux formes car sa documentation est ambiguë. Licences : NLLB, MMS-TTS et Naija Speech sont non commerciaux.

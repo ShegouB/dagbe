@@ -1,0 +1,487 @@
+{
+ "fr_texte": [
+  {
+   "id": "P01",
+   "texte": "Un commerçant m'offre 250 francs le kilo pour mon maïs. J'en ai 500 kilos à Bohicon.",
+   "extraction": {
+    "produit": "maïs",
+    "quantite_kg": 500,
+    "lieu": "Bohicon",
+    "prix_propose_kilo": 250,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P02",
+   "texte": "Je veux vendre 2 tonnes de maïs à Parakou, on me propose 180 francs le kilo.",
+   "extraction": {
+    "produit": "maïs",
+    "quantite_kg": 2000,
+    "lieu": "Parakou",
+    "prix_propose_kilo": 180,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P03",
+   "texte": "J'ai 100 kilos de haricot à Natitingou. Quel est le prix du kilo aujourd'hui ?",
+   "extraction": {
+    "produit": "haricot",
+    "quantite_kg": 100.0,
+    "lieu": "Natitingou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P04",
+   "texte": "Quel est le prix du manioc à Cotonou ?",
+   "extraction": {
+    "produit": "manioc",
+    "quantite_kg": null,
+    "lieu": "Cotonou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P05",
+   "texte": "Où vendre mon igname ? J'en ai 300 kilos à Savè.",
+   "extraction": {
+    "produit": "igname",
+    "quantite_kg": 300,
+    "lieu": "Savè",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P06",
+   "texte": "Le gari se vend à combien à Porto-Novo ?",
+   "extraction": {
+    "produit": "gari",
+    "quantite_kg": null,
+    "lieu": "Porto-Novo",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P07",
+   "texte": "Un acheteur propose 400 francs le kilo de tomate. J'en ai 80 kilos à Abomey-Calavi.",
+   "extraction": {
+    "produit": "tomate",
+    "quantite_kg": 80,
+    "lieu": "Abomey-Calavi",
+    "prix_propose_kilo": 400,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P08",
+   "texte": "Mon coût de production du maïs est de 150 francs le kilo. À Djougou, on me propose 200 francs. J'ai 1 tonne.",
+   "extraction": {
+    "produit": "maïs",
+    "quantite_kg": 1000,
+    "lieu": "Djougou",
+    "prix_propose_kilo": 200,
+    "cout_revient_kilo": 150
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P09",
+   "texte": "Je vends 50 kilos de piment à Lokossa à 600 francs le kilo.",
+   "extraction": {
+    "produit": "piment",
+    "quantite_kg": 50,
+    "lieu": "Lokossa",
+    "prix_propose_kilo": 600,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P10",
+   "texte": "Combien coûte le riz à Malanville ?",
+   "extraction": {
+    "produit": "riz",
+    "quantite_kg": null,
+    "lieu": "Malanville",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P11",
+   "texte": "J'ai 150 kilos d'arachide à Kandi, on me donne 350 francs le kilo. Est-ce que c'est bon ?",
+   "extraction": {
+    "produit": "arachide",
+    "quantite_kg": 150,
+    "lieu": "Kandi",
+    "prix_propose_kilo": 350,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P12",
+   "texte": "Est-ce que 220 francs le kilo de soja, c'est un bon prix ? J'ai 700 kilos à Glazoué.",
+   "extraction": {
+    "produit": "soja",
+    "quantite_kg": 700.0,
+    "lieu": "Glazoué",
+    "prix_propose_kilo": 220.0,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P13",
+   "texte": "Quel est le prix de l'oignon à Cotonou ?",
+   "extraction": {
+    "produit": "oignon",
+    "quantite_kg": null,
+    "lieu": "Cotonou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P14",
+   "texte": "Je veux vendre mon maïs.",
+   "extraction": {
+    "produit": "maïs",
+    "quantite_kg": null,
+    "lieu": null,
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok_vide",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P15",
+   "texte": "J'ai 1 500 kilos de niébé à Parakou.",
+   "extraction": {
+    "produit": "niébé",
+    "quantite_kg": 1500,
+    "lieu": "Parakou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P16",
+   "texte": "Le manioc me revient à 90 francs le kilo. À Bohicon, on me propose 130 francs pour 2 tonnes.",
+   "extraction": {
+    "produit": "manioc",
+    "quantite_kg": 2000,
+    "lieu": "Bohicon",
+    "prix_propose_kilo": 130,
+    "cout_revient_kilo": 90
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P17",
+   "texte": "On me propose 350 francs le kilo pour 40 kilos d'igname à Natitingou.",
+   "extraction": {
+    "produit": "igname",
+    "quantite_kg": 40,
+    "lieu": "Natitingou",
+    "prix_propose_kilo": 350,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P18",
+   "texte": "Je suis à Lokossa avec 600 kilos de maïs. Où est-ce que je peux le vendre le mieux ?",
+   "extraction": {
+    "produit": "maïs",
+    "quantite_kg": 600,
+    "lieu": "Lokossa",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P19",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P20",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P21",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P22",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P23",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P24",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P25",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P26",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P27",
+   "texte": "J'ai 5 tonnes de maïs à Savè. Mon coût de revient est de 120 francs le kilo et l'offre est de 190 francs.",
+   "extraction": {
+    "produit": "maïs",
+    "quantite_kg": 5000,
+    "lieu": "Savè",
+    "prix_propose_kilo": 190,
+    "cout_revient_kilo": 120
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P28",
+   "texte": "Où vendre mon oignon ? J'ai 90 kilos à Kandi.",
+   "extraction": {
+    "produit": "oignon",
+    "quantite_kg": 90,
+    "lieu": "Kandi",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P29",
+   "texte": "Quel est le prix de l'igname à Abomey-Calavi ?",
+   "extraction": {
+    "produit": "igname",
+    "quantite_kg": null,
+    "lieu": "Abomey-Calavi",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P30",
+   "texte": "On m'offre 350 francs le kilo pour 20 kilos de piment à Glazoué.",
+   "extraction": {
+    "produit": "piment",
+    "quantite_kg": 20,
+    "lieu": "Glazoué",
+    "prix_propose_kilo": 350,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  }
+ ],
+ "fon_texte_yodi": [],
+ "fon_texte_nllb": [],
+ "yo_texte_yodi": [],
+ "yo_texte_nllb": [],
+ "fon_texte_direct": [],
+ "yo_texte_direct": [],
+ "fon_voix_yodi": [],
+ "fon_voix_nllb": [],
+ "yo_voix_nllb": []
+}

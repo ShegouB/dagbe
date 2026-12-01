@@ -1,0 +1,3013 @@
+{
+ "fr_texte": [
+  {
+   "id": "P01",
+   "texte": "Un commerçant m'offre 250 francs le kilo pour mon maïs. J'en ai 500 kilos à Bohicon.",
+   "extraction": {
+    "produit": "maïs",
+    "quantite_kg": 500,
+    "lieu": "Bohicon",
+    "prix_propose_kilo": 250,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P02",
+   "texte": "Je veux vendre 2 tonnes de maïs à Parakou, on me propose 180 francs le kilo.",
+   "extraction": {
+    "produit": "maïs",
+    "quantite_kg": 2000,
+    "lieu": "Parakou",
+    "prix_propose_kilo": 180,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P03",
+   "texte": "J'ai 100 kilos de haricot à Natitingou. Quel est le prix du kilo aujourd'hui ?",
+   "extraction": {
+    "produit": "haricot",
+    "quantite_kg": 100,
+    "lieu": "Natitingou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P04",
+   "texte": "Quel est le prix du manioc à Cotonou ?",
+   "extraction": {
+    "produit": "manioc",
+    "quantite_kg": null,
+    "lieu": "Cotonou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P05",
+   "texte": "Où vendre mon igname ? J'en ai 300 kilos à Savè.",
+   "extraction": {
+    "produit": "igname",
+    "quantite_kg": 300,
+    "lieu": "Savè",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P06",
+   "texte": "Le gari se vend à combien à Porto-Novo ?",
+   "extraction": {
+    "produit": "gari",
+    "quantite_kg": null,
+    "lieu": "Porto-Novo",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P07",
+   "texte": "Un acheteur propose 400 francs le kilo de tomate. J'en ai 80 kilos à Abomey-Calavi.",
+   "extraction": {
+    "produit": "tomate",
+    "quantite_kg": 80,
+    "lieu": "Abomey-Calavi",
+    "prix_propose_kilo": 400,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P08",
+   "texte": "Mon coût de production du maïs est de 150 francs le kilo. À Djougou, on me propose 200 francs. J'ai 1 tonne.",
+   "extraction": {
+    "produit": "maïs",
+    "quantite_kg": 1000,
+    "lieu": "Djougou",
+    "prix_propose_kilo": 200,
+    "cout_revient_kilo": 150
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P09",
+   "texte": "Je vends 50 kilos de piment à Lokossa à 600 francs le kilo.",
+   "extraction": {
+    "produit": "piment",
+    "quantite_kg": 50,
+    "lieu": "Lokossa",
+    "prix_propose_kilo": 600,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P10",
+   "texte": "Combien coûte le riz à Malanville ?",
+   "extraction": {
+    "produit": "riz",
+    "quantite_kg": null,
+    "lieu": "Malanville",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P11",
+   "texte": "J'ai 150 kilos d'arachide à Kandi, on me donne 350 francs le kilo. Est-ce que c'est bon ?",
+   "extraction": {
+    "produit": "arachide",
+    "quantite_kg": 150,
+    "lieu": "Kandi",
+    "prix_propose_kilo": 350,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P12",
+   "texte": "Est-ce que 220 francs le kilo de soja, c'est un bon prix ? J'ai 700 kilos à Glazoué.",
+   "extraction": {
+    "produit": "soja",
+    "quantite_kg": 700.0,
+    "lieu": "Glazoué",
+    "prix_propose_kilo": 220.0,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P13",
+   "texte": "Quel est le prix de l'oignon à Cotonou ?",
+   "extraction": {
+    "produit": "oignon",
+    "quantite_kg": null,
+    "lieu": "Cotonou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P14",
+   "texte": "Je veux vendre mon maïs.",
+   "extraction": {
+    "produit": "maïs",
+    "quantite_kg": null,
+    "lieu": null,
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok_vide",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P15",
+   "texte": "J'ai 1 500 kilos de niébé à Parakou.",
+   "extraction": {
+    "produit": "niébé",
+    "quantite_kg": 1500,
+    "lieu": "Parakou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P16",
+   "texte": "Le manioc me revient à 90 francs le kilo. À Bohicon, on me propose 130 francs pour 2 tonnes.",
+   "extraction": {
+    "produit": "manioc",
+    "quantite_kg": 2000,
+    "lieu": "Bohicon",
+    "prix_propose_kilo": 130,
+    "cout_revient_kilo": 90
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P17",
+   "texte": "On me propose 350 francs le kilo pour 40 kilos d'igname à Natitingou.",
+   "extraction": {
+    "produit": "igname",
+    "quantite_kg": 40,
+    "lieu": "Natitingou",
+    "prix_propose_kilo": 350,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P18",
+   "texte": "Je suis à Lokossa avec 600 kilos de maïs. Où est-ce que je peux le vendre le mieux ?",
+   "extraction": {
+    "produit": "maïs",
+    "quantite_kg": 600,
+    "lieu": "Lokossa",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P19",
+   "texte": "Quel est le prix de 25 kilos de tomate à Porto-Novo ?",
+   "extraction": {
+    "produit": "tomate",
+    "quantite_kg": 25,
+    "lieu": "Porto-Novo",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P20",
+   "texte": "Mon haricot me coûte 300 francs le kilo à produire. Un client offre 450 francs pour 120 kilos à Djougou.",
+   "extraction": {
+    "produit": "haricot",
+    "quantite_kg": 120,
+    "lieu": "Djougou",
+    "prix_propose_kilo": 450,
+    "cout_revient_kilo": 300
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P21",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P22",
+   "texte": "Je vends 10 kilos de piment à Cotonou. On m'offre 1 000 francs le kilo.",
+   "extraction": {
+    "produit": "piment",
+    "quantite_kg": 10,
+    "lieu": "Cotonou",
+    "prix_propose_kilo": 1000,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P23",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P24",
+   "texte": "Quel est le prix du kilo d'arachide à Natitingou ?",
+   "extraction": {
+    "produit": "arachide",
+    "quantite_kg": null,
+    "lieu": "Natitingou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P25",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P26",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P27",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P28",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P29",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P30",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  }
+ ],
+ "fon_texte_yodi": [
+  {
+   "id": "P01",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P02",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P03",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P04",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P05",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P06",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P07",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P08",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P09",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P10",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P11",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P12",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P13",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P14",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P15",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P16",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P17",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P18",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P19",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P20",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P21",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P22",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P23",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P24",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P25",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P26",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P27",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P28",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P29",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  },
+  {
+   "id": "P30",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi 404"
+  }
+ ],
+ "fon_texte_nllb": [
+  {
+   "id": "P01",
+   "texte": "Un marchand me donne 250 kilos de farine. J'ai 500 kilos à Bohicon.",
+   "extraction": {
+    "produit": "farine",
+    "quantite_kg": 500,
+    "lieu": "Bohicon",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "manque",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P02",
+   "texte": "Je veux vendre à Parakou deux tonnes de poivrons, qui sont pressés à 180 kilos par kilo.",
+   "extraction": {
+    "produit": "poivrons",
+    "quantite_kg": 2000,
+    "lieu": "Parakou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": 180
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "manque",
+    "cout_revient_kilo": "invente"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P03",
+   "texte": "J'ai 100 kilos de blé à Natitingou. Quel est le prix d'un kilo aujourd'hui ?",
+   "extraction": {
+    "produit": "blé",
+    "quantite_kg": 100.0,
+    "lieu": "Natitingou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P04",
+   "texte": "Quel est le marché de l'huile de coco à Queton ?",
+   "extraction": {
+    "produit": "huile de coco",
+    "quantite_kg": null,
+    "lieu": "Queton",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok_vide",
+    "lieu": "faux",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P05",
+   "texte": "Où est-ce que je peux vendre mon veau ? J'ai 300 kilos en Savoie.",
+   "extraction": {
+    "produit": "veau",
+    "quantite_kg": 300,
+    "lieu": "Savoie",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "faux",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P06",
+   "texte": "A-t-on vendu du nabis dans les temps anciens ?",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": null,
+    "lieu": null,
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "ok_vide",
+    "lieu": "manque",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P07",
+   "texte": "Un acheteur avait 400 livres pour un kilo de tomates. J'ai 80 livres à Abomey-Calavi.",
+   "extraction": {
+    "produit": "tomates",
+    "quantite_kg": 80,
+    "lieu": "Abomey-Calavi",
+    "prix_propose_kilo": 400,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P08",
+   "texte": "Un kilo de blé m'a coûté cinq cents pièces d'or, et, à Djougou, deux cents pièces d'or. J'avais un poisson dans la mer.",
+   "extraction": {
+    "produit": "blé",
+    "quantite_kg": null,
+    "lieu": "Djougou",
+    "prix_propose_kilo": 200,
+    "cout_revient_kilo": 500
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "manque",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "faux"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P09",
+   "texte": "Je vends 50 kilos de farine à Lokossa à 600 kilos par kilo.",
+   "extraction": {
+    "produit": "farine",
+    "quantite_kg": 50,
+    "lieu": "Lokossa",
+    "prix_propose_kilo": 600,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P10",
+   "texte": "Qu'est-ce qu'il y a de plus cher à Malanville ?",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": null,
+    "lieu": "Malanville",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P11",
+   "texte": "J'ai 150 kilos de poids à Kandi, on me donne 350 kilos de poids. Ça va ?",
+   "extraction": {
+    "produit": "poids",
+    "quantite_kg": 150,
+    "lieu": "Kandi",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "manque",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P12",
+   "texte": "220 kilos pour un soldat, c'est un bon marché ? J'ai 700 kilos à Glazoué.",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": 700,
+    "lieu": "Glazoué",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "manque",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P13",
+   "texte": "Quel est le marché de l'ail à Queton ?",
+   "extraction": {
+    "produit": "ail",
+    "quantite_kg": null,
+    "lieu": "Queton",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok_vide",
+    "lieu": "faux",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P14",
+   "texte": "Je veux vendre mon poulet.",
+   "extraction": {
+    "produit": "poulet",
+    "quantite_kg": null,
+    "lieu": null,
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok_vide",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P15",
+   "texte": "J'ai planté 1 500 kilos de graines à Parakou.",
+   "extraction": {
+    "produit": "graines",
+    "quantite_kg": 1500.0,
+    "lieu": "Parakou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P16",
+   "texte": "Je pèse 90 kilos pour une femelle. À Bohicon, je pèse 130 kilos pour deux chiens.",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": null,
+    "lieu": "Bohicon",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "manque",
+    "lieu": "ok",
+    "prix_propose_kilo": "manque",
+    "cout_revient_kilo": "manque"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P17",
+   "texte": "On m'a donné 350 kilos par kilo sur un camion de 40 kilos à Natitingou.",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": 40.0,
+    "lieu": "Natitingou",
+    "prix_propose_kilo": 350.0,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P18",
+   "texte": "Je suis à Lokossa avec 600 kilos de poulet. Où puis-je vendre mieux ?",
+   "extraction": {
+    "produit": "poulet",
+    "quantite_kg": 600,
+    "lieu": "Lokossa",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P19",
+   "texte": "Dans l'Antiquité , 25 kilos de pommes de terre étaient-ils très chers ?",
+   "extraction": {
+    "produit": "pommes de terre",
+    "quantite_kg": 25,
+    "lieu": null,
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "manque",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P20",
+   "texte": "Un kilo de blé me pèse 300 kilos. Un acheteur pèse 450 kilos à Djougou.",
+   "extraction": {
+    "produit": "blé",
+    "quantite_kg": 300,
+    "lieu": "Djougou",
+    "prix_propose_kilo": 450,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "faux",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "manque"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P21",
+   "texte": "J'ai cinq piscines à Malanville. On me donne 400 kilos par kilo.",
+   "extraction": {
+    "produit": "piscines",
+    "quantite_kg": null,
+    "lieu": "Malanville",
+    "prix_propose_kilo": 400,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "manque",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P22",
+   "texte": "J'ai vendu 10 kilos de farine au Québec. On m'a vendu 1 000 kilos de farine par kilo.",
+   "extraction": {
+    "produit": "farine",
+    "quantite_kg": 10.0,
+    "lieu": "Québec",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "faux",
+    "prix_propose_kilo": "manque",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P23",
+   "texte": "Est-ce qu'il y a du poids à Bohicon ? Je pèse 200 kilos.",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": 200,
+    "lieu": "Bohicon",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P24",
+   "texte": "Quel est le prix d'un kilo de farine de blé à Natitingou ?",
+   "extraction": {
+    "produit": "farine de blé",
+    "quantite_kg": null,
+    "lieu": "Natitingou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P25",
+   "texte": "Il y a un marchand qui achète 160 kilos de farine. Je ne sais pas si c'est bon.",
+   "extraction": {
+    "produit": "farine",
+    "quantite_kg": 160,
+    "lieu": null,
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "invente",
+    "lieu": "ok_vide",
+    "prix_propose_kilo": "manque",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P26",
+   "texte": "J'ai perdu 75 kilos à Parakou. On m'a donné 260 kilos par jour.",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": 75.0,
+    "lieu": "Parakou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "manque",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P27",
+   "texte": "J'ai une piscine en Savoie, qui pèse cent vingt livres par kilo, et qui pèse cent quatre-vingt-dix kilos.",
+   "extraction": {
+    "produit": "piscine",
+    "quantite_kg": 190,
+    "lieu": "Savoie",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "faux",
+    "lieu": "faux",
+    "prix_propose_kilo": "manque",
+    "cout_revient_kilo": "manque"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P28",
+   "texte": "Où est-ce que je peux vendre mon sac ? J'ai 90 kilos à Kandi.",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": 90,
+    "lieu": "Kandi",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P29",
+   "texte": "Quel est le marché des pigeons à Abomey-Calavi ?",
+   "extraction": {
+    "produit": "pigeons",
+    "quantite_kg": null,
+    "lieu": "Abomey-Calavi",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P30",
+   "texte": "On m'a donné 350 kilos par kilo sur 20 kilos par jour à Glazoué.",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": 20,
+    "lieu": "Glazoué",
+    "prix_propose_kilo": 350,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  }
+ ],
+ "yo_texte_yodi": [
+  {
+   "id": "P01",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P02",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P03",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P04",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P05",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P06",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P07",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P08",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P09",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P10",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P11",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P12",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P13",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P14",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P15",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P16",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P17",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P18",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P19",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P20",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P21",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P22",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P23",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P24",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P25",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P26",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P27",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P28",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P29",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  },
+  {
+   "id": "P30",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "LangueIndisponible: Yodi ne traduit pas yo -> fr"
+  }
+ ],
+ "yo_texte_nllb": [
+  {
+   "id": "P01",
+   "texte": "Un homme d'affaires m'a donné 250 francs pour acheter mon blé.",
+   "extraction": {
+    "produit": "blé",
+    "quantite_kg": null,
+    "lieu": null,
+    "prix_propose_kilo": 250,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "manque",
+    "lieu": "manque",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P02",
+   "texte": "J'allais vendre deux tonnes de maïs à Parakou, et on m'a donné 180 francs pour une utilisation.",
+   "extraction": {
+    "produit": "maïs",
+    "quantite_kg": 2000,
+    "lieu": "Parakou",
+    "prix_propose_kilo": 180,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P03",
+   "texte": "J'ai 100 salons de beauté à Natitingou.",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": null,
+    "lieu": "Natitingou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "manque",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P04",
+   "texte": "Combien y a- t- il de requins à Cotonou?",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": null,
+    "lieu": "Cotonou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P05",
+   "texte": "Où puis- je acheter mes muscles?",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": null,
+    "lieu": null,
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "manque",
+    "lieu": "manque",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P06",
+   "texte": "Qu'est- ce qui est vendu à Porto-Novo?",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": null,
+    "lieu": "Porto-Novo",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P07",
+   "texte": "Un laboureur m'a donné 400 francs pour une pomme de terre et 80 francs à Abomey-Calavi.",
+   "extraction": {
+    "produit": "pomme de terre",
+    "quantite_kg": null,
+    "lieu": "Abomey-Calavi",
+    "prix_propose_kilo": 400.0,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "manque",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P08",
+   "texte": "J'ai coûté 150 francs à Djougou et 200 francs à une tonne de maïs.",
+   "extraction": {
+    "produit": "maïs",
+    "quantite_kg": 1000,
+    "lieu": "Djougou",
+    "prix_propose_kilo": 200,
+    "cout_revient_kilo": 150
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P09",
+   "texte": "À Lokossa, je vendais 50 pommes de terre à 600 francs par jour.",
+   "extraction": {
+    "produit": "pommes de terre",
+    "quantite_kg": null,
+    "lieu": "Lokossa",
+    "prix_propose_kilo": 600,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "manque",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P10",
+   "texte": "Quel est le prix du riz à Malanville?",
+   "extraction": {
+    "produit": "riz",
+    "quantite_kg": null,
+    "lieu": "Malanville",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P11",
+   "texte": "J'avais 150 pièces à Kandi, et on m'a donné 350 francs pour une pièce.",
+   "extraction": {
+    "produit": "pièces",
+    "quantite_kg": null,
+    "lieu": "Kandi",
+    "prix_propose_kilo": 350.0,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "manque",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P12",
+   "texte": "Est-ce que 220 francs pour une formation militaire est une bonne somme?",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": null,
+    "lieu": null,
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "manque",
+    "lieu": "manque",
+    "prix_propose_kilo": "manque",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P13",
+   "texte": "Quel est le prix des oranges à Cotonou?",
+   "extraction": {
+    "produit": "oranges",
+    "quantite_kg": null,
+    "lieu": "Cotonou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P14",
+   "texte": "Je voulais vendre mon blé.",
+   "extraction": {
+    "produit": "blé",
+    "quantite_kg": null,
+    "lieu": null,
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok_vide",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P15",
+   "texte": "J'avais 1 500 salons de beauté à Parakou.",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": null,
+    "lieu": "Parakou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "manque",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P16",
+   "texte": "À Bohicon, on m'a donné 130 francs pour deux tonnes.",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": 2000,
+    "lieu": "Bohicon",
+    "prix_propose_kilo": 130,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "manque"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P17",
+   "texte": "On m'a donné 350 francs pour une formation sur 40 à Natitingou.",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": null,
+    "lieu": "Natitingou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "manque",
+    "lieu": "ok",
+    "prix_propose_kilo": "manque",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P18",
+   "texte": "Je suis à Lokossa avec 600 usines de maïs. Où puis-je les vendre au meilleur prix?",
+   "extraction": {
+    "produit": "maïs",
+    "quantite_kg": 600,
+    "lieu": "Lokossa",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P19",
+   "texte": "Combien y a- t- il de tomates à Porto-Novo?",
+   "extraction": {
+    "produit": "tomates",
+    "quantite_kg": null,
+    "lieu": "Porto-Novo",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "manque",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P20",
+   "texte": "Ma beauté m'a coûté 300 francs pour une usine de culture. Un client m'a donné 450 francs pour 120 usines à Djougou.",
+   "extraction": {
+    "produit": "usine de culture",
+    "quantite_kg": null,
+    "lieu": "Djougou",
+    "prix_propose_kilo": 450,
+    "cout_revient_kilo": 300
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "manque",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P21",
+   "texte": "J'avais trois tonnes de riz à Malanville.",
+   "extraction": {
+    "produit": "riz",
+    "quantite_kg": 3000,
+    "lieu": "Malanville",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "manque",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P22",
+   "texte": "J'ai vendu 10 poulets à Cotonou et on m'a donné 1 000 francs par poulet.",
+   "extraction": {
+    "produit": "poulets",
+    "quantite_kg": null,
+    "lieu": "Cotonou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "manque",
+    "lieu": "ok",
+    "prix_propose_kilo": "manque",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P23",
+   "texte": "Qu'est- ce qui se passe à Bohicon?",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": null,
+    "lieu": "Bohicon",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "manque",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P24",
+   "texte": "Quel est le coût d'utilisation d'une citrouille à Natitingou?",
+   "extraction": {
+    "produit": "citrouille",
+    "quantite_kg": null,
+    "lieu": "Natitingou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P25",
+   "texte": "Un homme d'affaires m'a donné 160 francs pour acheter du maïs. Je ne savais pas si c'était bon.",
+   "extraction": {
+    "produit": "maïs",
+    "quantite_kg": null,
+    "lieu": null,
+    "prix_propose_kilo": 160,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok_vide",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P26",
+   "texte": "À Parakou, j'avais encore 75 ans d'expérience militaire.",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": null,
+    "lieu": "Parakou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "manque",
+    "lieu": "ok",
+    "prix_propose_kilo": "manque",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P27",
+   "texte": "J'avais cinq tonnes de maïs en Savoie.",
+   "extraction": {
+    "produit": "maïs",
+    "quantite_kg": 5000,
+    "lieu": "Savoie",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "faux",
+    "prix_propose_kilo": "manque",
+    "cout_revient_kilo": "manque"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P28",
+   "texte": "Où est-ce que je peux vendre ma jaune?",
+   "extraction": {
+    "produit": "jaune",
+    "quantite_kg": null,
+    "lieu": null,
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "manque",
+    "lieu": "manque",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P29",
+   "texte": "Quelle est la valeur des muscles à Abomey-Calavi?",
+   "extraction": {
+    "produit": "muscles",
+    "quantite_kg": null,
+    "lieu": "Abomey-Calavi",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P30",
+   "texte": "On m'a donné 350 francs pour une pièce sur 20 à Glazoué.",
+   "extraction": {
+    "produit": null,
+    "quantite_kg": null,
+    "lieu": "Glazoué",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "manque",
+    "quantite_kg": "manque",
+    "lieu": "ok",
+    "prix_propose_kilo": "manque",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  }
+ ],
+ "fon_texte_direct": [
+  {
+   "id": "P01",
+   "texte": "Ajɔ̀tɔ́ ɖé ɖò 250 flán dó wɛ̀ nú gbǎdé ce kilo ɖokpó. Un ɖó kilo 500 ɖò Bohicon.",
+   "extraction": {
+    "produit": "gbǎdé",
+    "quantite_kg": 500,
+    "lieu": "Bohicon",
+    "prix_propose_kilo": 250,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P02",
+   "texte": "Un jló ná sà gbǎdé tɔ̀nu we ɖò Parakou, è ɖò 180 flán dó nú mì wɛ̀ nú kilo ɖokpó.",
+   "extraction": {
+    "produit": "maïs",
+    "quantite_kg": 2000,
+    "lieu": "Parakou",
+    "prix_propose_kilo": 180,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P03",
+   "texte": "Un ɖó ayǐkún kilo 100 ɖò Natitingou. Nɛ̌ kilo ɖokpó sín axì ka ɖè égbé ?",
+   "extraction": {
+    "produit": "ayǐkún",
+    "quantite_kg": 100,
+    "lieu": "Natitingou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P04",
+   "texte": "Nɛ̌ fɛnyɛ̌ sín axì ka ɖè ɖò Kutɔ́nu ?",
+   "extraction": {
+    "produit": "fɛnyɛ̌",
+    "quantite_kg": null,
+    "lieu": "Kutɔ́nu",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok_vide",
+    "lieu": "faux",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P05",
+   "texte": "Fítɛ́ un ka sìxú sà teví ce ɖè ? Un ɖó kilo 300 ɖò Savè.",
+   "extraction": {
+    "produit": "igname",
+    "quantite_kg": 300,
+    "lieu": "Savè",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P06",
+   "texte": "Nàbí wɛ è nɔ̀ sà gàlǐ ɖò Xɔ̀gbónu ?",
+   "extraction": {
+    "produit": "gari",
+    "quantite_kg": null,
+    "lieu": "Porto-Novo",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P07",
+   "texte": "Xɔ̀tɔ́ ɖé ɖò 400 flán dó nú timati kilo ɖokpó wɛ̀. Un ɖó kilo 80 ɖò Abomey-Calavi.",
+   "extraction": {
+    "produit": "timati",
+    "quantite_kg": 80,
+    "lieu": "Abomey-Calavi",
+    "prix_propose_kilo": 400,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P08",
+   "texte": "Akwɛ́ e un zán dó bló gbǎdé kilo ɖokpó ɔ́ nyí 150 flán. Ɖò Djougou ɔ́, è ɖò 200 flán dó nú mì wɛ̀. Un ɖó tɔ̀nu ɖokpó.",
+   "extraction": {
+    "produit": "gbǎdé",
+    "quantite_kg": 1000,
+    "lieu": "Djougou",
+    "prix_propose_kilo": 200,
+    "cout_revient_kilo": 150
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P09",
+   "texte": "Un ɖò tǎkìn kilo 50 sà wɛ̀ ɖò Lokossa dó 600 flán nú kilo ɖokpó.",
+   "extraction": {
+    "produit": "maïs",
+    "quantite_kg": 50,
+    "lieu": "Lokossa",
+    "prix_propose_kilo": 600,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P10",
+   "texte": "Nàbí wɛ mɔ̀lì nɔ̀ xɔ̀ ɖò Malanville ?",
+   "extraction": {
+    "produit": "mɔ̀lì",
+    "quantite_kg": null,
+    "lieu": "Malanville",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P11",
+   "texte": "Un ɖó azǐn kilo 150 ɖò Kandi, è ɖò 350 flán nà mì wɛ̀ nú kilo ɖokpó. É nyɔ́ à ?",
+   "extraction": {
+    "produit": "azǐn",
+    "quantite_kg": 150,
+    "lieu": "Kandi",
+    "prix_propose_kilo": 350,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P12",
+   "texte": "220 flán nú sɔ̀jà kilo ɖokpó ɔ́, axì ɖagbe wɛ̀ à ? Un ɖó kilo 700 ɖò Glazoué.",
+   "extraction": {
+    "produit": "flan",
+    "quantite_kg": 700,
+    "lieu": "Glazoué",
+    "prix_propose_kilo": 220,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P13",
+   "texte": "Nɛ̌ ayòmá sín axì ka ɖè ɖò Kutɔ́nu ?",
+   "extraction": {
+    "produit": "ayòmá",
+    "quantite_kg": null,
+    "lieu": "Kutɔ́nu",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok_vide",
+    "lieu": "faux",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P14",
+   "texte": "Un jló ná sà gbǎdé ce.",
+   "extraction": {
+    "produit": "gbǎdé",
+    "quantite_kg": null,
+    "lieu": null,
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok_vide",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P15",
+   "texte": "Un ɖó ayǐkún kilo 1 500 ɖò Parakou.",
+   "extraction": {
+    "produit": "ayǐkún",
+    "quantite_kg": 1,
+    "lieu": "Parakou",
+    "prix_propose_kilo": 500,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "faux",
+    "lieu": "ok",
+    "prix_propose_kilo": "invente",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P16",
+   "texte": "Fɛnyɛ̌ kilo ɖokpó nɔ̀ ɖù 90 flán ɖò mì. Ɖò Bohicon ɔ́, è ɖò 130 flán dó nú mì wɛ̀ nú tɔ̀nu we.",
+   "extraction": {
+    "produit": "maïs",
+    "quantite_kg": 2000,
+    "lieu": "Bohicon",
+    "prix_propose_kilo": 130,
+    "cout_revient_kilo": 90
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P17",
+   "texte": "È ɖò 350 flán dó nú mì wɛ̀ nú kilo ɖokpó ɖò teví kilo 40 jí ɖò Natitingou.",
+   "extraction": {
+    "produit": "igname",
+    "quantite_kg": 40,
+    "lieu": "Natitingou",
+    "prix_propose_kilo": 350,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P18",
+   "texte": "Un ɖò Lokossa kpódó gbǎdé kilo 600 kpó. Fítɛ́ un ka sìxú sà bɔ̀ é ná nyɔ́ hú gǎn ɖè ?",
+   "extraction": {
+    "produit": "gbǎdé",
+    "quantite_kg": 600.0,
+    "lieu": "Lokossa",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P19",
+   "texte": "Nàbí wɛ timati kilo 25 sín axì nyí ɖò Xɔ̀gbónu ?",
+   "extraction": {
+    "produit": "tomate",
+    "quantite_kg": 25,
+    "lieu": "Porto-Novo",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P20",
+   "texte": "Ayǐkún ce kilo ɖokpó bíbló nɔ̀ ɖù 300 flán. Xɔ̀tɔ́ ɖé ɖò 450 flán dó wɛ̀ nú kilo 120 ɖò Djougou.",
+   "extraction": {
+    "produit": "Ayǐkún",
+    "quantite_kg": 120,
+    "lieu": "Djougou",
+    "prix_propose_kilo": 450,
+    "cout_revient_kilo": 300
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P21",
+   "texte": "Un ɖó mɔ̀lì tɔ̀nu atɔ̀n ɖò Malanville. È ɖò 400 flán dó nú mì wɛ̀ nú kilo ɖokpó.",
+   "extraction": {
+    "produit": "riz",
+    "quantite_kg": 5000,
+    "lieu": "Malanville",
+    "prix_propose_kilo": 400,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "faux",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P22",
+   "texte": "Un ɖò tǎkìn kilo 10 sà wɛ̀ ɖò Kutɔ́nu. È ɖò 1 000 flán nà mì wɛ̀ nú kilo ɖokpó.",
+   "extraction": {
+    "produit": "tǎkìn",
+    "quantite_kg": 10,
+    "lieu": "Kutɔ́nu",
+    "prix_propose_kilo": 1000,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "faux",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P23",
+   "texte": "Nàbí wɛ gàlǐ nyí ɖò Bohicon ? Un ɖó kilo 200.",
+   "extraction": {
+    "produit": "gari",
+    "quantite_kg": 200,
+    "lieu": "Bohicon",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P24",
+   "texte": "Nɛ̌ azǐn kilo ɖokpó sín axì ka ɖè ɖò Natitingou ?",
+   "extraction": {
+    "produit": "azǐn",
+    "quantite_kg": null,
+    "lieu": "Natitingou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P25",
+   "texte": "Ajɔ̀tɔ́ ɖé ɖò 160 flán dó nú gbǎdé kilo ɖokpó wɛ̀. Un tuùn ɖɔ̀ é nyɔ́ à jí ǎ.",
+   "extraction": {
+    "produit": "gbǎdé",
+    "quantite_kg": null,
+    "lieu": null,
+    "prix_propose_kilo": 160,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok_vide",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P26",
+   "texte": "Sɔ̀jà kilo 75 kpò nú mì ɖò Parakou. È ɖò 260 flán nà mì wɛ̀ nú kilo ɖokpó.",
+   "extraction": {
+    "produit": "Sɔ̀jà",
+    "quantite_kg": 75,
+    "lieu": "Parakou",
+    "prix_propose_kilo": 260,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P27",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P28",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P29",
+   "texte": "Nɛ̌ teví sín axì ka ɖè ɖò Abomey-Calavi ?",
+   "extraction": {
+    "produit": "teví",
+    "quantite_kg": null,
+    "lieu": "Abomey-Calavi",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P30",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  }
+ ],
+ "yo_texte_direct": [
+  {
+   "id": "P01",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P02",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P03",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P04",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P05",
+   "texte": "Níbo ni mo ti lè ta iṣu mi? Mo ní 300 kílò ní Savè.",
+   "extraction": {
+    "produit": "isu",
+    "quantite_kg": 300,
+    "lieu": "Savè",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P06",
+   "texte": "Èló ni wọ́n ń ta gààrí ní Porto-Novo?",
+   "extraction": {
+    "produit": "gààrí",
+    "quantite_kg": null,
+    "lieu": "Porto-Novo",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P07",
+   "texte": "Olùrà kan fún mi ní 400 fíránkì fún kílò kan tòmátì. Mo ní 80 kílò ní Abomey-Calavi.",
+   "extraction": {
+    "produit": "tomatì",
+    "quantite_kg": 80,
+    "lieu": "Abomey-Calavi",
+    "prix_propose_kilo": 400,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P08",
+   "texte": "Iye tí ó ná mi láti ṣe kílò kan àgbàdo jẹ́ 150 fíránkì. Ní Djougou, wọ́n fún mi ní 200 fíránkì. Mo ní tọ́ọ̀nù kan.",
+   "extraction": {
+    "produit": "àgbàdo",
+    "quantite_kg": 1000,
+    "lieu": "Djougou",
+    "prix_propose_kilo": 200,
+    "cout_revient_kilo": 150
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P09",
+   "texte": "Mo ń ta 50 kílò ata ní Lokossa ní 600 fíránkì fún kílò kan.",
+   "extraction": {
+    "produit": "ata",
+    "quantite_kg": 50,
+    "lieu": "Lokossa",
+    "prix_propose_kilo": 600,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P10",
+   "texte": "Èló ni ìrẹsì ń jẹ́ ní Malanville?",
+   "extraction": {
+    "produit": "riz",
+    "quantite_kg": null,
+    "lieu": "Malanville",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P11",
+   "texte": "Mo ní 150 kílò ẹ̀pà ní Kandi, wọ́n fún mi ní 350 fíránkì fún kílò kan. Ṣé ó dára?",
+   "extraction": {
+    "produit": "arachide",
+    "quantite_kg": 150,
+    "lieu": "Kandi",
+    "prix_propose_kilo": 350,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P12",
+   "texte": "Ṣé 220 fíránkì fún kílò kan sójà jẹ́ iye tó dára? Mo ní 700 kílò ní Glazoué.",
+   "extraction": {
+    "produit": "soja",
+    "quantite_kg": 700,
+    "lieu": "Glazoué",
+    "prix_propose_kilo": 220,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P13",
+   "texte": "Èló ni iye àlùbọ́sà ní Cotonou?",
+   "extraction": {
+    "produit": "oignon",
+    "quantite_kg": null,
+    "lieu": "Cotonou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P14",
+   "texte": "Mo fẹ́ ta àgbàdo mi.",
+   "extraction": {
+    "produit": "àgbàdo",
+    "quantite_kg": null,
+    "lieu": null,
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok_vide",
+    "lieu": "ok_vide",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P15",
+   "texte": "Mo ní 1 500 kílò ẹ̀wà ní Parakou.",
+   "extraction": {
+    "produit": "ni",
+    "quantite_kg": 1500,
+    "lieu": "Parakou",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P16",
+   "texte": "Ẹ̀gẹ́ náà ná mi ní 90 fíránkì fún kílò kan. Ní Bohicon, wọ́n fún mi ní 130 fíránkì fún tọ́ọ̀nù méjì.",
+   "extraction": {
+    "produit": "manioc",
+    "quantite_kg": 2000,
+    "lieu": "Bohicon",
+    "prix_propose_kilo": 130,
+    "cout_revient_kilo": 90
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P17",
+   "texte": "Wọ́n fún mi ní 350 fíránkì fún kílò kan lórí 40 kílò iṣu ní Natitingou.",
+   "extraction": {
+    "produit": "iṣu",
+    "quantite_kg": 40,
+    "lieu": "Natitingou",
+    "prix_propose_kilo": 350,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P18",
+   "texte": "Mo wà ní Lokossa pẹ̀lú 600 kílò àgbàdo. Níbo ni mo ti lè tà á ní iye tó dára jù?",
+   "extraction": {
+    "produit": "àgbàdo",
+    "quantite_kg": 600,
+    "lieu": "Lokossa",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P19",
+   "texte": "Èló ni iye 25 kílò tòmátì ní Porto-Novo?",
+   "extraction": {
+    "produit": "tomatì",
+    "quantite_kg": 25,
+    "lieu": "Porto-Novo",
+    "prix_propose_kilo": null,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok_vide",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P20",
+   "texte": "Ẹ̀wà mi ná mi ní 300 fíránkì fún kílò kan láti gbìn. Oníbàárà kan fún mi ní 450 fíránkì fún 120 kílò ní Djougou.",
+   "extraction": {
+    "produit": "ni",
+    "quantite_kg": 120,
+    "lieu": "Djougou",
+    "prix_propose_kilo": 450,
+    "cout_revient_kilo": 300
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P21",
+   "texte": "Mo ní tọ́ọ̀nù mẹ́ta ìrẹsì ní Malanville. Wọ́n fún mi ní 400 fíránkì fún kílò kan.",
+   "extraction": {
+    "produit": "riz",
+    "quantite_kg": 3000,
+    "lieu": "Malanville",
+    "prix_propose_kilo": 400,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "ok",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  },
+  {
+   "id": "P22",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P23",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P24",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P25",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P26",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P27",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P28",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P29",
+   "texte": null,
+   "extraction": null,
+   "verdicts": null,
+   "erreur": "RuntimeError: extraction indisponible (GEMINI_API_KEY ?)"
+  },
+  {
+   "id": "P30",
+   "texte": "Wọ́n fún mi ní 350 fíránkì fún kílò kan lórí 20 kílò ata ní Glazoué.",
+   "extraction": {
+    "produit": "ata",
+    "quantite_kg": 20,
+    "lieu": "Glazoué",
+    "prix_propose_kilo": 350,
+    "cout_revient_kilo": null
+   },
+   "verdicts": {
+    "produit": "faux",
+    "quantite_kg": "ok",
+    "lieu": "ok",
+    "prix_propose_kilo": "ok",
+    "cout_revient_kilo": "ok_vide"
+   },
+   "erreur": null
+  }
+ ],
+ "fon_voix_yodi": [],
+ "fon_voix_nllb": [],
+ "yo_voix_nllb": []
+}

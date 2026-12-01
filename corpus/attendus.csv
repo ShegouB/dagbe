@@ -1,0 +1,31 @@
+id,categorie,phrase_fr,produit,quantite_kg,lieu,prix_propose_kilo,cout_revient_kilo
+P01,offre,Un commerçant m'offre 250 francs le kilo pour mon maïs. J'en ai 500 kilos à Bohicon.,maïs,500,Bohicon,250,
+P02,offre,"Je veux vendre 2 tonnes de maïs à Parakou, on me propose 180 francs le kilo.",maïs,2000,Parakou,180,
+P03,prix,J'ai 100 kilos de haricot à Natitingou. Quel est le prix du kilo aujourd'hui ?,haricot,100,Natitingou,,
+P04,prix,Quel est le prix du manioc à Cotonou ?,manioc,,Cotonou,,
+P05,comparer,Où vendre mon igname ? J'en ai 300 kilos à Savè.,igname,300,Savè,,
+P06,prix,Le gari se vend à combien à Porto-Novo ?,gari,,Porto-Novo,,
+P07,offre,Un acheteur propose 400 francs le kilo de tomate. J'en ai 80 kilos à Abomey-Calavi.,tomate,80,Abomey-Calavi,400,
+P08,cout,"Mon coût de production du maïs est de 150 francs le kilo. À Djougou, on me propose 200 francs. J'ai 1 tonne.",maïs,1000,Djougou,200,150
+P09,offre,Je vends 50 kilos de piment à Lokossa à 600 francs le kilo.,piment,50,Lokossa,600,
+P10,prix,Combien coûte le riz à Malanville ?,riz,,Malanville,,
+P11,offre,"J'ai 150 kilos d'arachide à Kandi, on me donne 350 francs le kilo. Est-ce que c'est bon ?",arachide,150,Kandi,350,
+P12,offre,"Est-ce que 220 francs le kilo de soja, c'est un bon prix ? J'ai 700 kilos à Glazoué.",soja,700,Glazoué,220,
+P13,prix,Quel est le prix de l'oignon à Cotonou ?,oignon,,Cotonou,,
+P14,incomplet,Je veux vendre mon maïs.,maïs,,,,
+P15,incomplet,J'ai 1 500 kilos de niébé à Parakou.,niébé,1500,Parakou,,
+P16,cout,"Le manioc me revient à 90 francs le kilo. À Bohicon, on me propose 130 francs pour 2 tonnes.",manioc,2000,Bohicon,130,90
+P17,offre,On me propose 350 francs le kilo pour 40 kilos d'igname à Natitingou.,igname,40,Natitingou,350,
+P18,comparer,Je suis à Lokossa avec 600 kilos de maïs. Où est-ce que je peux le vendre le mieux ?,maïs,600,Lokossa,,
+P19,prix,Quel est le prix de 25 kilos de tomate à Porto-Novo ?,tomate,25,Porto-Novo,,
+P20,cout,Mon haricot me coûte 300 francs le kilo à produire. Un client offre 450 francs pour 120 kilos à Djougou.,haricot,120,Djougou,450,300
+P21,offre,J'ai 3 tonnes de riz à Malanville. On me propose 400 francs le kilo.,riz,3000,Malanville,400,
+P22,offre,Je vends 10 kilos de piment à Cotonou. On m'offre 1 000 francs le kilo.,piment,10,Cotonou,1000,
+P23,prix,Combien pour le gari à Bohicon ? J'en ai 200 kilos.,gari,200,Bohicon,,
+P24,prix,Quel est le prix du kilo d'arachide à Natitingou ?,arachide,,Natitingou,,
+P25,incomplet,Un commerçant propose 160 francs le kilo de maïs. Je ne sais pas si c'est bon.,maïs,,,160,
+P26,offre,Il me reste 75 kilos de soja à Parakou. On me donne 260 francs le kilo.,soja,75,Parakou,260,
+P27,cout,J'ai 5 tonnes de maïs à Savè. Mon coût de revient est de 120 francs le kilo et l'offre est de 190 francs.,maïs,5000,Savè,190,120
+P28,comparer,Où vendre mon oignon ? J'ai 90 kilos à Kandi.,oignon,90,Kandi,,
+P29,prix,Quel est le prix de l'igname à Abomey-Calavi ?,igname,,Abomey-Calavi,,
+P30,offre,On m'offre 350 francs le kilo pour 20 kilos de piment à Glazoué.,piment,20,Glazoué,350,

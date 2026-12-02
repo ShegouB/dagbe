@@ -12,12 +12,14 @@ def test_nombres_en_francais():
     assert rl._decimal_parle(12.5) == "douze virgule cinq"
 
 
-def test_phrase_non_traduite_leve_manque():
+def test_phrase_non_traduite_leve_manque(monkeypatch):
+    monkeypatch.setenv("REPONSES_IA", "0")
     with pytest.raises(rl.Manque):
         rl.dire("pour", "fon", qte="x", produit="y", lieu="z")
 
 
-def test_retombe_sur_le_francais_sans_traduction():
+def test_retombe_sur_le_francais_sans_traduction(monkeypatch):
+    monkeypatch.setenv("REPONSES_IA", "0")
     r = {"status": "needs_info", "reponse_texte": "Quel produit ?", "reponse_vocale": "Quel produit ?",
          "state": {"attendu": ["produit"]}}
     out = rl.localiser(r, "fon")
@@ -39,3 +41,22 @@ def test_csv_complet_et_coherent():
     lignes = list(csv.DictReader(open(rl.FICHIER, encoding="utf-8")))
     ids = [x["id"] for x in lignes]
     assert len(ids) == len(set(ids)) and "mois_12" in ids and "decision" in ids
+
+
+def test_phrases_ia_utilisees_sauf_si_desactivees(monkeypatch):
+    monkeypatch.delenv("REPONSES_IA", raising=False)
+    assert rl.traduit("q_produit", "fon") and rl.traduit("q_produit", "yo")
+    monkeypatch.setenv("REPONSES_IA", "0")
+    assert rl.traduit("q_produit", "fon") is None
+
+
+def test_trous_identiques_au_francais():
+    import csv
+    import re
+
+    def trous(t):
+        return sorted(re.findall(r"\{(\w+)\}", t))
+
+    for x in csv.DictReader(open(rl.FICHIER, encoding="utf-8")):
+        for lg in ("fon", "yo"):
+            assert trous(x[lg]) == trous(x["fr"]), (x["id"], lg)

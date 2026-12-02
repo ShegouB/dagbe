@@ -1,39 +1,39 @@
 id,fr,fon,yo,statut
-q_produit,Quel produit voulez-vous vendre ?,,,a_traduire
-q_lieu,Dans quel marché ou quelle commune se trouve l'offre ?,,,a_traduire
-q_quantite,"Quelle quantité avez-vous, en kilos ?",,,a_traduire
-confirmer,J'ai compris : {qte} kilos de {produit} à {lieu}. C'est bien cela ?,,,a_traduire
-confirmer_offre,"J'ai compris : {qte} kilos de {produit} à {lieu}, proposés à {offre} francs le kilo. C'est bien cela ?",,,a_traduire
-pour,Pour {qte} kilos de {produit} à {lieu}.,,,a_traduire
-ref_collecte,"Le prix de référence à {lieu} est de {prix} francs le kilo, d'après {n} relevés récents de producteurs et de commerçants.",,,a_traduire
-ref_hdx,"Le prix de référence à {lieu} est de {prix} francs le kilo, {type} relevé en {date}.",,,a_traduire
-offre_inferieure,Votre offre est inférieure de {ecart} pour cent au prix de référence.,,,a_traduire
-offre_inferieure_min,Votre offre est inférieure de {ecart} pour cent au prix de référence et sous le minimum des douze derniers mois.,,,a_traduire
-offre_superieure,Votre offre est supérieure de {ecart} pour cent au prix de référence.,,,a_traduire
-offre_proche_plus,"Votre offre est proche du prix de référence, {ecart} pour cent de plus.",,,a_traduire
-offre_proche_moins,"Votre offre est proche du prix de référence, {ecart} pour cent de moins.",,,a_traduire
-marge_positive,"Avec votre coût de {cout} francs le kilo, cette offre vous laisse {marge} francs de marge.",,,a_traduire
-marge_negative,"Avec votre coût de {cout} francs le kilo, cette offre vous ferait perdre {perte} francs.",,,a_traduire
-demander_cout,"Si vous me donnez votre coût de revient par kilo, je calcule aussi votre marge.",,,a_traduire
-meilleur_ailleurs,"Le meilleur net est à {marche}, à {km} kilomètres : {gain} francs de plus que {cible}, transport déduit.",,,a_traduire
-meilleur_sur_place,"Après transport, la vente sur place est la plus avantageuse parmi les marchés comparés.",,,a_traduire
-meilleur_net,L'option au meilleur net est {marche}.,,,a_traduire
-pas_assez,Je n'ai pas assez de prix pour vous conseiller. Voyez l'agent de la coopérative.,,,a_traduire
-decision,La décision de vendre vous appartient.,,,a_traduire
-cible_offre,votre offre,,,a_traduire
-cible_place,la vente sur place,,,a_traduire
-t_detail,prix de détail,,,a_traduire
-t_gros,prix de gros,,,a_traduire
-t_prix,prix,,,a_traduire
-mois_1,janvier,,,a_traduire
-mois_2,février,,,a_traduire
-mois_3,mars,,,a_traduire
-mois_4,avril,,,a_traduire
-mois_5,mai,,,a_traduire
-mois_6,juin,,,a_traduire
-mois_7,juillet,,,a_traduire
-mois_8,août,,,a_traduire
-mois_9,septembre,,,a_traduire
-mois_10,octobre,,,a_traduire
-mois_11,novembre,,,a_traduire
-mois_12,décembre,,,a_traduire
+q_produit,Quel produit voulez-vous vendre ?,Nǔ tɛ́ a jló ná sà ?,Irú ọjà wo ni ẹ fẹ́ tà?,ia_a_verifier
+q_lieu,Dans quel marché ou quelle commune se trouve l'offre ?,Axì tɛ́ mɛ alǒ kɔmúnu tɛ́ mɛ wɛ nǔsísà ɔ́ ɖè ?,Ọjà wo tàbí agbègbè wo ni ìfilọ́lẹ̀ náà wà?,ia_a_verifier
+q_quantite,"Quelle quantité avez-vous, en kilos ?",Kiló nàbí wɛ a ɖó ?,Kílò mélòó ni ẹ ní?,ia_a_verifier
+confirmer,J'ai compris : {qte} kilos de {produit} à {lieu}. C'est bien cela ?,Un mɔ nǔ jɛ mɛ : {produit} kiló {qte} ɖò {lieu}. Mɔ̌ wɛ à ?,Ó yé mi : kílò {qte} ti {produit} ní {lieu}. Ṣé bẹ́ẹ̀ ni?,ia_a_verifier
+confirmer_offre,"J'ai compris : {qte} kilos de {produit} à {lieu}, proposés à {offre} francs le kilo. C'est bien cela ?","Un mɔ nǔ jɛ mɛ : {produit} kiló {qte} ɖò {lieu}, bɔ yě ɖɔ kiló ɖokpó ná nyí flán {offre}. Mɔ̌ wɛ à ?","Ó yé mi : kílò {qte} ti {produit} ní {lieu}, tí wọ́n fẹ́ rà ní fàránsì {offre} fún kílò kan. Ṣé bẹ́ẹ̀ ni?",ia_a_verifier
+pour,Pour {qte} kilos de {produit} à {lieu}.,Nú {produit} kiló {qte} ɖò {lieu}.,Fún kílò {qte} ti {produit} ní {lieu}.,ia_a_verifier
+ref_collecte,"Le prix de référence à {lieu} est de {prix} francs le kilo, d'après {n} relevés récents de producteurs et de commerçants.","Axìxɔ́ tàjì ɖò {lieu} nyí flán {prix} nú kiló ɖokpó, sín gbè {n} e glesì lɛ́ kpo ajɔ̌watɔ́ lɛ́ kpo ná ɖò agbawungba é mɛ.","Iye owó ìtọ́kasí ní {lieu} jẹ́ fàránsì {prix} fún kílò kan, gẹ́gẹ́ bí ìwádìí {n} tí a ṣẹ̀ṣẹ̀ gbà lọ́wọ́ àwọn àgbẹ̀ àti àwọn oníṣòwò.",ia_a_verifier
+ref_hdx,"Le prix de référence à {lieu} est de {prix} francs le kilo, {type} relevé en {date}.","Axìxɔ́ tàjì ɖò {lieu} nyí flán {prix} nú kiló ɖokpó, {type} e è kɛ́ ɖò {date} é.","Iye owó ìtọ́kasí ní {lieu} jẹ́ fàránsì {prix} fún kílò kan, {type} tí a kọ sílẹ̀ ní {date}.",ia_a_verifier
+offre_inferieure,Votre offre est inférieure de {ecart} pour cent au prix de référence.,Akɔ́nta e è xwlé we ɔ́ hwe hú axìxɔ́ tàjì ɔ́ ná {ecart} ɖò kanweko jí.,Owó tí wọ́n dá fún yín kéré sí iye owó ìtọ́kasí ní ìdá {ecart} nínú ọgọ́rùn-ún.,ia_a_verifier
+offre_inferieure_min,Votre offre est inférieure de {ecart} pour cent au prix de référence et sous le minimum des douze derniers mois.,"Akɔ́nta e è xwlé we ɔ́ hwe hú axìxɔ́ tàjì ɔ́ ná {ecart} ɖò kanweko jí, bɔ é lɛ́ hwe hú axìxɔ́ kpɛví bǐ ɖò sun wěwè e wá yì lɛ́ mɛ.","Owó tí wọ́n dá fún yín kéré sí iye owó ìtọ́kasí ní ìdá {ecart} nínú ọgọ́rùn-ún, ó sì wà lábẹ́ iye tó kéré jù lọ láàárín oṣù méjìlá sẹ́yìn.",ia_a_verifier
+offre_superieure,Votre offre est supérieure de {ecart} pour cent au prix de référence.,Akɔ́nta e è xwlé we ɔ́ hú axìxɔ́ tàjì ɔ́ ná {ecart} ɖò kanweko jí.,Owó tí wọ́n dá fún yín pọ̀ ju iye owó ìtọ́kasí lọ ní ìdá {ecart} nínú ọgọ́rùn-ún.,ia_a_verifier
+offre_proche_plus,"Votre offre est proche du prix de référence, {ecart} pour cent de plus.","Akɔ́nta e è xwlé we ɔ́ sɛkpɔ́ axìxɔ́ tàjì ɔ́, bɔ é hú i ná {ecart} ɖò kanweko jí.","Owó tí wọ́n dá fún yín sún mọ́ iye owó ìtọ́kasí, ó fi ìdá {ecart} nínú ọgọ́rùn-ún jù ú lọ.",ia_a_verifier
+offre_proche_moins,"Votre offre est proche du prix de référence, {ecart} pour cent de moins.","Akɔ́nta e è xwlé we ɔ́ sɛkpɔ́ axìxɔ́ tàjì ɔ́, bɔ é hwe hú i ná {ecart} ɖò kanweko jí.","Owó tí wọ́n dá fún yín sún mọ́ iye owó ìtọ́kasí, ó fi ìdá {ecart} nínú ọgọ́rùn-ún dín kù.",ia_a_verifier
+marge_positive,"Avec votre coût de {cout} francs le kilo, cette offre vous laisse {marge} francs de marge.","Nú akwɛ́ e a zán ná kiló ɖokpó nyí flán {cout} ɔ́, akɔ́nta élɔ́ ná jó lè flán {marge} dó nú we.","Pẹ̀lú ìnáwó yín ti fàránsì {cout} fún kílò kan, ìfilọ́lẹ̀ yìí yóò fún yín ní èrè fàránsì {marge}.",ia_a_verifier
+marge_negative,"Avec votre coût de {cout} francs le kilo, cette offre vous ferait perdre {perte} francs.","Nú akwɛ́ e a zán ná kiló ɖokpó nyí flán {cout} ɔ́, akɔ́nta élɔ́ ná zɔ́n bɔ a ná hɛn flán {perte} bú.","Pẹ̀lú ìnáwó yín ti fàránsì {cout} fún kílò kan, ìfilọ́lẹ̀ yìí yóò mú kí ẹ pàdánù fàránsì {perte}.",ia_a_verifier
+demander_cout,"Si vous me donnez votre coût de revient par kilo, je calcule aussi votre marge.","Nú a ná mì akwɛ́ e a zán ná kiló ɖokpó ɔ́, un ná lɛ́ lɛ̌n lè towe nú we.","Tí ẹ bá sọ iye ìnáwó yín fún kílò kan fún mi, màá tún ṣírò èrè yín.",ia_a_verifier
+meilleur_ailleurs,"Le meilleur net est à {marche}, à {km} kilomètres : {gain} francs de plus que {cible}, transport déduit.","Lè ɖagbe bǐ ɔ́ ɖò {marche}, ɖò kilomɛ́tlu {km} : é ná we flán {gain} hú {cible}, bɔ è ko ɖè zɔ̀nlin-kwɛ́ sín mɛ.","Èrè tó dára jù lọ wà ní {marche}, ní kìlómítà {km} : ó pọ̀ ju {cible} lọ ní fàránsì {gain}, lẹ́yìn tí a bá ti yọ owó ọkọ̀ kúrò.",ia_a_verifier
+meilleur_sur_place,"Après transport, la vente sur place est la plus avantageuse parmi les marchés comparés.","Nú è ɖè zɔ̀nlin-kwɛ́ sín mɛ ɔ́, nǔsísà ɖò fí wɛ nyɔ́ hú axì ɖěvo e è jlɛ́ lɛ́ é bǐ.","Lẹ́yìn owó ọkọ̀, títà níbẹ̀ lójú ẹsẹ̀ ló dára jù lọ láàárín gbogbo àwọn ọjà tí a fi wéra.",ia_a_verifier
+meilleur_net,L'option au meilleur net est {marche}.,Fí e lè ɖagbe bǐ ɖè ɔ́ wɛ nyí {marche}.,Èyí tó ní èrè tó dára jù lọ ni {marche}.,ia_a_verifier
+pas_assez,Je n'ai pas assez de prix pour vous conseiller. Voyez l'agent de la coopérative.,Un ɖó axìxɔ́ kaka bɔ un ná dó ɖè wě nú we ǎ. Yì mɔ azɔ̌watɔ́ kɔperatívu tɔn ɔ́.,Mi ò ní àwọn iye owó tó pọ̀ tó láti gbà yín níyànjú. Ẹ lọ rí aṣojú ẹgbẹ́ alájọṣepọ̀.,ia_a_verifier
+decision,La décision de vendre vous appartient.,"Gbeta nǔsísà tɔn ɔ́, hwi ɖésú wɛ ɖó.",Ìpinnu láti tà jẹ́ tiyín.,ia_a_verifier
+cible_offre,votre offre,akɔ́nta e è xwlé we ɔ́,ìfilọ́lẹ̀ yín,ia_a_verifier
+cible_place,la vente sur place,nǔsísà ɖò fí,títà níbẹ̀,ia_a_verifier
+t_detail,prix de détail,axìxɔ́ kpɛví kpɛví,iye owó kékèké,ia_a_verifier
+t_gros,prix de gros,axìxɔ́ ɖaxó,iye owó ńlá,ia_a_verifier
+t_prix,prix,axìxɔ́,iye owó,ia_a_verifier
+mois_1,janvier,Alǔunsùn,Ṣẹ́rẹ́,ia_a_verifier
+mois_2,février,Zofínkplɔ́sùn,Èrèlè,ia_a_verifier
+mois_3,mars,Xwéjísùn,Ẹrẹ̀nà,ia_a_verifier
+mois_4,avril,Lidosùn,Ìgbé,ia_a_verifier
+mois_5,mai,Nǔxwasùn,Ẹ̀bibi,ia_a_verifier
+mois_6,juin,Ayidósùn,Òkúdu,ia_a_verifier
+mois_7,juillet,Liyasùn,Agẹmọ,ia_a_verifier
+mois_8,août,Avuvɔ́sùn,Ògún,ia_a_verifier
+mois_9,septembre,Zǒsùn,Owewe,ia_a_verifier
+mois_10,octobre,Kɔ́nyásùn,Ọ̀wàrà,ia_a_verifier
+mois_11,novembre,Abɔ́xwísùn,Bélú,ia_a_verifier
+mois_12,décembre,Woosùn,Ọ̀pẹ̀,ia_a_verifier

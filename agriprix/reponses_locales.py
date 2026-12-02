@@ -2,12 +2,15 @@
 
 Règle d'or : on ne traduit jamais librement avec un modèle. Les phrases à trous viennent de `reponses_locales.csv`
 (colonnes `fon`, `yo`), écrites et relues par un locuteur ; le code y insère les chiffres, les noms de produits et de marchés.
-Si une phrase manque dans la langue, `rediger_vocal` renvoie None et Dagbé répond en français : jamais de demi-traduction.
+Si une phrase manque dans la langue, Dagbé répond en français : jamais de demi-traduction.
+Statuts : « valide » (relue par un locuteur), « ia_a_verifier » (écrite par une IA, utilisée en attendant la relecture ;
+`REPONSES_IA=0` la désactive), « a_traduire » (ignorée).
 Les nombres sont dits en français (les prix se disent ainsi sur les marchés) tant qu'un locuteur n'a pas validé des
 nombres en fon : à confirmer.
 """
 
 import csv
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -17,13 +20,24 @@ FICHIER = Path(__file__).with_name("reponses_locales.csv")
 LANGUES = ("fon", "yo")
 
 
-@lru_cache(maxsize=1)
+def statuts_acceptes():
+    """« valide » (relu par un locuteur) ; « ia_a_verifier » (écrit par une IA, pas encore relu) sauf REPONSES_IA=0."""
+    return ("valide",) if os.getenv("REPONSES_IA") == "0" else ("valide", "ia_a_verifier")
+
+
 def _table():
-    """{id: {'fon': ..., 'yo': ...}} (les cases vides sont ignorées)."""
+    """{id: {'fon': ..., 'yo': ...}} : phrases utilisables (cases vides et statut « a_traduire » ignorés)."""
+    ok = statuts_acceptes()
+    return _lire(ok)
+
+
+@lru_cache(maxsize=4)
+def _lire(ok):
     with open(FICHIER, encoding="utf-8", newline="") as f:
         return {
             r["id"]: {lg: r[lg].strip() for lg in LANGUES if r[lg].strip()}
             for r in csv.DictReader(f)
+            if r["statut"] in ok
         }
 
 

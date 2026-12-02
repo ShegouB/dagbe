@@ -147,6 +147,7 @@ def test_reponse_parlee_complete_avec_phrases_traduites(monde, monkeypatch):
     from agriprix import reponses_locales as rl
 
     lignes = list(csv.DictReader(open(rl.FICHIER, encoding="utf-8")))
+    monkeypatch.setenv("NOMBRES_FRANCAIS", "1")  # sans lexique de nombres fon, mode mixte pour le test
     monkeypatch.setattr(rl, "_table", lambda: {x["id"]: {"fon": x["fr"]} for x in lignes})
     monkeypatch.setattr(
         services,

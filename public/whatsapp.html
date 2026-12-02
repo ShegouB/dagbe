@@ -61,18 +61,38 @@ const heure = () => new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", mi
 const echapper = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 const gras = (s) => echapper(s).replace(/\*([^*\n]+)\*/g, "<b>$1</b>");   // *gras* comme sur WhatsApp
 
-function bulle(cote, texte, vocal, langueVoix) {
+function bulle(cote, texte, vocal, langueVoix, segments) {
   const d = document.createElement("div"); d.className = "m " + cote;
   d.innerHTML = gras(texte) + "<time>" + heure() + "</time>";
   if (vocal) {
     const b = document.createElement("button"); b.type = "button"; b.textContent = "🔊 Écouter";
-    b.addEventListener("click", () => ecouter(vocal, b, langueVoix)); d.insertBefore(b, d.querySelector("time"));
+    b.addEventListener("click", () => ecouter(vocal, b, langueVoix, segments)); d.insertBefore(b, d.querySelector("time"));
   }
   fil.append(d); fil.scrollTop = fil.scrollHeight; return d;
 }
 let lecteur = null;
-async function ecouter(texte, b, langueVoix) {
+// fon : mots du fon par le serveur de voix, quantités, prix, gains et lieux en français par la voix du navigateur
+async function lireSegments(segments) {
+  const blobs = await Promise.all(segments.filter((s) => s[0] !== "fr").map((s) => {
+    const fd = new FormData(); fd.append("text", s[1]); fd.append("langue", s[0]);
+    return fetch("/api/tts", { method: "POST", body: fd }).then((r) => { if (!r.ok) throw new Error(); return r.blob(); });
+  }));
+  let k = 0;
+  for (const s of segments) {
+    if (s[0] === "fr") {
+      await new Promise((ok) => { const u = new SpeechSynthesisUtterance(s[1]); u.lang = "fr-FR"; u.onend = ok; u.onerror = ok; speechSynthesis.speak(u); });
+    } else {
+      const a = new Audio(URL.createObjectURL(blobs[k++])); lecteur = a;
+      await new Promise((ok) => { a.onended = ok; a.onerror = ok; a.play().catch(ok); });
+    }
+  }
+}
+async function ecouter(texte, b, langueVoix, segments) {
   const locale = langueVoix && langueVoix !== "fr";
+  if (locale && segments && segments.length) {
+    try { if (lecteur) lecteur.pause(); b.textContent = "… chargement"; await lireSegments(segments); } catch (e) {}
+    b.textContent = "🔊 Écouter"; return;
+  }
   try {
     if (lecteur) lecteur.pause();
     b.textContent = "… chargement";
@@ -93,7 +113,7 @@ async function envoyer(fd, affiche) {
   try {
     const r = await fetch("/api/whatsapp/simuler", { method: "POST", body: fd });
     if (!r.ok) throw new Error(r.status);
-    const d = await r.json(); attente.remove(); bulle("bot", d.texte, d.status === "ok" || d.status === "needs_info" || d.status === "confirm" ? d.vocal : null, d.langue_reponse);
+    const d = await r.json(); attente.remove(); bulle("bot", d.texte, d.status === "ok" || d.status === "needs_info" || d.status === "confirm" ? d.vocal : null, d.langue_reponse, d.segments);
   } catch (e) { attente.remove(); bulle("bot", "Je n'arrive pas à répondre pour le moment. Réessayez dans un instant."); }
   $("etat").textContent = "en ligne";
 }

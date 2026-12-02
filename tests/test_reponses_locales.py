@@ -60,3 +60,40 @@ def test_trous_identiques_au_francais():
     for x in csv.DictReader(open(rl.FICHIER, encoding="utf-8")):
         for lg in ("fon", "yo"):
             assert trous(x[lg]) == trous(x["fr"]), (x["id"], lg)
+
+
+def test_segments_mixtes_si_demande(monkeypatch):
+    monkeypatch.setenv("NOMBRES_FRANCAIS", "1")
+    monkeypatch.setattr(rl, "_table", lambda: {"pour": {"fon": "Nú {produit} kiló {qte} ɖò {lieu}."}})
+    s = rl.seg("pour", "fon", qte="mille", produit="gbǎdé", lieu="Allada")
+    assert s == [("fon", "Nú gbǎdé kiló"), ("fr", "mille"), ("fon", "ɖò"), ("fr", "Allada")]
+
+
+def test_date_mixte_mois_en_langue_annee_en_francais(monkeypatch):
+    monkeypatch.setenv("NOMBRES_FRANCAIS", "1")
+    monkeypatch.setattr(rl, "_table", lambda: {"mois_10": {"fon": "Kɔ́nyásùn"}})
+    assert rl._date("2025-10-15", "fon") == [("fon", "Kɔ́nyásùn"), ("fr", "deux mille vingt-cinq")]
+
+
+def test_tout_en_fon_par_defaut(monkeypatch):
+    monkeypatch.delenv("NOMBRES_FRANCAIS", raising=False)
+    monkeypatch.setattr(rl, "_table", lambda: {"pour": {"fon": "Nú {produit} kiló {qte} ɖò {lieu}."}})
+    s = rl.seg("pour", "fon", qte="NOMBRE", produit="gbǎdé", lieu="Allada")
+    assert [lg for lg, _ in s] == ["fon"]  # une seule langue, donc une seule voix
+
+
+def test_nombre_absent_en_fon_donne_une_reponse_entierement_francaise(monkeypatch):
+    monkeypatch.delenv("NOMBRES_FRANCAIS", raising=False)
+    monkeypatch.setattr(rl.nombres_fon, "_table", lambda: {})
+    with pytest.raises(rl.Manque):
+        rl.nb(150, "fon")
+    r = {"status": "confirm", "reponse_texte": "J'ai compris", "reponse_vocale": "J'ai compris",
+         "donnees": {"produit": "Maize (white)", "lieu": "Allada", "quantite_kg": 500}}
+    out = rl.localiser(r, "fon")
+    assert out["langue_reponse"] == "fr" and "reponse_segments" not in out
+
+
+def test_nombre_fon_valide_est_utilise(monkeypatch):
+    monkeypatch.delenv("NOMBRES_FRANCAIS", raising=False)
+    monkeypatch.setattr(rl.nombres_fon, "_table", lambda: {"0": "A", "100": "CENT", "50": "CINQ"})
+    assert rl.nb(150, "fon") == "CENT CINQ"

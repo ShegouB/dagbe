@@ -174,6 +174,7 @@ def traiter(cle, texte=None, audio=None, nom_fichier="audio.ogg", langue="fr"):
         "vocal": r.get("reponse_vocale"),
         "status": r["status"],
         "langue_reponse": r.get("langue_reponse", "fr"),
+        "segments": r.get("reponse_segments"),
     }
 
 

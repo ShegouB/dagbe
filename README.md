@@ -233,3 +233,6 @@ Désactivées par défaut. `LANGUES_LOCALES=1` les active : `/api/health` renvoi
 
 La reconnaissance vocale fon (`dyeto/kanbior-fon-asr-v1`, Whisper-small) ne tourne pas sur Vercel. `serveur_asr/app.py` l'expose avec la même API que `FON_ASR_URL` attend ; pour une démo, `notebooks/serveur_asr_colab.ipynb` (ou `_kaggle`) le lance sur un GPU gratuit avec une adresse temporaire. Test sur 60 phrases du jeu J'aime ma langue : erreur au caractère médiane ≈ 5 %, mots de produit retrouvés ≈ 90 % (le modèle a peut-être vu ce jeu à l'entraînement : à confirmer sur de vrais vocaux de terrain).
 Mots ambigus du lexique : « sú » (payer) et « sǔ » (chou) ne diffèrent que par le ton, donc `sǔ` est en `ton_exact` ; `blé` est en `ambigu` (« blé blé » = vite).
+
+## Réponses en fon : une seule langue, une seule voix
+Une réponse parlée est soit **entièrement en fon**, soit **entièrement en français**. Les nombres viennent de `agriprix/nombres_fon.csv` (`n,fon,statut` ; seules les lignes `valide` servent) et les noms de lieux du lexique (`lieu`), sinon le nom tel quel. Tant qu'un nombre manque, la phrase concernée est dite en français, sans mélange. `NOMBRES_FRANCAIS=1` rétablit l'ancien mode (nombres et lieux en français au milieu d'une phrase fon). `REPONSES_IA=0` n'utilise que les phrases relues par un locuteur.

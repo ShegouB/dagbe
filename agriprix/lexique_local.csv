@@ -22,7 +22,7 @@ fon,produit,mɔ̌likún lǐlìn tò mɛ tɔn,riz,a_valider,riz usiné local
 fon,produit,abɔ̀,sorgho,a_valider,sorgho
 fon,produit,abɔ̀ vɔ̀vɔ̀,sorgho,a_valider,sorgho rouge
 fon,produit,wɛ̌lí,patate douce,a_valider,patate douce
-fon,produit,blé,blé,a_valider,blé
+fon,produit,blé,blé,ambigu,blé
 fon,produit,fàlínì yovó tɔn,blé,a_valider,farine de blé importée
 fon,produit,teví,igname,a_valider,igname
 fon,produit,télíbɔ̀,igname,a_valider,farine d'igname
@@ -38,7 +38,7 @@ fon,produit,azǐngɔgɔ,voandzou,a_valider,voandzou (pois de terre)
 fon,produit,azǐn kpó fló tɔn kpó,arachide,a_valider,arachide non décortiquée
 fon,produit,ayǐkún amàmu xúxú,pois,a_valider,pois vert sec
 fon,produit,sojà,soja,a_valider,soja
-fon,produit,sǔ,chou,a_valider,chou
+fon,produit,sǔ,chou,ton_exact,chou
 fon,produit,kalɔ̀tì,carotte,a_valider,carotte
 fon,produit,agɔnkɛ́ xúxú,noix de coco,a_valider,noix de coco séchée
 fon,produit,gbɛ̌mà,légumes-feuilles,a_valider,légumes-feuilles

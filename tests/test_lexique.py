@@ -46,3 +46,9 @@ def test_produit_toutes_langues_sans_parentheses():
     assert lexique.produit_toutes_langues("gbǎdé") == "maïs"
     assert lexique.produit_toutes_langues("hweví fàfà") == "poisson frais"
     assert lexique.produit_toutes_langues("bonjour") is None
+
+
+def test_mot_ambigu_ne_declenche_pas_un_produit():
+    assert lexique.trouver("é nɔ sú hɔn", "fon") == {}  # sú = payer, pas sǔ « chou »
+    assert lexique.trouver("un ɖó sǔ", "fon") == {"produit": "chou"}
+    assert lexique.trouver("blé blé", "fon") == {}

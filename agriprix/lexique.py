@@ -3,7 +3,8 @@
 Règle d'or : le LLM comprend la phrase, mais le nom du produit ou du lieu est
 fixé ici, par correspondance exacte (sans accents ni casse), jamais approchée.
 Les mots « a_valider » sont appliqués mais attendent la relecture d'un locuteur ;
-les « candidat » sont ignorés tant qu'ils ne sont pas validés.
+les « ton_exact » ne sont reconnus qu'avec leurs tons (ex. sǔ « chou » ≠ sú « payer ») ;
+les « ambigu » et les « candidat » sont ignorés tant qu'ils ne sont pas validés.
 """
 
 import csv
@@ -13,7 +14,7 @@ from functools import lru_cache
 from pathlib import Path
 
 FICHIER = Path(__file__).with_name("lexique_local.csv")
-APPLIQUES = ("valide", "a_valider")
+APPLIQUES = ("valide", "a_valider", "ton_exact")
 _EQUIV = str.maketrans({"ɔ": "o", "ɛ": "e", "ɖ": "d", "ɓ": "b", "ŋ": "n"})
 
 
@@ -33,6 +34,12 @@ def _mots(texte):
     return re.findall(r"\w+", normaliser(texte))
 
 
+def _mots_exacts(texte):
+    """Mots avec leurs tons (minuscules, forme composée) pour les entrées « ton_exact »."""
+    t = unicodedata.normalize("NFC", str(texte).lower())
+    return re.findall(r"[\w\u0300-\u036f]+", t)
+
+
 @lru_cache(maxsize=1)
 def charger():
     """{(langue, type): {expression normalisée (mots séparés par un espace): nom français}}."""
@@ -40,8 +47,13 @@ def charger():
     with open(FICHIER, encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
             if r["statut"] in APPLIQUES:
-                cle = (r["langue"], r["type"])
-                table.setdefault(cle, {})[" ".join(_mots(r["mot"]))] = _francais(r)
+                if r["statut"] == "ton_exact":
+                    cle = (r["langue"], r["type"], "exact")
+                    mot = " ".join(_mots_exacts(r["mot"]))
+                else:
+                    cle = (r["langue"], r["type"])
+                    mot = " ".join(_mots(r["mot"]))
+                table.setdefault(cle, {})[mot] = _francais(r)
     return table
 
 
@@ -60,9 +72,11 @@ def _chercher(mots, table):
 
 def trouver(texte, langue):
     """{'produit': ..., 'lieu': ...} : expressions du texte présentes dans le lexique de la langue."""
-    mots, trouve = _mots(texte), {}
+    mots, exacts, trouve = _mots(texte), _mots_exacts(texte), {}
     for type_ in ("produit", "lieu"):
-        r = _chercher(mots, charger().get((langue, type_), {}))
+        r = _chercher(mots, charger().get((langue, type_), {})) or _chercher(
+            exacts, charger().get((langue, type_, "exact"), {})
+        )
         if r:
             trouve[type_] = r
     return trouve
@@ -70,10 +84,10 @@ def trouver(texte, langue):
 
 def produit_toutes_langues(texte):
     """Produit reconnu dans n'importe quelle langue du lexique (sert quand la langue n'a pas été choisie)."""
-    mots = _mots(texte)
-    for (langue, type_), table in charger().items():
-        if type_ == "produit":
-            r = _chercher(mots, table)
+    mots, exacts = _mots(texte), _mots_exacts(texte)
+    for cle, table in charger().items():
+        if cle[1] == "produit":
+            r = _chercher(exacts if len(cle) == 3 else mots, table)
             if r:
                 return r
     return None

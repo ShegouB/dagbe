@@ -41,8 +41,8 @@ def chemin_equipe(rel):
         return Path("src") / rel
     if rel.name == "app.py" and len(rel.parts) == 1:
         return Path("src") / "app.py"
-    if rel.as_posix() == "README.md":
-        return Path("docs") / "dagbe.md"  # le README.md de 01-agriculture appartient à l'équipe
+    if rel.as_posix() == "docs_equipe/dagbe.md":
+        return Path("docs") / "dagbe.md"  # présentation courte pour l'équipe (le README.md complet reste au dépôt principal)
     if haut in EQUIPE_RACINE or rel.as_posix() in EQUIPE_FICHIERS:
         return rel
     return None  # scripts/, vercel.json, .gitignore, LICENSE : propres au dépôt principal

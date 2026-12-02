@@ -231,5 +231,5 @@ Désactivées par défaut. `LANGUES_LOCALES=1` les active : `/api/health` renvoi
 
 ## Voix fon (serveur séparé)
 
-La reconnaissance vocale fon (`dyeto/kanbior-fon-asr-v1`, Whisper-small) ne tourne pas sur Vercel. `serveur_asr/app.py` l'expose avec la même API que `FON_ASR_URL` attend ; pour une démo, `notebooks/serveur_asr_colab.ipynb` le lance sur le GPU gratuit de Colab avec une adresse temporaire. Test sur 60 phrases du jeu J'aime ma langue : erreur au caractère médiane ≈ 5 %, mots de produit retrouvés ≈ 90 % (le modèle a peut-être vu ce jeu à l'entraînement : à confirmer sur de vrais vocaux de terrain).
+La reconnaissance vocale fon (`dyeto/kanbior-fon-asr-v1`, Whisper-small) ne tourne pas sur Vercel. `serveur_asr/app.py` l'expose avec la même API que `FON_ASR_URL` attend ; pour une démo, `notebooks/serveur_asr_colab.ipynb` (ou `_kaggle`) le lance sur un GPU gratuit avec une adresse temporaire. Test sur 60 phrases du jeu J'aime ma langue : erreur au caractère médiane ≈ 5 %, mots de produit retrouvés ≈ 90 % (le modèle a peut-être vu ce jeu à l'entraînement : à confirmer sur de vrais vocaux de terrain).
 Mots ambigus du lexique : « sú » (payer) et « sǔ » (chou) ne diffèrent que par le ton, donc `sǔ` est en `ton_exact` ; `blé` est en `ambigu` (« blé blé » = vite).

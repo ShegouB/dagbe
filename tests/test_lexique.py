@@ -30,3 +30,19 @@ def test_confirmation_avant_calcul():
     assert "C'est bien cela" in r["reponse_texte"]
     suite = core.conseiller("oui", r["state"], None)
     assert suite["status"] == "ok"
+
+
+def test_expression_longue_prime_sur_le_mot_seul():
+    assert lexique.trouver("gbǎdé wěwé 500 kg", "fon") == {"produit": "maïs blanc"}
+    assert lexique.trouver("mɔ̌likún yovó tɔn", "fon") == {"produit": "riz importé"}
+
+
+def test_phrase_reelle_en_fon():
+    t = "Ajɔ̀tó ɖé ɖò 250 flán dó wè nú gbǎdé ce kilo ɖokpó. Un ɖó kilo 500 ɖò Bohicon."
+    assert lexique.trouver(t, "fon") == {"produit": "maïs"}
+
+
+def test_produit_toutes_langues_sans_parentheses():
+    assert lexique.produit_toutes_langues("gbǎdé") == "maïs"
+    assert lexique.produit_toutes_langues("hweví fàfà") == "poisson frais"
+    assert lexique.produit_toutes_langues("bonjour") is None

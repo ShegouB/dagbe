@@ -23,29 +23,60 @@ def normaliser(texte):
     return "".join(c for c in t if not unicodedata.combining(c))
 
 
+def _francais(ligne):
+    """Nom français du registre : `mot_fr` (précis) sinon `canonique`, sans parenthèses."""
+    nom = (ligne.get("mot_fr") or ligne["canonique"]).split("(")[0].strip()
+    return nom or ligne["canonique"]
+
+
+def _mots(texte):
+    return re.findall(r"\w+", normaliser(texte))
+
+
 @lru_cache(maxsize=1)
 def charger():
-    """{(langue, type): {mot normalisé: canonique}}."""
+    """{(langue, type): {expression normalisée (mots séparés par un espace): nom français}}."""
     table = {}
     with open(FICHIER, encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
             if r["statut"] in APPLIQUES:
                 cle = (r["langue"], r["type"])
-                table.setdefault(cle, {})[normaliser(r["mot"])] = r["canonique"]
+                table.setdefault(cle, {})[" ".join(_mots(r["mot"]))] = _francais(r)
     return table
 
 
+def _chercher(mots, table):
+    """Plus longue expression du lexique présente dans les mots (mots entiers), sinon None."""
+    if not table:
+        return None
+    longueur = max(len(k.split()) for k in table)
+    for n in range(min(longueur, len(mots)), 0, -1):
+        for i in range(len(mots) - n + 1):
+            k = " ".join(mots[i : i + n])
+            if k in table:
+                return table[k]
+    return None
+
+
 def trouver(texte, langue):
-    """{'produit': ..., 'lieu': ...} : mots entiers du texte présents dans le lexique."""
-    trouve = {}
-    mots = re.findall(r"\w+(?:-\w+)*", normaliser(texte))
+    """{'produit': ..., 'lieu': ...} : expressions du texte présentes dans le lexique de la langue."""
+    mots, trouve = _mots(texte), {}
     for type_ in ("produit", "lieu"):
-        table = charger().get((langue, type_), {})
-        for m in mots:
-            if m in table:
-                trouve[type_] = table[m]
-                break
+        r = _chercher(mots, charger().get((langue, type_), {}))
+        if r:
+            trouve[type_] = r
     return trouve
+
+
+def produit_toutes_langues(texte):
+    """Produit reconnu dans n'importe quelle langue du lexique (sert quand la langue n'a pas été choisie)."""
+    mots = _mots(texte)
+    for (langue, type_), table in charger().items():
+        if type_ == "produit":
+            r = _chercher(mots, table)
+            if r:
+                return r
+    return None
 
 
 def imposer(extraction, texte, langue):

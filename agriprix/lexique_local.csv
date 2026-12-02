@@ -1,8 +1,114 @@
-langue,type,mot,canonique,statut
-fon,produit,gbǎdé,maïs,a_valider
-yo,produit,àgbàdo,maïs,a_valider
-yo,produit,ata,piment,a_valider
-fon,produit,azǐn,arachide,a_valider
-fon,produit,ayǐkún,haricot,a_valider
-fon,lieu,Kutɔ́nu,Cotonou,a_valider
-fon,lieu,Xɔ̀gbónu,Porto-Novo,a_valider
+langue,type,mot,canonique,statut,mot_fr
+fon,produit,gbǎdé,maïs,a_valider,maïs
+yo,produit,àgbàdo,maïs,a_valider,maïs
+yo,produit,ata,piment,a_valider,piment
+fon,produit,azǐn,arachide,a_valider,arachide
+fon,produit,ayǐkún,haricot,a_valider,haricot
+fon,lieu,Kutɔ́nu,Cotonou,a_valider,Cotonou
+fon,lieu,Xɔ̀gbónu,Porto-Novo,a_valider,Porto-Novo
+fon,produit,fɛnyɛ̌ xúxú,manioc,a_valider,cossette de manioc
+fon,produit,láfún,manioc,a_valider,farine de manioc
+fon,produit,gàlǐ,manioc,a_valider,gari
+fon,produit,gàlǐ víví,manioc,a_valider,gari fin
+fon,produit,tapiɔkà,manioc,a_valider,tapioca
+fon,produit,gbǎdé wěwé,maïs,a_valider,maïs blanc
+fon,produit,gbǎdé vɔ̀vɔ̀,maïs,a_valider,maïs jaune
+fon,produit,lǐ,mil,a_valider,mil
+fon,produit,pɔmudɛtɛ́,pomme de terre,a_valider,pomme de terre
+fon,produit,mɔ̌likún gbigbà tò mɛ tɔn,riz,a_valider,riz brisé local
+fon,produit,mɔ̌likún yovó tɔn,riz,a_valider,riz importé
+fon,produit,mɔ̌likún tò mɛ tɔn,riz,a_valider,riz local
+fon,produit,mɔ̌likún lǐlìn tò mɛ tɔn,riz,a_valider,riz usiné local
+fon,produit,abɔ̀,sorgho,a_valider,sorgho
+fon,produit,abɔ̀ vɔ̀vɔ̀,sorgho,a_valider,sorgho rouge
+fon,produit,wɛ̌lí,patate douce,a_valider,patate douce
+fon,produit,blé,blé,a_valider,blé
+fon,produit,fàlínì yovó tɔn,blé,a_valider,farine de blé importée
+fon,produit,teví,igname,a_valider,igname
+fon,produit,télíbɔ̀,igname,a_valider,farine d'igname
+fon,produit,teví wěwé,igname,a_valider,igname blanche
+fon,produit,hweví fàfà,poisson,a_valider,poisson frais (silvi)
+fon,produit,akpáví,poisson,a_valider,tilapia
+fon,produit,azǐnmì,huile,a_valider,huile d'arachide
+fon,produit,zǒmì,huile,a_valider,huile de palme
+fon,produit,ayǐkún wiwi,haricot,a_valider,haricot noir
+fon,produit,ayǐkún vɔ̀vɔ̀,haricot,a_valider,haricot rouge
+fon,produit,ayǐkún wěwé,haricot,a_valider,haricot blanc
+fon,produit,azǐngɔgɔ,voandzou,a_valider,voandzou (pois de terre)
+fon,produit,azǐn kpó fló tɔn kpó,arachide,a_valider,arachide non décortiquée
+fon,produit,ayǐkún amàmu xúxú,pois,a_valider,pois vert sec
+fon,produit,sojà,soja,a_valider,soja
+fon,produit,sǔ,chou,a_valider,chou
+fon,produit,kalɔ̀tì,carotte,a_valider,carotte
+fon,produit,agɔnkɛ́ xúxú,noix de coco,a_valider,noix de coco séchée
+fon,produit,gbɛ̌mà,légumes-feuilles,a_valider,légumes-feuilles
+fon,produit,klé,citron,a_valider,citron
+fon,produit,fɛ̌ fàfà,gombo,a_valider,gombo frais
+fon,produit,ayomǎ,oignon,a_valider,oignon
+fon,produit,yovózɛn,orange,a_valider,orange
+fon,produit,kpɛ́kpɛ́,papaye,a_valider,papaye
+fon,produit,takín vɔ̀vɔ̀ xúxú,piment,a_valider,piment rouge sec
+fon,produit,tìmátì,tomate,a_valider,tomate
+fon,produit,teví xúxú,igname,a_valider,igname séchée
+fon,produit,kokwé,banane plantain,a_valider,banane plantain
+fon,produit,teví jún,igname,a_valider,igname jaune
+fon,produit,mɔ̌likún kpó fló tɔn kpó,riz,a_valider,riz paddy
+fon,produit,dɛ̀gɔ̌n,crevette,a_valider,crevette
+fon,produit,dɛ̀kɛ́mì,huile,a_valider,huile de palmiste
+fon,produit,fɛnyɛ̌ fàfà,manioc,a_valider,manioc frais
+fon,produit,glín,taro,a_valider,taro
+fon,produit,agbǐn,escargot,a_valider,escargot
+fon,produit,gbǎdé,maïs,a_valider,maïs
+yo,produit,ẹ̀gẹ́ gbígbẹ,manioc,a_valider,cossette de manioc
+yo,produit,láfún,manioc,a_valider,farine de manioc
+yo,produit,gààrí,manioc,a_valider,gari
+yo,produit,gààrí fẹ́lẹ́fẹ́lẹ́,manioc,a_valider,gari fin
+yo,produit,tapióka,manioc,a_valider,tapioca
+yo,produit,àgbàdo funfun,maïs,a_valider,maïs blanc
+yo,produit,àgbàdo pupa,maïs,a_valider,maïs jaune
+yo,produit,jéró,mil,a_valider,mil
+yo,produit,ọ̀dùnkún òyìnbó,pomme de terre,a_valider,pomme de terre
+yo,produit,ìrẹsì fífọ́ ìbílẹ̀,riz,a_valider,riz brisé local
+yo,produit,ìrẹsì òyìnbó,riz,a_valider,riz importé
+yo,produit,ìrẹsì ìbílẹ̀,riz,a_valider,riz local
+yo,produit,ìrẹsì ìbílẹ̀ tí a lọ̀,riz,a_valider,riz usiné local
+yo,produit,ọkà bàbà,sorgho,a_valider,sorgho
+yo,produit,ọkà bàbà pupa,sorgho,a_valider,sorgho rouge
+yo,produit,ọ̀dùnkún,patate douce,a_valider,patate douce
+yo,produit,àlìkámà,blé,a_valider,blé
+yo,produit,ìyẹ̀fun àlìkámà òyìnbó,blé,a_valider,farine de blé importée
+yo,produit,iṣu,igname,a_valider,igname
+yo,produit,èlùbọ́ iṣu,igname,a_valider,farine d'igname
+yo,produit,iṣu funfun,igname,a_valider,igname blanche
+yo,produit,ẹja tútù,poisson,a_valider,poisson frais (silvi)
+yo,produit,ẹja èpìyà,poisson,a_valider,tilapia
+yo,produit,òróró ẹ̀pà,huile,a_valider,huile d'arachide
+yo,produit,epo pupa,huile,a_valider,huile de palme
+yo,produit,ẹ̀wà dúdú,haricot,a_valider,haricot noir
+yo,produit,ẹ̀wà pupa,haricot,a_valider,haricot rouge
+yo,produit,ẹ̀wà funfun,haricot,a_valider,haricot blanc
+yo,produit,ẹ̀pà ròró,voandzou,a_valider,voandzou (pois de terre)
+yo,produit,ẹ̀pà tí a kò bó,arachide,a_valider,arachide non décortiquée
+yo,produit,píìsì gbígbẹ,pois,a_valider,pois vert sec
+yo,produit,sọ́yà,soja,a_valider,soja
+yo,produit,káábẹ́ẹ̀jì,chou,a_valider,chou
+yo,produit,kárọ́ọ̀tì,carotte,a_valider,carotte
+yo,produit,àgbọn gbígbẹ,noix de coco,a_valider,noix de coco séchée
+yo,produit,ẹ̀fọ́,légumes-feuilles,a_valider,légumes-feuilles
+yo,produit,ọsàn wẹ́wẹ́,citron,a_valider,citron
+yo,produit,ilá tútù,gombo,a_valider,gombo frais
+yo,produit,àlùbọ́sà,oignon,a_valider,oignon
+yo,produit,ọsàn mímú,orange,a_valider,orange
+yo,produit,ìbẹ́pẹ,papaye,a_valider,papaye
+yo,produit,ata pupa gbígbẹ,piment,a_valider,piment rouge sec
+yo,produit,tòmátò,tomate,a_valider,tomate
+yo,produit,iṣu gbígbẹ,igname,a_valider,igname séchée
+yo,produit,ọ̀gẹ̀dẹ̀ àgbagbà,banane plantain,a_valider,banane plantain
+yo,produit,iṣu pupa,igname,a_valider,igname jaune
+yo,produit,ìrẹsì tí a kò bó,riz,a_valider,riz paddy
+yo,produit,edé,crevette,a_valider,crevette
+yo,produit,àdí,huile,a_valider,huile de palmiste
+yo,produit,ẹ̀gẹ́ tútù,manioc,a_valider,manioc frais
+yo,produit,kókò,taro,a_valider,taro
+yo,produit,ìgbín,escargot,a_valider,escargot
+yo,produit,àgbàdo,maïs,a_valider,maïs

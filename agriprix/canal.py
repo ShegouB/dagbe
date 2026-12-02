@@ -136,7 +136,7 @@ def traiter(cle, texte=None, audio=None, nom_fichier="audio.ogg", langue="fr"):
     if not attend_oui:
         llm = services.extraire_llm(texte, langue)
         if langue != "fr":
-            llm = lexique.imposer(llm, texte, langue)
+            llm = lexique.appliquer(llm, texte, langue)
             confirmer = True
     try:
         r = core.conseiller(texte, etat, llm, confirmer=confirmer)

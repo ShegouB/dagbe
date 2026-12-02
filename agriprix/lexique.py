@@ -8,6 +8,7 @@ les « ambigu » et les « candidat » sont ignorés tant qu'ils ne sont pas val
 """
 
 import csv
+import difflib
 import re
 import unicodedata
 from functools import lru_cache
@@ -114,3 +115,41 @@ def nom_local(francais, langue, type_="produit"):
             ):
                 return r["mot"]
     return None
+
+
+# ----------------------------------------------------------------------------- variantes de transcription
+SEUIL_MOT = 0.84  # un mot local à peine différent (agbadé / gbadé)
+SEUIL_LIEU = 0.68  # un marché dont la voix a été mal écrite (bɔ̌likɔn / Bohicon)
+
+
+def _proche(mot, candidats, seuil):
+    r = difflib.get_close_matches(mot, list(candidats), n=1, cutoff=seuil)
+    return r[0] if r else None
+
+
+def appliquer(extraction, texte, langue):
+    """Extraction du LLM corrigée pour une langue locale : lexique exact, puis variantes proches.
+
+    - produit : le lexique exact l'emporte ; sinon un mot du texte presque identique à un mot du lexique (≥ 5 lettres) ;
+    - lieu : écrit avec les lettres fon (ɔ, ɛ) puis rapproché du registre même si la voix l'a mal écrit.
+    L'utilisateur confirme toujours avant le calcul : le rapprochement ne décide jamais seul.
+    """
+    from . import core
+
+    ex = dict(imposer(extraction, texte, langue) or {})
+    if not ex.get("produit") or not core.match_product(str(ex["produit"])):
+        table = charger().get((langue, "produit"), {})
+        simples = {k: v for k, v in table.items() if " " not in k and len(k) >= 5}
+        for mot in _mots(texte):
+            if len(mot) >= 5 and mot not in table:
+                cle = _proche(mot, simples, SEUIL_MOT)
+                if cle:
+                    ex["produit"] = simples[cle]
+                    break
+    lieu = ex.get("lieu")
+    if lieu and not core.match_zone(str(lieu)):
+        plie = " ".join(_mots(lieu))
+        _, zones = core.load_lists()
+        index = {" ".join(_mots(z)): z for z in zones}
+        ex["lieu"] = index.get(plie) or index.get(_proche(plie, index, SEUIL_LIEU)) or lieu
+    return ex or extraction

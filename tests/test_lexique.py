@@ -52,3 +52,24 @@ def test_mot_ambigu_ne_declenche_pas_un_produit():
     assert lexique.trouver("é nɔ sú hɔn", "fon") == {}  # sú = payer, pas sǔ « chou »
     assert lexique.trouver("un ɖó sǔ", "fon") == {"produit": "chou"}
     assert lexique.trouver("blé blé", "fon") == {}
+
+
+def test_variante_agbade_et_lieu_mal_ecrit(monkeypatch):
+    from agriprix import core
+
+    monkeypatch.setattr(core, "match_product", lambda t: "maïs" if "maïs" in t else None)
+    monkeypatch.setattr(core, "match_zone", lambda t: "Bohicon" if t == "Bohicon" else None)
+    monkeypatch.setattr(core, "load_lists", lambda: (["maïs"], ["Bohicon", "Cotonou", "Allada"]))
+    llm = {"produit": "agbadé", "lieu": "bɔ̌likɔn", "quantite_kg": 500}
+    r = lexique.appliquer(llm, "Un ɖó agbadé cinq cent kilo ɖo bɔ̌likɔn", "fon")
+    assert r["produit"] == "maïs" and r["lieu"] == "Bohicon" and r["quantite_kg"] == 500
+
+
+def test_lieu_trop_different_reste_tel_quel(monkeypatch):
+    from agriprix import core
+
+    monkeypatch.setattr(core, "match_product", lambda t: None)
+    monkeypatch.setattr(core, "match_zone", lambda t: None)
+    monkeypatch.setattr(core, "load_lists", lambda: ([], ["Bohicon", "Cotonou"]))
+    r = lexique.appliquer({"lieu": "xyzabc"}, "xyzabc", "fon")
+    assert r["lieu"] == "xyzabc"

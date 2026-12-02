@@ -134,7 +134,7 @@ async def advice(
             )
         llm = services.extraire_llm(texte, langue) if texte else None
         if langue != "fr":
-            llm = lexique.imposer(llm, texte, langue)
+            llm = lexique.appliquer(llm, texte, langue)
         elif llm and llm.get("produit") and not core.match_product(llm["produit"]):
             # langue non choisie : un produit inconnu en français est cherché dans le lexique local
             local = lexique.produit_toutes_langues(str(llm["produit"]))

@@ -16,6 +16,7 @@ header a{color:#fff;text-decoration:none;font-size:22px;line-height:1;padding:4p
 header img{width:40px;height:40px;border-radius:50%;background:#fff}
 header b{display:block;font-size:1.05rem}
 header small{opacity:.8;font-size:.78rem}
+header select{border:0;border-radius:8px;padding:6px 8px;font:inherit;font-size:.85rem;background:#fff;color:#075e54}
 .bandeau{background:#fff3c4;color:#5c4a00;font-size:.78rem;text-align:center;padding:6px 12px}
 #fil{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth;
   background-image:radial-gradient(rgba(0,0,0,.04) 1px,transparent 1px);background-size:18px 18px}
@@ -39,7 +40,10 @@ textarea{flex:1;resize:none;border:0;border-radius:22px;padding:11px 16px;font:i
   <header>
     <a href="/" aria-label="Retour à Dagbé">‹</a>
     <img src="/logo.png" alt="">
-    <div><b>Dagbé</b><small id="etat">en ligne</small></div>
+    <div style="flex:1"><b>Dagbé</b><small id="etat">en ligne</small></div>
+    <select id="langue" aria-label="Langue du message" hidden>
+      <option value="fr">Français</option><option value="fon">Fon</option><option value="yo">Yoruba</option>
+    </select>
   </header>
   <div class="bandeau">Simulation de WhatsApp : mêmes réponses que sur le vrai numéro, sans compte ni téléphone.</div>
   <div id="fil" role="log" aria-live="polite"></div>
@@ -57,38 +61,39 @@ const heure = () => new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", mi
 const echapper = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 const gras = (s) => echapper(s).replace(/\*([^*\n]+)\*/g, "<b>$1</b>");   // *gras* comme sur WhatsApp
 
-function bulle(cote, texte, vocal) {
+function bulle(cote, texte, vocal, langueVoix) {
   const d = document.createElement("div"); d.className = "m " + cote;
   d.innerHTML = gras(texte) + "<time>" + heure() + "</time>";
   if (vocal) {
     const b = document.createElement("button"); b.type = "button"; b.textContent = "🔊 Écouter";
-    b.addEventListener("click", () => ecouter(vocal, b)); d.insertBefore(b, d.querySelector("time"));
+    b.addEventListener("click", () => ecouter(vocal, b, langueVoix)); d.insertBefore(b, d.querySelector("time"));
   }
   fil.append(d); fil.scrollTop = fil.scrollHeight; return d;
 }
 let lecteur = null;
-async function ecouter(texte, b) {
+async function ecouter(texte, b, langueVoix) {
+  const locale = langueVoix && langueVoix !== "fr";
   try {
     if (lecteur) lecteur.pause();
     b.textContent = "… chargement";
-    const fd = new FormData(); fd.append("text", texte);
+    const fd = new FormData(); fd.append("text", texte); if (locale) fd.append("langue", langueVoix);
     const r = await fetch("/api/tts", { method: "POST", body: fd });
     if (!r.ok) throw new Error();
     lecteur = new Audio(URL.createObjectURL(await r.blob())); await lecteur.play();
   } catch (e) {
-    if ("speechSynthesis" in window) { const u = new SpeechSynthesisUtterance(texte); u.lang = "fr-FR"; speechSynthesis.speak(u); }
+    if (!locale && "speechSynthesis" in window) { const u = new SpeechSynthesisUtterance(texte); u.lang = "fr-FR"; speechSynthesis.speak(u); }
   } finally { b.textContent = "🔊 Écouter"; }
 }
 
 async function envoyer(fd, affiche) {
   if (affiche) bulle("moi", affiche);
-  fd.append("session", session);
+  fd.append("session", session); fd.append("langue", $("langue").hidden ? "fr" : $("langue").value);
   const attente = document.createElement("div"); attente.className = "ecrit"; attente.textContent = "Dagbé écrit…"; fil.append(attente); fil.scrollTop = fil.scrollHeight;
   $("etat").textContent = "en train d'écrire…";
   try {
     const r = await fetch("/api/whatsapp/simuler", { method: "POST", body: fd });
     if (!r.ok) throw new Error(r.status);
-    const d = await r.json(); attente.remove(); bulle("bot", d.texte, d.status === "ok" ? d.vocal : null);
+    const d = await r.json(); attente.remove(); bulle("bot", d.texte, d.status === "ok" || d.status === "needs_info" || d.status === "confirm" ? d.vocal : null, d.langue_reponse);
   } catch (e) { attente.remove(); bulle("bot", "Je n'arrive pas à répondre pour le moment. Réessayez dans un instant."); }
   $("etat").textContent = "en ligne";
 }
@@ -120,6 +125,15 @@ mic.addEventListener("click", async () => {
   };
   rec.start(); mic.classList.add("rec");
 });
+
+// la langue locale n'est proposée que si le serveur l'active (LANGUES_LOCALES=1)
+fetch("/api/health").then((r) => r.json()).then((h) => {
+  if ((h.langues || ["fr"]).length > 1) {
+    const sel = $("langue"); sel.hidden = false;
+    try { sel.value = sessionStorage.getItem("wa-langue") || "fr"; } catch (e) {}
+    sel.addEventListener("change", () => { try { sessionStorage.setItem("wa-langue", sel.value); } catch (e) {} });
+  }
+}).catch(() => {});
 
 // accueil : le texte vient du serveur (une seule source), comme au premier message sur WhatsApp
 { const fd = new FormData(); fd.append("text", "bonjour"); envoyer(fd, null); }

@@ -1,0 +1,39 @@
+id,fr,fon,yo,statut
+q_produit,Quel produit voulez-vous vendre ?,,,a_traduire
+q_lieu,Dans quel marché ou quelle commune se trouve l'offre ?,,,a_traduire
+q_quantite,"Quelle quantité avez-vous, en kilos ?",,,a_traduire
+confirmer,J'ai compris : {qte} kilos de {produit} à {lieu}. C'est bien cela ?,,,a_traduire
+confirmer_offre,"J'ai compris : {qte} kilos de {produit} à {lieu}, proposés à {offre} francs le kilo. C'est bien cela ?",,,a_traduire
+pour,Pour {qte} kilos de {produit} à {lieu}.,,,a_traduire
+ref_collecte,"Le prix de référence à {lieu} est de {prix} francs le kilo, d'après {n} relevés récents de producteurs et de commerçants.",,,a_traduire
+ref_hdx,"Le prix de référence à {lieu} est de {prix} francs le kilo, {type} relevé en {date}.",,,a_traduire
+offre_inferieure,Votre offre est inférieure de {ecart} pour cent au prix de référence.,,,a_traduire
+offre_inferieure_min,Votre offre est inférieure de {ecart} pour cent au prix de référence et sous le minimum des douze derniers mois.,,,a_traduire
+offre_superieure,Votre offre est supérieure de {ecart} pour cent au prix de référence.,,,a_traduire
+offre_proche_plus,"Votre offre est proche du prix de référence, {ecart} pour cent de plus.",,,a_traduire
+offre_proche_moins,"Votre offre est proche du prix de référence, {ecart} pour cent de moins.",,,a_traduire
+marge_positive,"Avec votre coût de {cout} francs le kilo, cette offre vous laisse {marge} francs de marge.",,,a_traduire
+marge_negative,"Avec votre coût de {cout} francs le kilo, cette offre vous ferait perdre {perte} francs.",,,a_traduire
+demander_cout,"Si vous me donnez votre coût de revient par kilo, je calcule aussi votre marge.",,,a_traduire
+meilleur_ailleurs,"Le meilleur net est à {marche}, à {km} kilomètres : {gain} francs de plus que {cible}, transport déduit.",,,a_traduire
+meilleur_sur_place,"Après transport, la vente sur place est la plus avantageuse parmi les marchés comparés.",,,a_traduire
+meilleur_net,L'option au meilleur net est {marche}.,,,a_traduire
+pas_assez,Je n'ai pas assez de prix pour vous conseiller. Voyez l'agent de la coopérative.,,,a_traduire
+decision,La décision de vendre vous appartient.,,,a_traduire
+cible_offre,votre offre,,,a_traduire
+cible_place,la vente sur place,,,a_traduire
+t_detail,prix de détail,,,a_traduire
+t_gros,prix de gros,,,a_traduire
+t_prix,prix,,,a_traduire
+mois_1,janvier,,,a_traduire
+mois_2,février,,,a_traduire
+mois_3,mars,,,a_traduire
+mois_4,avril,,,a_traduire
+mois_5,mai,,,a_traduire
+mois_6,juin,,,a_traduire
+mois_7,juillet,,,a_traduire
+mois_8,août,,,a_traduire
+mois_9,septembre,,,a_traduire
+mois_10,octobre,,,a_traduire
+mois_11,novembre,,,a_traduire
+mois_12,décembre,,,a_traduire

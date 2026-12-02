@@ -1,4 +1,4 @@
-"""Petit serveur de reconnaissance vocale fon, compatible avec FON_ASR_URL de Dagbé.
+"""Petit serveur de voix fon (reconnaissance et synthèse), compatible avec FON_ASR_URL de Dagbé.
 
     pip install fastapi uvicorn python-multipart transformers torch
     ASR_JETON=un-secret uvicorn app:app --host 0.0.0.0 --port 8001
@@ -10,17 +10,21 @@ Les formats webm/ogg/m4a envoyés par les navigateurs sont décodés par ffmpeg 
 """
 
 import hmac
+import io
 import os
 import tempfile
+import wave
 
 import torch
-from fastapi import FastAPI, File, Header, HTTPException, UploadFile
+from fastapi import Body, FastAPI, File, Header, HTTPException, Response, UploadFile
 from transformers import pipeline
 
 MODELE = os.getenv("ASR_MODELE", "dyeto/kanbior-fon-asr-v1")
 JETON = os.getenv("ASR_JETON", "")
-app = FastAPI(title="ASR fon")
+MODELE_VOIX = os.getenv("TTS_MODELE", "facebook/mms-tts-fon")  # licence CC-BY-NC-4.0 : usage non commercial
+app = FastAPI(title="Voix fon")
 _asr = None
+_voix = None
 
 
 def asr():
@@ -56,3 +60,37 @@ async def transcriptions(
         f.write(audio)
         f.flush()
         return {"text": asr()(f.name)["text"].strip()}
+
+
+def voix():
+    """Charge la synthèse vocale (VITS) à la première demande."""
+    global _voix
+    if _voix is None:
+        from transformers import AutoTokenizer, VitsModel
+
+        _voix = (
+            AutoTokenizer.from_pretrained(MODELE_VOIX),
+            VitsModel.from_pretrained(MODELE_VOIX).eval(),
+        )
+    return _voix
+
+
+@app.post("/v1/audio/speech")
+def parole(corps: dict = Body(...), authorization: str = Header("")):
+    """Texte fon -> WAV mono 16 bits."""
+    if JETON and not hmac.compare_digest(authorization, f"Bearer {JETON}"):
+        raise HTTPException(401, "jeton invalide")
+    texte = str(corps.get("input") or "").strip()[:900]
+    if not texte:
+        raise HTTPException(400, "texte vide")
+    tokenizer, modele = voix()
+    with torch.no_grad():
+        onde = modele(**tokenizer(texte, return_tensors="pt")).waveform[0]
+    pcm = (onde.clamp(-1, 1) * 32767).short().cpu().numpy().tobytes()
+    tampon = io.BytesIO()
+    with wave.open(tampon, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(modele.config.sampling_rate)
+        w.writeframes(pcm)
+    return Response(tampon.getvalue(), media_type="audio/wav")

@@ -17,7 +17,7 @@ def monde(tmp_path, monkeypatch):
     monkeypatch.setattr(core, "CHEMIN_VIVANT", tmp_path / "vivant.db")
     lignes = hdx.construire_lignes(jeu() + jeu(zone="Cotonou"))[0]
     hdx.ecrire_sqlite(lignes, tmp_path / "prix.db")
-    monkeypatch.setattr(services, "extraire_llm", lambda texte: None)
+    monkeypatch.setattr(services, "extraire_llm", lambda texte, langue="fr": None)
     core.reset_db()
     yield
     core.reset_db()
@@ -114,3 +114,47 @@ def test_twiml_echappe():
     assert canal.twiml("a < b & c").endswith(
         "<Message>a &lt; b &amp; c</Message></Response>"
     )
+
+
+def test_langue_locale_confirmation_puis_calcul(monde, monkeypatch):
+    monkeypatch.setattr(
+        services,
+        "extraire_llm",
+        lambda texte, langue="fr": {"produit": "gbadé", "lieu": "Allada", "quantite_kg": 1000, "prix_propose_kilo": 150},
+    )
+    cle = canal.cle_conversation("whatsapp", "x")
+    r1 = canal.traiter(cle, "Un ɖó gbǎdé kilo 1000 ɖò Allada", langue="fon")
+    assert r1["status"] == "confirm" and "oui" in r1["texte"].lower()
+    r2 = canal.traiter(cle, "Oui", langue="fon")
+    assert r2["status"] == "ok"
+
+
+def test_langue_locale_non_recommence(monde, monkeypatch):
+    monkeypatch.setattr(
+        services,
+        "extraire_llm",
+        lambda texte, langue="fr": {"produit": "gbǎdé", "lieu": "Allada", "quantite_kg": 1000},
+    )
+    cle = canal.cle_conversation("whatsapp", "y")
+    assert canal.traiter(cle, "gbǎdé", langue="fon")["status"] == "confirm"
+    assert "Redites" in canal.traiter(cle, "non", langue="fon")["texte"]
+    assert store.lire_conversation(cle) is None
+
+
+def test_reponse_parlee_complete_avec_phrases_traduites(monde, monkeypatch):
+    import csv
+
+    from agriprix import reponses_locales as rl
+
+    lignes = list(csv.DictReader(open(rl.FICHIER, encoding="utf-8")))
+    monkeypatch.setattr(rl, "_table", lambda: {x["id"]: {"fon": x["fr"]} for x in lignes})
+    monkeypatch.setattr(
+        services,
+        "extraire_llm",
+        lambda texte, langue="fr": {"produit": "maïs", "lieu": "Allada", "quantite_kg": 1000, "prix_propose_kilo": 150, "cout_revient_kilo": 100},
+    )
+    cle = canal.cle_conversation("whatsapp", "z")
+    canal.traiter(cle, "x", langue="fon")
+    r = canal.traiter(cle, "oui", langue="fon")
+    assert r["status"] == "ok" and r["langue_reponse"] == "fon"
+    assert "mille" in r["vocal"] and "francs" in r["vocal"] and not any(c.isdigit() for c in r["vocal"])

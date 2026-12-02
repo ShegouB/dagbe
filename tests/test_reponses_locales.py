@@ -1,0 +1,41 @@
+import pytest
+
+from agriprix import reponses_locales as rl
+
+
+def test_nombres_en_francais():
+    assert rl.nombre_parle(0) == "zéro"
+    assert rl.nombre_parle(77) == "soixante-dix-sept"
+    assert rl.nombre_parle(80_000) == "quatre-vingt mille"
+    assert rl.nombre_parle(250) == "deux cent cinquante"
+    assert rl.nombre_parle(1_250_000) == "un million deux cent cinquante mille"
+    assert rl._decimal_parle(12.5) == "douze virgule cinq"
+
+
+def test_phrase_non_traduite_leve_manque():
+    with pytest.raises(rl.Manque):
+        rl.dire("pour", "fon", qte="x", produit="y", lieu="z")
+
+
+def test_retombe_sur_le_francais_sans_traduction():
+    r = {"status": "needs_info", "reponse_texte": "Quel produit ?", "reponse_vocale": "Quel produit ?",
+         "state": {"attendu": ["produit"]}}
+    out = rl.localiser(r, "fon")
+    assert out["langue_reponse"] == "fr" and out["reponse_vocale"] == "Quel produit ?"
+
+
+def test_phrase_traduite_est_utilisee(monkeypatch):
+    monkeypatch.setattr(rl, "_table", lambda: {"q_produit": {"fon": "TEXTE FON"}})
+    r = {"status": "needs_info", "reponse_texte": "Quel produit ?", "reponse_vocale": "Quel produit ?",
+         "state": {"attendu": ["produit"]}}
+    out = rl.localiser(r, "fon")
+    assert out["langue_reponse"] == "fon" and out["reponse_vocale"] == "TEXTE FON"
+    assert rl.localiser(r, "fr")["langue_reponse"] == "fr"
+
+
+def test_csv_complet_et_coherent():
+    import csv
+
+    lignes = list(csv.DictReader(open(rl.FICHIER, encoding="utf-8")))
+    ids = [x["id"] for x in lignes]
+    assert len(ids) == len(set(ids)) and "mois_12" in ids and "decision" in ids

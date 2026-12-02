@@ -23,7 +23,18 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from agriprix import api, canal, chemins, core, langues, lexique, services, store, sync
+from agriprix import (
+    api,
+    canal,
+    chemins,
+    core,
+    langues,
+    lexique,
+    reponses_locales,
+    services,
+    store,
+    sync,
+)
 
 app = FastAPI(title="Dagbé")
 PUBLIC = chemins.RACINE / "public"
@@ -103,7 +114,9 @@ async def advice(
     try:
         try:
             if confirme and etat:  # « Oui » : on calcule avec ce qui a été confirmé
-                return core.conseiller("oui", etat, None)
+                return reponses_locales.localiser(
+                    core.conseiller("oui", etat, None), langue
+                )
             texte = (await _texte_de(audio, text, langue))[:600]
         except ValueError as e:
             return _erreur(str(e), state=etat)
@@ -127,7 +140,8 @@ async def advice(
             local = lexique.produit_toutes_langues(str(llm["produit"]))
             if local:
                 llm = {**llm, "produit": local}
-        return core.conseiller(texte, etat, llm, confirmer=langue != "fr")
+        r = core.conseiller(texte, etat, llm, confirmer=langue != "fr")
+        return reponses_locales.localiser(r, langue)
     except FileNotFoundError as e:
         return _erreur(
             "La base de prix n'est pas installée sur ce serveur.", detail=str(e)
@@ -141,17 +155,22 @@ async def advice(
 
 
 @app.post("/api/tts")
-async def tts(text: str = Form(...)):
+async def tts(text: str = Form(...), langue: str = Form("fr")):
     text = text.strip()[:900]
     if not text:
         return Response(status_code=400)
     try:
+        wav = (
+            await run_in_threadpool(langues.synthese, text, langue)
+            if langue in ("fon", "yo")
+            else services.synthese_wav(text)
+        )
         return Response(
-            services.synthese_wav(text),
+            wav,
             media_type="audio/wav",
             headers={"Cache-Control": "no-store"},
         )
-    except services.ServiceIndisponible as e:
+    except (services.ServiceIndisponible, langues.LangueIndisponible) as e:
         return JSONResponse(
             {"error": "tts_indisponible", "detail": str(e)}, status_code=503
         )
@@ -252,7 +271,10 @@ async def whatsapp(request: Request):
 
 @app.post("/api/whatsapp/simuler")
 async def whatsapp_simuler(
-    session: str = Form(...), text: str = Form(None), audio: UploadFile = File(None)
+    session: str = Form(...),
+    text: str = Form(None),
+    audio: UploadFile = File(None),
+    langue: str = Form("fr"),
 ):
     """Page /whatsapp.html : mêmes réponses que sur WhatsApp, sans compte ni téléphone."""
     cle = canal.cle_conversation("simulation", session[:64])
@@ -263,6 +285,7 @@ async def whatsapp_simuler(
         text,
         data,
         (audio.filename if audio is not None else None) or "audio.webm",
+        langue if langue in langues_actives() else "fr",
     )
     return JSONResponse(r)
 

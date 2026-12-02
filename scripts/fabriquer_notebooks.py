@@ -166,7 +166,7 @@ def notebook_serveur(p, cle):
     app = (PROJET / "serveur_asr" / "app.py").read_text(encoding="utf-8")
     return [
         md(f"""# Serveur de voix fon pour Dagbé ({p['nom']})
-Lance le serveur de reconnaissance fon (kanbior) sur le GPU gratuit et l'expose par une adresse publique temporaire.
+Lance le serveur de voix fon (reconnaissance kanbior et synthèse MMS-TTS, cette dernière non commerciale) sur le GPU gratuit et l'expose par une adresse publique temporaire.
 **À faire avant** : {p['gpu']}
 À chaque redémarrage de la session, l'adresse change : mettre à jour `FON_ASR_URL` dans le `.env` de Dagbé. Garder cette session ouverte pendant la démo."""),
         code("""!pip -q install fastapi uvicorn python-multipart transformers
@@ -175,12 +175,16 @@ Lance le serveur de reconnaissance fon (kanbior) sur le GPU gratuit et l'expose 
         ecrire_fichier_cellule("serveur_asr/app.py", app),
         code("""import os, re, secrets, subprocess, time
 import requests
+subprocess.run(["pkill", "-f", "uvicorn"])      # relancer cette cellule ne doit pas laisser un ancien serveur (et son ancienne clé)
+subprocess.run(["pkill", "-f", "cloudflared"])
+time.sleep(2)
 JETON = secrets.token_urlsafe(16)
 serveur = subprocess.Popen(["python", "-m", "uvicorn", "app:app", "--port", "8001"], cwd="serveur_asr",
                            env={**os.environ, "ASR_JETON": JETON})
 for _ in range(30):
     try:
-        print(requests.get("http://localhost:8001/health", timeout=2).json()); break
+        print(requests.get("http://localhost:8001/health", timeout=2).json())
+        print("Serveur prêt. Clé de cette session :", JETON); break
     except Exception:
         time.sleep(1)"""),
         code("""tunnel = subprocess.Popen(["./cloudflared", "tunnel", "--url", "http://localhost:8001"],

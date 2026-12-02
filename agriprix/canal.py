@@ -13,7 +13,7 @@ import re
 
 import requests
 
-from . import core, services, store
+from . import core, langues, lexique, reponses_locales, services, store
 
 MAX_AUDIO = 4_000_000
 MAX_TEXTE = 1500  # Twilio limite un message WhatsApp à 1600 caractères
@@ -37,6 +37,8 @@ SALUTS = {
     "commencer",
     "hi",
 }
+OUI = {"oui", "o", "yes", "ok", "daccord", "d accord", "c est ca", "c est bien ca", "1"}
+NON = {"non", "no", "n", "faux", "2"}
 RECOMMENCER = {"nouveau", "nouvelle demande", "recommencer", "annuler", "reset", "stop"}
 
 
@@ -57,8 +59,11 @@ def _vocabulaire():
         return ""
 
 
-def traiter(cle, texte=None, audio=None, nom_fichier="audio.ogg"):
-    """Un message entrant -> {'texte': réponse, 'vocal': phrase à dire ou None, 'status': ...}."""
+def traiter(cle, texte=None, audio=None, nom_fichier="audio.ogg", langue="fr"):
+    """Un message entrant -> {'texte': réponse, 'vocal': phrase à dire ou None, 'status': ...}.
+
+    `langue` : fr, fon ou yo (langue du message). Hors français, Dagbé fait confirmer ce qu'il a compris avant de calculer.
+    """
     transcrit = None
     if audio is not None:
         if len(audio) > MAX_AUDIO:
@@ -74,8 +79,13 @@ def traiter(cle, texte=None, audio=None, nom_fichier="audio.ogg"):
                 "status": "error",
             }
         try:
-            texte = transcrit = services.transcrire(audio, nom_fichier, _vocabulaire())
-        except services.ServiceIndisponible:
+            if langue != "fr":
+                texte = transcrit = langues.transcrire(audio, nom_fichier, langue)
+            else:
+                texte = transcrit = services.transcrire(
+                    audio, nom_fichier, _vocabulaire()
+                )
+        except (services.ServiceIndisponible, langues.LangueIndisponible):
             return {
                 "texte": "Je n'arrive pas à comprendre le message vocal pour le moment. Écrivez votre demande, s'il vous plaît.",
                 "vocal": None,
@@ -106,8 +116,30 @@ def traiter(cle, texte=None, audio=None, nom_fichier="audio.ogg"):
         etat = store.lire_conversation(cle)
     except store.StoreIndisponible:
         etat = None
+    llm, confirmer = None, False
+    attend_oui = bool(etat and etat.get("confirmation"))  # réponse à « C'est bien cela ? »
+    if attend_oui:
+        try:
+            store.effacer_conversation(cle)
+        except store.StoreIndisponible:
+            pass
+        if n in NON:
+            return {
+                "texte": "D'accord. Redites votre demande.",
+                "vocal": None,
+                "status": "needs_info",
+            }
+        if n in OUI:
+            texte = "oui"  # on calcule avec ce qui a été confirmé
+        else:
+            etat, attend_oui = None, False  # autre chose : c'est une nouvelle demande
+    if not attend_oui:
+        llm = services.extraire_llm(texte, langue)
+        if langue != "fr":
+            llm = lexique.imposer(llm, texte, langue)
+            confirmer = True
     try:
-        r = core.conseiller(texte, etat, services.extraire_llm(texte))
+        r = core.conseiller(texte, etat, llm, confirmer=confirmer)
     except FileNotFoundError:
         return {
             "texte": "La base de prix n'est pas installée sur ce serveur.",
@@ -124,17 +156,24 @@ def traiter(cle, texte=None, audio=None, nom_fichier="audio.ogg"):
     try:
         if r["status"] == "needs_info" and r.get("state"):
             store.ecrire_conversation(cle, r["state"])
+        elif r["status"] == "confirm":
+            store.ecrire_conversation(cle, {**r["state"], "confirmation": True})
         else:
             store.effacer_conversation(cle)
     except store.StoreIndisponible:
-        pass
+        if r["status"] == "confirm":  # pas de mémoire du dialogue : on ne peut pas attendre le « oui »
+            r = core.conseiller(texte, None, llm)
+    r = reponses_locales.localiser(r, langue)
     rep = r.get("reponse_texte") or ""
+    if r["status"] == "confirm":
+        rep += "\n\nRépondez *oui* ou *non*."
     if transcrit:
         rep = f"🎙️ J'ai compris : « {transcrit} »\n\n{rep}"  # le producteur vérifie ce que Dagbé a entendu
     return {
         "texte": rep[:MAX_TEXTE],
         "vocal": r.get("reponse_vocale"),
         "status": r["status"],
+        "langue_reponse": r.get("langue_reponse", "fr"),
     }
 
 

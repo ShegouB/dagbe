@@ -158,6 +158,26 @@ def _fon_transcrire(audio, filename):
     return _transcriptions_openai(url, os.getenv("FON_ASR_KEY"), audio, filename, data)
 
 
+def synthese(texte, langue):
+    """Voix (octets WAV) dans la langue. Fon : même serveur que la reconnaissance (FON_TTS_URL, sinon FON_ASR_URL)."""
+    _langue(langue)
+    if langue != "fon":
+        raise LangueIndisponible(f"pas de synthèse vocale pour {langue}")
+    url = os.getenv("FON_TTS_URL") or os.getenv("FON_ASR_URL")
+    if not url:
+        raise LangueIndisponible("aucun service de voix fon configuré (FON_TTS_URL)")
+    cle = os.getenv("FON_ASR_KEY")
+    r = requests.post(
+        url.rstrip("/") + "/audio/speech",
+        headers={"Authorization": f"Bearer {cle}"} if cle else {},
+        json={"input": texte, "language": "fon"},
+        timeout=TIMEOUT,
+    )
+    if r.status_code != 200 or not r.content:
+        raise LangueIndisponible(f"synthèse vocale {r.status_code}")
+    return r.content
+
+
 def transcrire(audio, filename, langue):
     """Texte dans la langue parlée (pas de traduction). Lève LangueIndisponible si le service manque."""
     _langue(langue)

@@ -99,3 +99,18 @@ def imposer(extraction, texte, langue):
     if not trouve:
         return extraction
     return {**(extraction or {}), **trouve}
+
+
+def nom_local(francais, langue, type_="produit"):
+    """Nom local d'un produit ou d'un lieu (première entrée validée du lexique), sinon None."""
+    cible = " ".join(_mots(francais))
+    with open(FICHIER, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if (
+                r["langue"] == langue
+                and r["type"] == type_
+                and r["statut"] in ("valide", "a_valider")
+                and " ".join(_mots(_francais(r))) == cible
+            ):
+                return r["mot"]
+    return None

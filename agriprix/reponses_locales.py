@@ -1,0 +1,198 @@
+"""Réponses parlées dans une langue locale (fon, yoruba), à partir de phrases traduites par un locuteur.
+
+Règle d'or : on ne traduit jamais librement avec un modèle. Les phrases à trous viennent de `reponses_locales.csv`
+(colonnes `fon`, `yo`), écrites et relues par un locuteur ; le code y insère les chiffres, les noms de produits et de marchés.
+Si une phrase manque dans la langue, `rediger_vocal` renvoie None et Dagbé répond en français : jamais de demi-traduction.
+Les nombres sont dits en français (les prix se disent ainsi sur les marchés) tant qu'un locuteur n'a pas validé des
+nombres en fon : à confirmer.
+"""
+
+import csv
+from functools import lru_cache
+from pathlib import Path
+
+from . import core, lexique
+
+FICHIER = Path(__file__).with_name("reponses_locales.csv")
+LANGUES = ("fon", "yo")
+
+
+@lru_cache(maxsize=1)
+def _table():
+    """{id: {'fon': ..., 'yo': ...}} (les cases vides sont ignorées)."""
+    with open(FICHIER, encoding="utf-8", newline="") as f:
+        return {
+            r["id"]: {lg: r[lg].strip() for lg in LANGUES if r[lg].strip()}
+            for r in csv.DictReader(f)
+        }
+
+
+def traduit(id_, langue):
+    """Phrase à trous dans la langue, ou None si elle n'est pas encore traduite."""
+    return _table().get(id_, {}).get(langue)
+
+
+class Manque(Exception):
+    """Une phrase nécessaire n'est pas traduite : on retombera sur le français."""
+
+
+def dire(id_, langue, **p):
+    """Phrase remplie ; lève Manque si elle n'est pas traduite."""
+    gabarit = traduit(id_, langue)
+    if gabarit is None:
+        raise Manque(id_)
+    return gabarit.format(**p)
+
+
+# ----------------------------------------------------------------------------- nombres dits en français
+_UNITES = (
+    "zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze "
+    "quinze seize dix-sept dix-huit dix-neuf"
+).split()
+_DIZAINES = {
+    2: "vingt",
+    3: "trente",
+    4: "quarante",
+    5: "cinquante",
+    6: "soixante",
+}
+
+
+def _moins_de_cent(n):
+    if n < 20:
+        return _UNITES[n]
+    d, u = divmod(n, 10)
+    if d in _DIZAINES:
+        base = _DIZAINES[d]
+        if u == 0:
+            return base
+        return base + (" et un" if u == 1 else "-" + _UNITES[u])
+    if d == 7:  # 70-79 : soixante-dix...
+        return "soixante et onze" if u == 1 else "soixante-" + _UNITES[10 + u]
+    if n == 80:
+        return "quatre-vingts"
+    return "quatre-vingt-" + _UNITES[n - 80]  # 81-99
+
+
+def _moins_de_mille(n):
+    c, r = divmod(n, 100)
+    if c == 0:
+        return _moins_de_cent(r)
+    tete = "cent" if c == 1 else _UNITES[c] + " cent" + ("s" if r == 0 else "")
+    return tete if r == 0 else tete + " " + _moins_de_cent(r)
+
+
+def nombre_parle(n):
+    """Entier en toutes lettres, en français (0 à 999 999 999)."""
+    n = int(round(n))
+    if n < 0:
+        return "moins " + nombre_parle(-n)
+    if n < 1000:
+        return _moins_de_mille(n)
+    morceaux = []
+    for valeur, un, pluriel in ((1_000_000, "un million", "millions"), (1000, "mille", "mille")):
+        q, n = divmod(n, valeur)
+        if q:
+            if valeur == 1000:
+                morceaux.append("mille" if q == 1 else _moins_de_mille(q).removesuffix("s") + " mille")
+            else:
+                morceaux.append(un if q == 1 else _moins_de_mille(q) + " " + pluriel)
+    if n:
+        morceaux.append(_moins_de_mille(n))
+    return " ".join(morceaux)
+
+
+def _decimal_parle(x):
+    """Pourcentage : « douze virgule cinq »."""
+    entier, _, frac = f"{abs(x):g}".partition(".")
+    return nombre_parle(int(entier)) + (
+        " virgule " + " ".join(_UNITES[int(c)] for c in frac) if frac else ""
+    )
+
+
+# ----------------------------------------------------------------------------- réponse parlée
+def _nom(francais, langue):
+    """Nom local du produit s'il est au lexique, sinon le nom français (jamais d'invention)."""
+    return lexique.nom_local(francais, langue) or francais
+
+
+def _date(d, langue):
+    from datetime import datetime
+
+    x = datetime.strptime(str(d)[:10], "%Y-%m-%d")
+    return f"{dire(f'mois_{x.month}', langue)} {nombre_parle(x.year)}"
+
+
+def rediger_vocal(r, langue):
+    """Réponse parlée (texte) pour un résultat `core.conseiller` de statut « ok » ; lève Manque si une phrase manque."""
+    d, ref, v, opts = r["donnees"], r.get("reference"), r.get("verdict_offre"), r.get("options")
+    qte, offre, cout = d["quantite_kg"], d.get("prix_propose_kilo"), d.get("cout_revient_kilo")
+    produit, lieu = _nom(core.label(d["produit"]), langue), d["lieu"]
+    V = [dire("pour", langue, qte=nombre_parle(qte), produit=produit, lieu=lieu)]
+    if ref:
+        if ref["source"] == "collecte":
+            V.append(dire("ref_collecte", langue, lieu=lieu, prix=nombre_parle(ref["prix"]), n=nombre_parle(ref["n_contrib"])))
+        else:
+            t = (ref["type"] or "").lower()
+            type_ = dire("t_detail" if t == "retail" else "t_gros" if t == "wholesale" else "t_prix", langue)
+            V.append(dire("ref_hdx", langue, lieu=lieu, prix=nombre_parle(ref["prix"]), type=type_, date=_date(ref["date"], langue)))
+    if v:
+        e = _decimal_parle(v["ecart_pct"])
+        if v["niveau"] == "inférieure":
+            V.append(dire("offre_inferieure_min" if v["sous_minimum_12_mois"] else "offre_inferieure", langue, ecart=e))
+        elif v["niveau"] == "supérieure":
+            V.append(dire("offre_superieure", langue, ecart=e))
+        else:
+            V.append(dire("offre_proche_plus" if v["ecart_pct"] >= 0 else "offre_proche_moins", langue, ecart=e))
+    if cout and offre:
+        marge = (offre - cout) * qte
+        if marge >= 0:
+            V.append(dire("marge_positive", langue, cout=nombre_parle(cout), marge=nombre_parle(marge)))
+        else:
+            V.append(dire("marge_negative", langue, cout=nombre_parle(cout), perte=nombre_parle(-marge)))
+    elif offre and not cout:
+        V.append(dire("demander_cout", langue))
+    if opts:
+        rs = r["resume"]
+        if rs["ailleurs"]:
+            cible = dire("cible_offre" if rs["base_est_offre"] else "cible_place", langue)
+            V.append(dire("meilleur_ailleurs", langue, marche=rs["meilleure"], km=nombre_parle(rs["distance_km"]), gain=nombre_parle(rs["gain_fcfa"]), cible=cible))
+        elif opts[0]["est_offre_recue"] or opts[0]["distance_km"] == 0:
+            V.append(dire("meilleur_sur_place", langue))
+        else:
+            V.append(dire("meilleur_net", langue, marche=opts[0]["marche"]))
+    V.append(dire("decision" if (ref or opts) else "pas_assez", langue))
+    return " ".join(V)
+
+
+def localiser(r, langue):
+    """Copie de la réponse `core.conseiller` avec la phrase parlée dans la langue, si elle est entièrement traduite.
+
+    Ajoute `langue_reponse` (« fon », « yo » ou « fr »). Les détails chiffrés affichés restent en français.
+    """
+    sortie = {**r, "langue_reponse": "fr"}
+    if langue not in LANGUES:
+        return sortie
+    try:
+        s, d = r.get("status"), r.get("donnees") or {}
+        if s == "needs_info":
+            champ = (r.get("state") or {}).get("attendu", [None])[0]
+            phrase = dire({"produit": "q_produit", "lieu": "q_lieu", "quantite_kg": "q_quantite"}[champ], langue)
+        elif s == "confirm":
+            offre = d.get("prix_propose_kilo")
+            phrase = dire(
+                "confirmer_offre" if offre else "confirmer", langue,
+                qte=nombre_parle(d["quantite_kg"]), produit=_nom(core.label(d["produit"]), langue),
+                lieu=d["lieu"], offre=nombre_parle(offre or 0),
+            )
+        elif s == "ok":
+            sortie["reponse_vocale"] = rediger_vocal(r, langue)
+            sortie["langue_reponse"] = langue
+            return sortie
+        else:
+            return sortie
+    except (Manque, KeyError, ValueError, TypeError):
+        return sortie
+    sortie["reponse_vocale"] = sortie["reponse_texte"] = phrase
+    sortie["langue_reponse"] = langue
+    return sortie

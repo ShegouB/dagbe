@@ -8,7 +8,7 @@ const params = new URLSearchParams(location.search);
 let etat = "repos";            // repos | ecoute | reflexion | parole
 let cible = "parler";          // qui utilise le micro : « parler » (conseil) ou « contrib » (formulaire)
 let dialogue = null;           // état du dialogue renvoyé par le serveur
-let derniereParole = "", derniereLangueVoix = "fr";
+let derniereParole = "", derniereLangueVoix = "fr", derniersSegments = null;
 let flux = null, enregistreur = null, morceaux = [], vad = null, vadCtx = null, annule = false;
 let audioDebloque = false, urlAudio = null, verrou = null;
 
@@ -152,17 +152,40 @@ async function demander(fd) {
   }
   dialogue = r.state || null;
   afficher(r);
-  await dire(r.reponse_vocale || r.reponse_texte, r.status === "needs_info", r.langue_reponse);
+  await dire(r.reponse_vocale || r.reponse_texte, r.status === "needs_info", r.langue_reponse, r.reponse_segments);
 }
 
 // voix : Gemini (gratuit) puis voix du téléphone
-async function dire(texte, reecouterApres, langueVoix) {
-  derniereParole = texte; derniereLangueVoix = langueVoix || "fr";
+// réponse en fon : les mots du fon viennent du serveur de voix fon, les quantités, prix, gains et lieux sont lus en français par la voix du téléphone
+function lireSegments(segments, quandFini) {
+  stopParole();
+  const fon = segments.map((s) => {
+    if (s[0] === "fr") return null;
+    const fd = new FormData(); fd.append("text", s[1]); fd.append("langue", s[0]);
+    return fetch("/api/tts", { method: "POST", body: fd }).then((r) => { if (!r.ok) throw new Error("tts"); return r.blob(); });
+  });
+  Promise.all(fon.filter(Boolean)).then((blobs) => {
+    let i = 0, k = 0;
+    const suivant = () => {
+      if (i >= segments.length) return quandFini();
+      const s = segments[i++];
+      if (s[0] === "fr") return voixTelephone(s[1], suivant);
+      const url = URL.createObjectURL(blobs[k++]);
+      lecteur.src = url; lecteur.onended = () => { URL.revokeObjectURL(url); suivant(); };
+      lecteur.onerror = () => { lecteur.onended = null; quandFini(); };
+      lecteur.play().catch(() => quandFini());
+    };
+    suivant();
+  }).catch(() => quandFini());   // voix fon indisponible : on n'invente pas une voix française sur du fon
+}
+async function dire(texte, reecouterApres, langueVoix, segments) {
+  derniereParole = texte; derniereLangueVoix = langueVoix || "fr"; derniersSegments = segments || null;
   const locale = derniereLangueVoix !== "fr";   // voix fon : serveur dédié, jamais la voix française du téléphone
   const bt = $("btn-reecouter"); if (bt) bt.disabled = false;
   setEtat("parole", reecouterApres ? "Je vous pose une question…" : "Je vous réponds…");
   let fini = false;
   const suite = () => { if (fini) return; fini = true; apresParole(reecouterApres); };
+  if (locale && derniersSegments && derniersSegments.length) return lireSegments(derniersSegments, suite);
   if (!locale && store.get("dagbe-eco") === "1") return voixTelephone(texte, suite);
   try {
     const fd = new FormData(); fd.append("text", texte); if (locale) fd.append("langue", derniereLangueVoix);
@@ -345,7 +368,7 @@ function afficher(r, demo) {
 
   const act = el("div", "actions");
   const b1 = el("button", "btn plein"); b1.id = "btn-reecouter"; b1.type = "button"; b1.append(icone("son"), document.createTextNode("Réécouter"));
-  b1.addEventListener("click", () => { if (derniereParole && etat === "repos") dire(derniereParole, false, derniereLangueVoix); });
+  b1.addEventListener("click", () => { if (derniereParole && etat === "repos") dire(derniereParole, false, derniereLangueVoix, derniersSegments); });
   const b2 = el("button", "btn", "Nouvelle demande"); b2.type = "button"; b2.addEventListener("click", nouvelle);
   act.append(b1, b2); f.append(act);
   $("scene").scrollTop = 0;

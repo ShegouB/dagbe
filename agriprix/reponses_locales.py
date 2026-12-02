@@ -11,7 +11,6 @@ nombres en fon : à confirmer.
 
 import csv
 import os
-import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -57,50 +56,6 @@ def dire(id_, langue, **p):
     if gabarit is None:
         raise Manque(id_)
     return gabarit.format(**p)
-
-
-# ----------------------------------------------------------------------------- segments : fon pour la phrase, français pour les chiffres
-FRANCAIS = {"qte", "prix", "offre", "cout", "marge", "perte", "gain", "lieu", "marche", "km", "n", "ecart"}
-_TROU = re.compile(r"\{(\w+)\}")
-
-
-def _fusionner(segments):
-    """Fusionne les morceaux voisins de même langue ; retire les vides."""
-    sortie = []
-    for lg, t in segments:
-        t = str(t).strip().lstrip(".,;:!?").strip()  # la ponctuation d'une phrase coupée ne se prononce pas
-        if not t:
-            continue
-        if sortie and sortie[-1][0] == lg:
-            sortie[-1] = (lg, sortie[-1][1] + " " + t)
-        else:
-            sortie.append((lg, t))
-    return sortie
-
-
-def seg(id_, langue, **p):
-    """Phrase en segments [(langue, texte)] : mots de la phrase en `langue`, quantités, prix, gains et lieux en français.
-
-    Une valeur peut être une liste de segments (ex. la date : mois en fon, année en français).
-    """
-    gabarit = traduit(id_, langue)
-    if gabarit is None:
-        raise Manque(id_)
-    sortie, pos = [], 0
-    for m in _TROU.finditer(gabarit):
-        sortie.append((langue, gabarit[pos : m.start()]))
-        v = p[m.group(1)]
-        if isinstance(v, list):
-            sortie.extend(v)
-        else:
-            sortie.append(("fr" if m.group(1) in FRANCAIS else langue, v))
-        pos = m.end()
-    sortie.append((langue, gabarit[pos:]))
-    return _fusionner(sortie)
-
-
-def texte_de(segments):
-    return " ".join(t for _, t in segments)
 
 
 # ----------------------------------------------------------------------------- nombres dits en français
@@ -179,57 +134,55 @@ def _date(d, langue):
     from datetime import datetime
 
     x = datetime.strptime(str(d)[:10], "%Y-%m-%d")
-    return [(langue, dire(f"mois_{x.month}", langue)), ("fr", nombre_parle(x.year))]
+    return f"{dire(f'mois_{x.month}', langue)} {nombre_parle(x.year)}"
 
 
 def rediger_vocal(r, langue):
-    """Réponse parlée, en segments [(langue, texte)], pour un résultat `core.conseiller` « ok » ; lève Manque si une phrase manque."""
+    """Réponse parlée (texte) pour un résultat `core.conseiller` de statut « ok » ; lève Manque si une phrase manque."""
     d, ref, v, opts = r["donnees"], r.get("reference"), r.get("verdict_offre"), r.get("options")
     qte, offre, cout = d["quantite_kg"], d.get("prix_propose_kilo"), d.get("cout_revient_kilo")
     produit, lieu = _nom(core.label(d["produit"]), langue), d["lieu"]
-    V = seg("pour", langue, qte=nombre_parle(qte), produit=produit, lieu=lieu)
+    V = [dire("pour", langue, qte=nombre_parle(qte), produit=produit, lieu=lieu)]
     if ref:
         if ref["source"] == "collecte":
-            V.extend(seg("ref_collecte", langue, lieu=lieu, prix=nombre_parle(ref["prix"]), n=nombre_parle(ref["n_contrib"])))
+            V.append(dire("ref_collecte", langue, lieu=lieu, prix=nombre_parle(ref["prix"]), n=nombre_parle(ref["n_contrib"])))
         else:
             t = (ref["type"] or "").lower()
             type_ = dire("t_detail" if t == "retail" else "t_gros" if t == "wholesale" else "t_prix", langue)
-            V.extend(seg("ref_hdx", langue, lieu=lieu, prix=nombre_parle(ref["prix"]), type=type_, date=_date(ref["date"], langue)))
+            V.append(dire("ref_hdx", langue, lieu=lieu, prix=nombre_parle(ref["prix"]), type=type_, date=_date(ref["date"], langue)))
     if v:
         e = _decimal_parle(v["ecart_pct"])
         if v["niveau"] == "inférieure":
-            V.extend(seg("offre_inferieure_min" if v["sous_minimum_12_mois"] else "offre_inferieure", langue, ecart=e))
+            V.append(dire("offre_inferieure_min" if v["sous_minimum_12_mois"] else "offre_inferieure", langue, ecart=e))
         elif v["niveau"] == "supérieure":
-            V.extend(seg("offre_superieure", langue, ecart=e))
+            V.append(dire("offre_superieure", langue, ecart=e))
         else:
-            V.extend(seg("offre_proche_plus" if v["ecart_pct"] >= 0 else "offre_proche_moins", langue, ecart=e))
+            V.append(dire("offre_proche_plus" if v["ecart_pct"] >= 0 else "offre_proche_moins", langue, ecart=e))
     if cout and offre:
         marge = (offre - cout) * qte
         if marge >= 0:
-            V.extend(seg("marge_positive", langue, cout=nombre_parle(cout), marge=nombre_parle(marge)))
+            V.append(dire("marge_positive", langue, cout=nombre_parle(cout), marge=nombre_parle(marge)))
         else:
-            V.extend(seg("marge_negative", langue, cout=nombre_parle(cout), perte=nombre_parle(-marge)))
+            V.append(dire("marge_negative", langue, cout=nombre_parle(cout), perte=nombre_parle(-marge)))
     elif offre and not cout:
-        V.extend(seg("demander_cout", langue))
+        V.append(dire("demander_cout", langue))
     if opts:
         rs = r["resume"]
         if rs["ailleurs"]:
             cible = dire("cible_offre" if rs["base_est_offre"] else "cible_place", langue)
-            V.extend(seg("meilleur_ailleurs", langue, marche=rs["meilleure"], km=nombre_parle(rs["distance_km"]), gain=nombre_parle(rs["gain_fcfa"]), cible=cible))
+            V.append(dire("meilleur_ailleurs", langue, marche=rs["meilleure"], km=nombre_parle(rs["distance_km"]), gain=nombre_parle(rs["gain_fcfa"]), cible=cible))
         elif opts[0]["est_offre_recue"] or opts[0]["distance_km"] == 0:
-            V.extend(seg("meilleur_sur_place", langue))
+            V.append(dire("meilleur_sur_place", langue))
         else:
-            V.extend(seg("meilleur_net", langue, marche=opts[0]["marche"]))
-    V.extend(seg("decision" if (ref or opts) else "pas_assez", langue))
-    return _fusionner(V)
+            V.append(dire("meilleur_net", langue, marche=opts[0]["marche"]))
+    V.append(dire("decision" if (ref or opts) else "pas_assez", langue))
+    return " ".join(V)
 
 
 def localiser(r, langue):
     """Copie de la réponse `core.conseiller` avec la phrase parlée dans la langue, si elle est entièrement traduite.
 
-    Ajoute `langue_reponse` (« fon », « yo » ou « fr ») et `reponse_segments` : [[langue, texte], ...] où les
-    quantités, prix, gains et lieux sont en français (le front les lit avec une voix française).
-    Les détails chiffrés affichés restent en français.
+    Ajoute `langue_reponse` (« fon », « yo » ou « fr »). Les détails chiffrés affichés restent en français.
     """
     sortie = {**r, "langue_reponse": "fr"}
     if langue not in LANGUES:
@@ -238,23 +191,22 @@ def localiser(r, langue):
         s, d = r.get("status"), r.get("donnees") or {}
         if s == "needs_info":
             champ = (r.get("state") or {}).get("attendu", [None])[0]
-            segments = seg({"produit": "q_produit", "lieu": "q_lieu", "quantite_kg": "q_quantite"}[champ], langue)
+            phrase = dire({"produit": "q_produit", "lieu": "q_lieu", "quantite_kg": "q_quantite"}[champ], langue)
         elif s == "confirm":
             offre = d.get("prix_propose_kilo")
-            segments = seg(
+            phrase = dire(
                 "confirmer_offre" if offre else "confirmer", langue,
                 qte=nombre_parle(d["quantite_kg"]), produit=_nom(core.label(d["produit"]), langue),
                 lieu=d["lieu"], offre=nombre_parle(offre or 0),
             )
         elif s == "ok":
-            segments = rediger_vocal(r, langue)
+            sortie["reponse_vocale"] = rediger_vocal(r, langue)
+            sortie["langue_reponse"] = langue
+            return sortie
         else:
             return sortie
     except (Manque, KeyError, ValueError, TypeError):
         return sortie
-    sortie["reponse_vocale"] = texte_de(segments)
-    if s != "ok":
-        sortie["reponse_texte"] = sortie["reponse_vocale"]
-    sortie["reponse_segments"] = [list(x) for x in segments]
+    sortie["reponse_vocale"] = sortie["reponse_texte"] = phrase
     sortie["langue_reponse"] = langue
     return sortie

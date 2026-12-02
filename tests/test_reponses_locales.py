@@ -60,14 +60,3 @@ def test_trous_identiques_au_francais():
     for x in csv.DictReader(open(rl.FICHIER, encoding="utf-8")):
         for lg in ("fon", "yo"):
             assert trous(x[lg]) == trous(x["fr"]), (x["id"], lg)
-
-
-def test_segments_chiffres_et_lieux_en_francais(monkeypatch):
-    monkeypatch.setattr(rl, "_table", lambda: {"pour": {"fon": "Nú {produit} kiló {qte} ɖò {lieu}."}})
-    s = rl.seg("pour", "fon", qte="mille", produit="gbǎdé", lieu="Allada")
-    assert s == [("fon", "Nú gbǎdé kiló"), ("fr", "mille"), ("fon", "ɖò"), ("fr", "Allada")]
-
-
-def test_date_mois_en_langue_annee_en_francais(monkeypatch):
-    monkeypatch.setattr(rl, "_table", lambda: {"mois_10": {"fon": "Kɔ́nyásùn"}})
-    assert rl._date("2025-10-15", "fon") == [("fon", "Kɔ́nyásùn"), ("fr", "deux mille vingt-cinq")]

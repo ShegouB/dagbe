@@ -11,6 +11,15 @@ const path = require('path');
 const { Client, LocalAuth, MessageMedia } = require('whatsapp-web.js');
 const qrcode = require('qrcode-terminal');
 
+// Lit le fichier .env placé à côté de ce script (sans dépendance) ; une variable déjà définie dans le terminal est conservée.
+try {
+  for (const ligne of fs.readFileSync(path.join(__dirname, '.env'), 'utf8').split(/\r?\n/)) {
+    const m = ligne.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);
+    if (!m || ligne.trim().startsWith('#')) continue;
+    if (process.env[m[1]] === undefined) process.env[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2');
+  }
+} catch (_) { /* pas de .env : on utilise les variables du terminal */ }
+
 const DAGBE_URL = (process.env.DAGBE_URL || 'https://dagbe.vercel.app').replace(/\/$/, '');
 const JETON = process.env.RELAIS_JETON || '';
 const LANGUE_DEFAUT = process.env.LANGUE_DEFAUT || 'fr';

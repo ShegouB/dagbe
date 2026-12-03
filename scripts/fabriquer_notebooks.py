@@ -206,11 +206,11 @@ for _ in range(30):
         time.sleep(1)"""),
         code("""if FIXE:
     subprocess.run(["python", "-m", "pip", "-q", "install", "-U", "pyngrok"])
-    from pyngrok import ngrok
+    from pyngrok import conf, ngrok
     domaine = NGROK_DOMAINE.replace("https://", "").strip("/ ")
     url = "https://" + domaine
     ngrok.kill()
-    ngrok.set_auth_token(NGROK_TOKEN)
+    conf.get_default().auth_token = NGROK_TOKEN  # sans réécrire le fichier de config (« déjà enregistré » au 2e lancement)
     try:
         ngrok.connect(8001, "http", url=url)         # ngrok v3 (récent) : option « url »
     except Exception:

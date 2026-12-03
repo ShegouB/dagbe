@@ -14,8 +14,7 @@ Adaptée à la démo et au prototype ; pour une vraie mise en service, passer à
 ```bash
 cd relais_whatsapp
 npm install
-cp .env.example .env          # y mettre DAGBE_URL et le même RELAIS_JETON
-export $(grep -v '^#' .env | xargs)
+cp .env.example .env          # y mettre DAGBE_URL et le même RELAIS_JETON (le fichier .env est lu tout seul)
 npm start
 ```
 Au premier lancement, un **code QR** s'affiche : sur le téléphone du numéro Dagbé, WhatsApp > Appareils connectés > Connecter un appareil. La session est gardée dans `.session/` : pas de QR aux lancements suivants.

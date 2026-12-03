@@ -8,6 +8,7 @@
   POST /api/extraire     voix/texte -> champs pour pré-remplir le formulaire de contribution
   POST /api/whatsapp     webhook Twilio (bac à sable WhatsApp) : message vocal ou écrit -> réponse
   POST /api/whatsapp/simuler  même chose pour la page de simulation /whatsapp.html
+  POST /api/relais       relais WhatsApp (relais_whatsapp/, whatsapp-web.js), protégé par RELAIS_JETON
   GET  /api/cron/hdx     mise à jour des prix HDX (tâche planifiée, protégée par CRON_SECRET)
   GET  /api/health       état des clés et des bases
 
@@ -285,6 +286,33 @@ async def whatsapp_simuler(
         text,
         data,
         (audio.filename if audio is not None else None) or "audio.webm",
+        langue if langue in langues_actives() else "fr",
+    )
+    return JSONResponse(r)
+
+
+@app.post("/api/relais")
+async def relais(
+    request: Request,
+    session: str = Form(...),
+    text: str = Form(None),
+    audio: UploadFile = File(None),
+    langue: str = Form("fr"),
+):
+    """Relais WhatsApp (vrais messages) : mêmes réponses que la simulation, accès protégé par un jeton."""
+    jeton = os.getenv("RELAIS_JETON", "")
+    if not jeton:
+        return JSONResponse({"erreur": "RELAIS_JETON absent"}, status_code=503)
+    if not hmac.compare_digest(request.headers.get("authorization", ""), f"Bearer {jeton}"):
+        return JSONResponse({"erreur": "jeton invalide"}, status_code=401)
+    cle = canal.cle_conversation("whatsapp", session[:64])
+    data = await audio.read() if audio is not None else None
+    r = await run_in_threadpool(
+        canal.traiter,
+        cle,
+        text,
+        data,
+        (audio.filename if audio is not None else None) or "audio.ogg",
         langue if langue in langues_actives() else "fr",
     )
     return JSONResponse(r)

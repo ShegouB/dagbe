@@ -18,7 +18,7 @@ from pathlib import Path
 PROJET = Path(__file__).resolve().parent.parent
 IGNORES = {"__pycache__", ".pytest_cache", ".git", ".venv", "reports", ".mypy_cache"}
 JAMAIS = {".env", "prices.db"}
-EQUIPE_RACINE = {"tests", "corpus", "notebooks", "public", "data"}
+EQUIPE_RACINE = {"tests", "corpus", "notebooks", "public", "data", "relais_whatsapp"}
 EQUIPE_FICHIERS = {"requirements.txt", ".env.example"}
 GITIGNORE_EQUIPE = ".env\n__pycache__/\n.pytest_cache/\nreports/\n.venv/\n"
 

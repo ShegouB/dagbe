@@ -168,7 +168,9 @@ def notebook_serveur(p, cle):
         md(f"""# Serveur de voix fon pour Dagbé ({p['nom']})
 Lance le serveur de voix fon (reconnaissance kanbior et synthèse MMS-TTS, cette dernière non commerciale) sur le GPU gratuit et l'expose par une adresse publique temporaire.
 **À faire avant** : {p['gpu']}
-À chaque redémarrage de la session, l'adresse change : mettre à jour `FON_ASR_URL` dans le `.env` de Dagbé. Garder cette session ouverte pendant la démo."""),
+
+**Adresse et clé fixes (recommandé)** : créer un compte gratuit sur ngrok.com, copier son *authtoken* et son *domaine statique gratuit* (Dashboard → Domains), puis ajouter trois secrets au notebook (Kaggle : *Add-ons → Secrets* ; Colab : icône clé) : `NGROK_AUTHTOKEN`, `NGROK_DOMAINE` (ex. `mon-nom.ngrok-free.app`) et `ASR_JETON` (une longue chaîne au choix). Dagbé se règle alors **une seule fois** (`FON_ASR_URL=https://<domaine>/v1`, `FON_ASR_KEY=<ASR_JETON>`) : il suffit ensuite d'exécuter le notebook avant une démo.
+Sans ces secrets, le notebook utilise une adresse temporaire et une clé aléatoire, à recopier dans le `.env` à chaque session. Garder la session ouverte pendant la démo."""),
         code("""!pip -q install fastapi uvicorn python-multipart transformers
 !wget -q https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 -O cloudflared && chmod +x cloudflared
 !mkdir -p serveur_asr"""),
@@ -178,7 +180,22 @@ import requests
 subprocess.run(["pkill", "-f", "uvicorn"])      # relancer cette cellule ne doit pas laisser un ancien serveur (et son ancienne clé)
 subprocess.run(["pkill", "-f", "cloudflared"])
 time.sleep(2)
-JETON = secrets.token_urlsafe(16)
+def secret(nom):
+    # secret du notebook (Kaggle ou Colab), sinon variable d'environnement, sinon None
+    try:
+        from kaggle_secrets import UserSecretsClient
+        return UserSecretsClient().get_secret(nom)
+    except Exception:
+        pass
+    try:
+        from google.colab import userdata
+        return userdata.get(nom)
+    except Exception:
+        return os.environ.get(nom)
+
+NGROK_TOKEN, NGROK_DOMAINE = secret("NGROK_AUTHTOKEN"), secret("NGROK_DOMAINE")
+FIXE = bool(NGROK_TOKEN and NGROK_DOMAINE)
+JETON = secret("ASR_JETON") or secrets.token_urlsafe(16)
 serveur = subprocess.Popen(["python", "-m", "uvicorn", "app:app", "--port", "8001"], cwd="serveur_asr",
                            env={**os.environ, "ASR_JETON": JETON})
 for _ in range(30):
@@ -187,17 +204,26 @@ for _ in range(30):
         print("Serveur prêt. Clé de cette session :", JETON); break
     except Exception:
         time.sleep(1)"""),
-        code("""tunnel = subprocess.Popen(["./cloudflared", "tunnel", "--url", "http://localhost:8001"],
-                          stderr=subprocess.PIPE, text=True)
-for ligne in tunnel.stderr:
-    m = re.search(r"https://[-a-z0-9]+\\.trycloudflare\\.com", ligne)
-    if m:
-        url = m.group(0)
-        print("À mettre dans le .env de Dagbé :\\n")
-        print(f"FON_ASR_URL={url}/v1")
-        print(f"FON_ASR_KEY={JETON}")
-        print("LANGUES_LOCALES=1")
-        break"""),
+        code("""if FIXE:
+    subprocess.run(["python", "-m", "pip", "-q", "install", "pyngrok"])
+    from pyngrok import ngrok
+    ngrok.kill()
+    ngrok.set_auth_token(NGROK_TOKEN)
+    ngrok.connect(8001, "http", domain=NGROK_DOMAINE)
+    url = "https://" + NGROK_DOMAINE
+    print("Adresse fixe active. Dans le .env de Dagbé (à faire une seule fois) :\\n")
+else:
+    tunnel = subprocess.Popen(["./cloudflared", "tunnel", "--url", "http://localhost:8001"],
+                              stderr=subprocess.PIPE, text=True)
+    for ligne in tunnel.stderr:
+        m = re.search(r"https://[-a-z0-9]+\\.trycloudflare\\.com", ligne)
+        if m:
+            url = m.group(0)
+            print("Adresse temporaire. À mettre dans le .env de Dagbé à chaque session :\\n")
+            break
+print(f"FON_ASR_URL={url}/v1")
+print(f"FON_ASR_KEY={JETON}")
+print("LANGUES_LOCALES=1")"""),
         md("""Test rapide depuis votre ordinateur (avec un vocal `vocal.wav`) :
 ```
 curl -H "Authorization: Bearer <FON_ASR_KEY>" -F file=@vocal.wav <FON_ASR_URL>/audio/transcriptions

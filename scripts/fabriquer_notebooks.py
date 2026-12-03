@@ -205,12 +205,16 @@ for _ in range(30):
     except Exception:
         time.sleep(1)"""),
         code("""if FIXE:
-    subprocess.run(["python", "-m", "pip", "-q", "install", "pyngrok"])
+    subprocess.run(["python", "-m", "pip", "-q", "install", "-U", "pyngrok"])
     from pyngrok import ngrok
+    domaine = NGROK_DOMAINE.replace("https://", "").strip("/ ")
+    url = "https://" + domaine
     ngrok.kill()
     ngrok.set_auth_token(NGROK_TOKEN)
-    ngrok.connect(8001, "http", domain=NGROK_DOMAINE)
-    url = "https://" + NGROK_DOMAINE
+    try:
+        ngrok.connect(8001, "http", url=url)         # ngrok v3 (récent) : option « url »
+    except Exception:
+        ngrok.connect(8001, "http", domain=domaine)  # ancien format : option « domain »
     print("Adresse fixe active. Dans le .env de Dagbé (à faire une seule fois) :\\n")
 else:
     tunnel = subprocess.Popen(["./cloudflared", "tunnel", "--url", "http://localhost:8001"],

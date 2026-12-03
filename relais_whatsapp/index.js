@@ -93,7 +93,7 @@ async function voix(texte, langueReponse) {
 
 const client = new Client({
   authStrategy: new LocalAuth({ dataPath: path.join(__dirname, '.session') }),
-  puppeteer: { headless: true, args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'] },
+  puppeteer: { headless: true, executablePath: process.env.CHROME_PATH || process.env.PUPPETEER_EXECUTABLE_PATH || undefined, args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'] },
 });
 
 client.on('qr', (qr) => {

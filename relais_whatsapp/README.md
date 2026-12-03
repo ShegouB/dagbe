@@ -19,6 +19,7 @@ npm start
 ```
 Au premier lancement, un **code QR** s'affiche : sur le téléphone du numéro Dagbé, WhatsApp > Appareils connectés > Connecter un appareil. La session est gardée dans `.session/` : pas de QR aux lancements suivants.
 
+**Erreur « Could not find expected browser (chrome) »** : npm bloque parfois le téléchargement de Chromium. Deux solutions : (1) utiliser un Chrome déjà installé : `which google-chrome chromium chromium-browser`, puis `CHROME_PATH=<ce chemin>` dans `.env` ; (2) `npm install-scripts approve puppeteer` puis `npm rebuild puppeteer`.
 Sous Linux, si Chrome ne démarre pas : `sudo apt install -y chromium ffmpeg` puis `export PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium`.
 Pour qu'il redémarre seul : `npm i -g pm2 && pm2 start index.js --name dagbe-relais`.
 

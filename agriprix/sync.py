@@ -14,7 +14,11 @@ import argparse
 import os
 import sys
 
-from . import hdx, store
+from pathlib import Path
+
+from . import hdx, instad, store
+
+DOSSIER_INSTAD = Path(__file__).resolve().parent.parent / "data" / "instad"
 
 MIN_LIGNES = int(os.getenv("HDX_MIN_LIGNES", "200"))
 
@@ -45,18 +49,29 @@ def executer(ecrire_neon=None, fichier=None, force=False, session=None, pause=2.
         )
 
     res["instad"] = 0
+    extra, par_date = [], {}
     if ecrire_neon:
-        try:  # relevés hebdomadaires INStaD (cumulés dans Neon) : ajoutés à la copie, plus récents que HDX
-            extra = [tuple(r) for r in store.lire_prix_instad()]
-            if extra:
-                lignes = sorted(
-                    lignes + extra, key=lambda l: (l[0], l[1], str(l[2]), l[7], str(l[6]))
-                )
-                dmax = max(dmax, max(l[7] for l in extra))
-                res["instad"] = len(extra)
-                res["lignes"], res["date_max"] = len(lignes), dmax
+        try:  # relevés cumulés dans Neon (chargés à la main)
+            for r in store.lire_prix_instad():
+                par_date.setdefault(r[7], []).append(tuple(r))
         except store.StoreIndisponible:
             pass  # INStaD facultatif : la copie HDX seule reste valable
+    try:  # relevés déposés dans data/instad/ (un simple git push) : priment sur Neon pour la même semaine
+        fich, erreurs = instad.lire_dossier(DOSSIER_INSTAD)
+    except Exception:  # noqa: BLE001
+        fich, erreurs = [], []
+    for r in fich:
+        par_date.setdefault(r[7], [])
+    for d in {r[7] for r in fich}:
+        par_date[d] = [r for r in fich if r[7] == d]
+    res["instad_erreurs"] = erreurs
+    for d in par_date:
+        extra.extend(par_date[d])
+    if extra:
+        lignes = sorted(lignes + extra, key=lambda l: (l[0], l[1], str(l[2]), l[7], str(l[6])))
+        dmax = max(dmax, max(l[7] for l in extra))
+        res["instad"] = len(extra)
+        res["lignes"], res["date_max"] = len(lignes), dmax
     if ecrire_neon:
         try:
             avant = store.etat_prix_hdx()

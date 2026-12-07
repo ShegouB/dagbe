@@ -82,7 +82,8 @@ class FausseSession:
 
 
 @pytest.fixture(autouse=True)
-def petites_pages(monkeypatch):
+def petites_pages(monkeypatch, tmp_path_factory):
+    monkeypatch.setattr(sync, "DOSSIER_INSTAD", tmp_path_factory.mktemp("instad_vide"))
     monkeypatch.setattr(hdx, "PAGE", 4)
     monkeypatch.setattr(sync, "MIN_LIGNES", 3)
     monkeypatch.setenv("HDX_APP_IDENTIFIER", "test")

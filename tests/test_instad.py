@@ -52,7 +52,8 @@ def test_fichier_illisible(tmp_path):
         instad.lire_docx(f)
 
 
-def test_cumul_sans_doublon_et_fusion(neon):
+def test_cumul_sans_doublon_et_fusion(neon, monkeypatch, tmp_path):
+    monkeypatch.setattr(sync, "DOSSIER_INSTAD", tmp_path)
     l2, _ = instad.lire_docx(S2)
     l3, _ = instad.lire_docx(S3)
     store.ajouter_prix_instad(l2 + l3)
@@ -65,3 +66,15 @@ def test_cumul_sans_doublon_et_fusion(neon):
     core.reset_db()
     p = core.dernier_prix("Maize (white)", "Cotonou")
     assert p["prix"] == 242 and p["date"] == "2026-11-22" and p["marche"] == "INStaD"
+
+
+def test_dossier_git_sans_neon(neon, monkeypatch, tmp_path):
+    import shutil
+
+    shutil.copy(S3, tmp_path / "a.docx")
+    (tmp_path / "casse.docx").write_bytes(b"pas un docx")
+    monkeypatch.setattr(sync, "DOSSIER_INSTAD", tmp_path)
+    r = sync.executer(session=FausseSession(jeu() * 2), pause=0)
+    n = len(instad.lire_docx(S3)[0])
+    assert r["ok"] and r["instad"] == n and len(r["instad_erreurs"]) == 1
+    assert store.etat_prix_hdx()["date_max"] == "2026-11-22"

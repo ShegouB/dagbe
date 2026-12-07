@@ -24,6 +24,9 @@ Aucune source de prix **mise à jour chaque jour** n'existe publiquement pour le
 4. Écriture dans la table `prix_hdx` de la base **Neon** (Postgres), avec un numéro de version.
 
 ### Relevés INStaD (`agriprix/instad.py`)
+**Méthode simple (sans rien exécuter en local)** : déposer le fichier Word de la semaine dans `data/instad/` et faire `git push`. La synchronisation lit tous les `.docx` de ce dossier ; elle tourne chaque jour à 4 h, ou tout de suite si on appelle `/api/cron/hdx`. Un fichier illisible est ignoré et signalé dans le résultat de la synchronisation. Un fichier du dossier prime sur la base Neon pour la même semaine.
+
+**Méthode par commande** (si besoin) :
 1. Télécharger le fichier Word « Maquette de publications hebdo » de la semaine sur le site de l'INStaD.
 2. `python -m agriprix.instad releve.docx` : lit et affiche (rien n'est écrit). Un fichier qui n'a pas la forme attendue est **refusé**.
 3. `python -m agriprix.instad releve.docx --neon --synchroniser` : enregistre dans la table `prix_instad` (cumul ; relire une semaine remplace ses lignes) puis republie la copie des prix. La synchronisation quotidienne ajoute ensuite ces lignes à celles de HDX.

@@ -130,6 +130,20 @@ def lire_docx(chemin):
     return lignes, fin
 
 
+def lire_dossier(dossier):
+    """Lit tous les .docx d'un dossier (ceux du dépôt Git : un `git push` suffit). Renvoie (lignes, erreurs).
+    Un fichier illisible est signalé mais n'empêche ni les autres ni la synchronisation."""
+    from pathlib import Path
+
+    lignes, erreurs = [], []
+    for f in sorted(Path(dossier).glob("*.docx")):
+        try:
+            lignes.extend(lire_docx(f)[0])
+        except Exception as e:  # noqa: BLE001 : un mauvais fichier ne doit rien casser
+            erreurs.append(f"{f.name} : {e}")
+    return lignes, erreurs
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("fichiers", nargs="+")

@@ -44,6 +44,19 @@ def executer(ecrire_neon=None, fichier=None, force=False, session=None, pause=2.
             res,
         )
 
+    res["instad"] = 0
+    if ecrire_neon:
+        try:  # relevés hebdomadaires INStaD (cumulés dans Neon) : ajoutés à la copie, plus récents que HDX
+            extra = [tuple(r) for r in store.lire_prix_instad()]
+            if extra:
+                lignes = sorted(
+                    lignes + extra, key=lambda l: (l[0], l[1], str(l[2]), l[7], str(l[6]))
+                )
+                dmax = max(dmax, max(l[7] for l in extra))
+                res["instad"] = len(extra)
+                res["lignes"], res["date_max"] = len(lignes), dmax
+        except store.StoreIndisponible:
+            pass  # INStaD facultatif : la copie HDX seule reste valable
     if ecrire_neon:
         try:
             avant = store.etat_prix_hdx()
@@ -71,7 +84,7 @@ def executer(ecrire_neon=None, fichier=None, force=False, session=None, pause=2.
         hdx.ecrire_sqlite(lignes, fichier)
         nouvelle = hdx.signature(fichier)
         res["fichier"] = "inchangé" if ancienne == nouvelle else "mis à jour"
-    res["message"] = f"{len(lignes)} prix gardés ({debut} -> {dmax})."
+    res["message"] = f"{len(lignes)} prix gardés ({debut} -> {dmax})" + (f", dont {res['instad']} INStaD." if res["instad"] else ".")
     return res
 
 

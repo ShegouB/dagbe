@@ -77,6 +77,10 @@ def _connexion():
                 f"price {reel}, price_type TEXT, date TEXT, price_flag TEXT, lat {reel}, lon {reel})"
             )
             c.execute(
+                f"CREATE TABLE IF NOT EXISTS prix_instad(product TEXT, zone TEXT, market TEXT, unit TEXT, currency TEXT, "
+                f"price {reel}, price_type TEXT, date TEXT, price_flag TEXT, lat {reel}, lon {reel})"
+            )
+            c.execute(
                 f"CREATE TABLE IF NOT EXISTS synchro(id {serial}, started_at TEXT NOT NULL, ok INTEGER NOT NULL, "
                 f"lignes INTEGER, date_max TEXT, message TEXT)"
             )
@@ -243,6 +247,29 @@ def remplacer_prix_hdx(lignes, date_max, message=""):
         c.commit()
 
     _executer(f)
+
+
+def ajouter_prix_instad(lignes):
+    """Cumule les relevés INStaD (une semaine = une date) : relire un même relevé remplace ses lignes, sans doublon."""
+
+    def f(c, ph):
+        cur = c.cursor()
+        for d in sorted({l[7] for l in lignes}):
+            cur.execute(_sql(ph, "DELETE FROM prix_instad WHERE date=?"), (d,))
+        cur.executemany(_sql(ph, "INSERT INTO prix_instad VALUES(?,?,?,?,?,?,?,?,?,?,?)"), lignes)
+        c.commit()
+
+    _executer(f)
+
+
+def lire_prix_instad():
+    def f(c, ph):
+        return c.execute(
+            "SELECT product, zone, market, unit, currency, price, price_type, date, price_flag, lat, lon "
+            "FROM prix_instad"
+        ).fetchall()
+
+    return _executer(f)
 
 
 def noter_echec(message):

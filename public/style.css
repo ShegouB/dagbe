@@ -357,7 +357,7 @@ form input.libre{display:block;width:100%;margin-top:8px;padding:0 16px;min-heig
   .bandeau .titre-vue{margin:0;font-size:2.3rem}
   .selecteur{width:auto;min-width:380px}
   .recherche{max-width:420px}
-  .liste{grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;align-items:start}
+  .liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;align-items:start}
 
   /* ---- Contribuer ---- */
   #v-contribuer .corps{padding:36px max(32px,calc((100% - 980px)/2)) 56px}
